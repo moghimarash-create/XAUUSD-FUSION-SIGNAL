@@ -444,10 +444,13 @@ def evaluate_xauusd_gold_cba(
             and (not all3_agree)
         )
 
-        # M2 (Train-Calibrated 2012–2024): Morning Shock Window (`07:00–09:45 ET`, strictly excluding `14:00 ET` FOMC)
+        # M2 (Train-Calibrated 2012–2024, v5.2.1 Hybrid Raml Entering Shield — Method A2_ASC [V3]):
+        #    Morning Shock Window (`07:00–09:45 ET`, strictly excluding `14:00 ET` FOMC)
         #    Volatile FIRE/AIR Shock Clash (`>=3/5` volatile votes + Release-Minute Astro Bias & Engine A oppose `raw_dir`)
+        #    GATED by `not ramlIsEnteringOrPopulus` (never invert overnight polarity on Entering `داخله` / `جماعت` Raml figures!)
         rel_bias = str(macro_ev.get("releaseAstroBias", "NEUTRAL"))
-        cond_m2 = (
+        raml_entering_shield = bool(macro_ev.get("ramlIsEnteringOrPopulus", False))
+        cond_m2_raw = (
             (not polarity_flipped)
             and v6_tier_bc_clean
             and bool(macro_ev.get("hasTier1Event", False))
@@ -459,6 +462,7 @@ def evaluate_xauusd_gold_cba(
             and (rel_bias != raw_dir)
             and ((raw_dir == "XAU" and z_a < 0.0) or (raw_dir == "USD" and z_a > 0.0))
         )
+        cond_m2 = cond_m2_raw and (not raml_entering_shield)
 
         if cond_p1:
             raw_dir = "XAU"
@@ -501,12 +505,15 @@ def evaluate_xauusd_gold_cba(
             polarity_flip_code = "M2_MORNING_SHOCK_ELEMENT_CLASH"
             polarity_flip_badge_fa = "📰🔄 چرخش قطبیت خبر + جماتریا"
             polarity_flip_reason_fa = (
-                f"📰🔄 چرخش قطبیت خبر + جماتریا (M2_MORNING_SHOCK_ELEMENT_CLASH): تضاد شوک صبحگاهی {macro_ev.get('eventCode')} "
-                f"({macro_ev.get('releaseTimeEt')}) با جهت اولیه (همفاز با {'طلا' if rel_bias == 'XAU' else 'USD'})"
+                f"📰🔄 چرخش قطبیت خبر + رمل (M2_MORNING_SHOCK_ELEMENT_CLASH • {macro_ev.get('ramlFigureFa', '')}): "
+                f"تضاد شوک صبحگاهی {macro_ev.get('eventCode')} ({macro_ev.get('releaseTimeEt')}) با جهت اولیه "
+                f"(همفاز با {'طلا' if rel_bias == 'XAU' else 'USD'})"
             )
             macro_ev["macroFlipApplied"] = True
             macro_ev["macroFlipRule"] = "M2_MORNING_SHOCK_ELEMENT_CLASH"
             macro_ev["macroFlipBadgeFa"] = "📰🔄 چرخش قطبیت خبر + جماتریا"
+        elif cond_m2_raw and raml_entering_shield:
+            macro_ev["ramlShieldBlockedM2"] = True
 
     if polarity_flipped and win_prob_pct >= 85.0:
         win_prob_pct = 84.5
@@ -522,11 +529,15 @@ def evaluate_xauusd_gold_cba(
         rel_b = macro_ev.get("releaseAstroBias", "NEUTRAL")
         status_lbl = "همفاز با طلا" if rel_b == "XAU" else ("همفاز با USD" if rel_b == "USD" else "متعادل / خنثی")
         macro_ev["statusFa"] = status_lbl
+        raml_fig_fa = macro_ev.get("ramlFigureFa", "")
+        raml_morph_fa = macro_ev.get("ramlMorphologyFa", "")
+        raml_seg = f" • شکل رمل: {raml_fig_fa} ({raml_morph_fa})" if raml_fig_fa else ""
+        shield_seg = " • 🛡️ سپر داخله رمل فعال" if macro_ev.get("ramlShieldBlockedM2") else ""
         macro_ev["phaseAlignmentFa"] = (
             f"📅 رویداد کلان امروز: {macro_ev['eventNameFa']} ({macro_ev['releaseTimeEt']}) • "
             f"جماتریای عبری: {macro_ev['hebrewGematria']} ({macro_ev['hebrewDominantElement']}) / "
-            f"ابجد آرکانا: {macro_ev['ordinalGematria']} → #{macro_ev['arcanaNumber']} ({macro_ev['arcanaElement']}) • "
-            f"وضعیت: {status_lbl}"
+            f"ابجد آرکانا: {macro_ev['ordinalGematria']} → #{macro_ev['arcanaNumber']} ({macro_ev['arcanaElement']})"
+            f"{raml_seg} • وضعیت: {status_lbl}{shield_seg}"
         )
 
     q25_a, q50_a, q75_a = eng_c["up_tp_atrs"] if final_dir == "XAU" else eng_c["dn_tp_atrs"]

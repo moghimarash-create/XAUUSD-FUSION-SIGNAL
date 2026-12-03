@@ -83,6 +83,9 @@ def fetch_and_cache_market_data(force_refresh: bool = False) -> tuple[pd.DataFra
         df_sess = pd.read_csv(SESSIONS_CSV)
         return df_daily, df_1h, df_sess
 
+    prev_daily: pd.DataFrame | None = pd.read_csv(DAILY_CSV) if os.path.exists(DAILY_CSV) else None
+    prev_1h: pd.DataFrame | None = pd.read_csv(HOURLY_CSV) if os.path.exists(HOURLY_CSV) else None
+
     now_ts = int(time.time()) + 43200
     p1_daily = int(datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc).timestamp())
 
@@ -113,7 +116,7 @@ def fetch_and_cache_market_data(force_refresh: bool = False) -> tuple[pd.DataFra
         }
     )
 
-    df_daily = pd.merge(
+    df_daily_fresh = pd.merge(
         df_xau[["date", "open", "high", "low", "close", "volume"]],
         dxy_renamed,
         on="date",
@@ -122,28 +125,57 @@ def fetch_and_cache_market_data(force_refresh: bool = False) -> tuple[pd.DataFra
 
     # Strictly causal forward-fill of DXY on minor holiday mismatches (never backward-fill!)
     for col in ("dxy_open", "dxy_high", "dxy_low", "dxy_close"):
-        df_daily[col] = df_daily[col].ffill()
-    df_daily = df_daily.dropna(subset=["dxy_close"]).reset_index(drop=True)
-    df_daily["split"] = df_daily["date"].map(split_label)
+        df_daily_fresh[col] = df_daily_fresh[col].ffill()
+    df_daily_fresh = df_daily_fresh.dropna(subset=["dxy_close"]).reset_index(drop=True)
+    df_daily_fresh["split"] = df_daily_fresh["date"].map(split_label)
 
-    # Fetch recent ~729 days of 1h bars for exact session verification (2025-2026)
+    if prev_daily is not None and len(prev_daily) > 0:
+        prev_max_date = str(prev_daily["date"].max())
+        fresh_dates_set = set(df_daily_fresh["date"].astype(str).tolist())
+        # Preserve verified historical sessions (including Globex holiday half-days like Thanksgiving 2026-11-26)
+        if prev_max_date in fresh_dates_set:
+            kept_prev = prev_daily[prev_daily["date"] < prev_max_date].copy()
+            new_tail = df_daily_fresh[df_daily_fresh["date"] >= prev_max_date].copy()
+        else:
+            kept_prev = prev_daily[prev_daily["date"] <= prev_max_date].copy()
+            new_tail = df_daily_fresh[df_daily_fresh["date"] > prev_max_date].copy()
+        df_daily = pd.concat([kept_prev, new_tail], ignore_index=True).sort_values("date").reset_index(drop=True)
+        for col in ("dxy_open", "dxy_high", "dxy_low", "dxy_close"):
+            df_daily[col] = df_daily[col].ffill()
+        df_daily["split"] = df_daily["date"].map(split_label)
+    else:
+        df_daily = df_daily_fresh
+
+    # Fetch recent ~729 days of 1h bars for exact session verification (2025-2026+)
     p1_1h = now_ts - 729 * 86400
     df_1h_raw = _fetch_yahoo_chart("GC=F", p1_1h, now_ts, interval="1h")
     dt_ny = df_1h_raw["dt_utc"].dt.tz_convert("America/New_York")
     dt_lon = df_1h_raw["dt_utc"].dt.tz_convert("Europe/London")
 
-    df_1h = df_1h_raw.copy()
-    df_1h["dt_ny"] = dt_ny.dt.strftime("%Y-%m-%d %H:%M:%S%z")
-    df_1h["dt_london"] = dt_lon.dt.strftime("%Y-%m-%d %H:%M:%S%z")
-    df_1h["ny_hour"] = dt_ny.dt.hour
-    df_1h["lon_hour"] = dt_lon.dt.hour
+    df_1h_fresh = df_1h_raw.drop(columns=["dt_utc"]).copy()
+    df_1h_fresh["dt_ny"] = dt_ny.dt.strftime("%Y-%m-%d %H:%M:%S%z")
+    df_1h_fresh["dt_london"] = dt_lon.dt.strftime("%Y-%m-%d %H:%M:%S%z")
+    df_1h_fresh["ny_hour"] = dt_ny.dt.hour
+    df_1h_fresh["lon_hour"] = dt_lon.dt.hour
     # Trading session date in NY: hours 18..23 belong to next calendar business day's session
-    session_dt = (dt_ny + pd.Timedelta(hours=6)).dt.strftime("%Y-%m-%d")
-    df_1h["session_date"] = session_dt
+    df_1h_fresh["session_date"] = (dt_ny + pd.Timedelta(hours=6)).dt.strftime("%Y-%m-%d")
+
+    if prev_1h is not None and len(prev_1h) > 0 and prev_daily is not None and len(prev_daily) > 0:
+        prev_max_date = str(prev_daily["date"].max())
+        kept_1h = prev_1h[prev_1h["session_date"] <= prev_max_date].copy()
+        tail_1h = df_1h_fresh[df_1h_fresh["session_date"] > prev_max_date].copy()
+        df_1h_out = (
+            pd.concat([kept_1h, tail_1h], ignore_index=True)
+            .drop_duplicates(subset=["ts_utc"], keep="last")
+            .sort_values("ts_utc")
+            .reset_index(drop=True)
+        )
+    else:
+        df_1h_out = df_1h_fresh.sort_values("ts_utc").reset_index(drop=True)
 
     # Build verified intraday session summary per trading day
     sess_rows: list[dict[str, Any]] = []
-    for s_date, grp in df_1h.groupby("session_date", sort=True):
+    for s_date, grp in df_1h_out.groupby("session_date", sort=True):
         grp_s = grp.sort_values("ts_utc")
         if len(grp_s) < 6:
             continue
@@ -153,7 +185,7 @@ def fetch_and_cache_market_data(force_refresh: bool = False) -> tuple[pd.DataFra
 
         # London 08:00 open -> 17:00 NY close
         lon_mask = (
-            (grp_s["dt_london"].str.slice(0, 10) == s_date)
+            (grp_s["dt_london"].astype(str).str.slice(0, 10) == s_date)
             & (grp_s["lon_hour"] >= 8)
         )
         grp_lon = grp_s[lon_mask]
@@ -162,7 +194,7 @@ def fetch_and_cache_market_data(force_refresh: bool = False) -> tuple[pd.DataFra
 
         # COMEX Pit 08:20 NY (08:00 NY hourly bar) -> 17:00 NY close
         ny_mask = (
-            (grp_s["dt_ny"].str.slice(0, 10) == s_date)
+            (grp_s["dt_ny"].astype(str).str.slice(0, 10) == s_date)
             & (grp_s["ny_hour"] >= 8)
             & (grp_s["ny_hour"] <= 16)
         )
@@ -186,9 +218,9 @@ def fetch_and_cache_market_data(force_refresh: bool = False) -> tuple[pd.DataFra
     df_sess = pd.DataFrame(sess_rows)
 
     df_daily.to_csv(DAILY_CSV, index=False)
-    df_1h.drop(columns=["dt_utc"]).to_csv(HOURLY_CSV, index=False)
+    df_1h_out.to_csv(HOURLY_CSV, index=False)
     df_sess.to_csv(SESSIONS_CSV, index=False)
-    return df_daily, df_1h, df_sess
+    return df_daily, df_1h_out, df_sess
 
 
 def build_zero_leakage_daily_records(df_daily: pd.DataFrame, df_sess: pd.DataFrame | None = None) -> list[dict[str, Any]]:

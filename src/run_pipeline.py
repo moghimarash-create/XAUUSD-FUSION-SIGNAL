@@ -56,7 +56,7 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 SHARDS_DIR = os.path.join(ROOT_DIR, "shards")
 
-PIPELINE_VERSION = "5.2.0"
+PIPELINE_VERSION = "5.2.1"
 LOCKED_ANCHOR_KEY = "ANCHOR_DUAL_POLE_1800"
 LOCKED_ROUNDING_MODE = "round"
 
@@ -120,6 +120,16 @@ def _compact_macro_event(mev: dict[str, Any]) -> dict[str, Any]:
         "arcanaNumber": int(mev.get("arcanaNumber", 1)),
         "arcanaElement": str(mev.get("arcanaElement", "FIRE")),
         "releaseAstroBias": str(mev.get("releaseAstroBias", "NEUTRAL")),
+        "ramlMethod": str(mev.get("ramlMethod", "NONE")),
+        "ramlDots": str(mev.get("ramlDots", "")),
+        "ramlBitCode": str(mev.get("ramlBitCode", "0000")),
+        "ramlFigureEn": str(mev.get("ramlFigureEn", "")),
+        "ramlFigureFa": str(mev.get("ramlFigureFa", "")),
+        "ramlMorphology": str(mev.get("ramlMorphology", "")),
+        "ramlMorphologyFa": str(mev.get("ramlMorphologyFa", "")),
+        "ramlBias": str(mev.get("ramlBias", "NEUTRAL")),
+        "ramlIsEnteringOrPopulus": bool(mev.get("ramlIsEnteringOrPopulus", True)),
+        "ramlShieldBlockedM2": bool(mev.get("ramlShieldBlockedM2", False)),
         "statusFa": str(mev.get("statusFa", "")),
         "phaseAlignmentFa": str(mev.get("phaseAlignmentFa", "")),
         "macroFlipApplied": bool(mev.get("macroFlipApplied", False)),
@@ -1092,10 +1102,14 @@ def print_v5_report(
     )
     print("=" * 128)
 
+    oos_end_iso = live_card["sessionDate"]
+    oos_days = max(1, (datetime.date.fromisoformat(oos_end_iso) - datetime.date(2026, 1, 1)).days)
+    oos_yrs = round(oos_days / 365.25, 3)
+
     for sp_code, sp_title, yrs in [
         ("TRAIN", "TRAIN (2012-01-01 .. 2024-12-31 • Calibrated & Frozen)", 13.0),
         ("VAL",   "VALIDATION (2025-01-01 .. 2025-12-31 • Chronological 1h Path)", 1.0),
-        ("OOS",   "BLIND OUT-OF-SAMPLE (2026-01-01 .. 2026-11-26 YTD • Chronological 1h Path)", 0.90),
+        ("OOS",   f"BLIND OUT-OF-SAMPLE (2026-01-01 .. {oos_end_iso} YTD • Chronological 1h Path)", oos_yrs),
     ]:
         print(f"\n  [{sp_title}]")
         print(
@@ -1129,15 +1143,16 @@ def print_v5_report(
     )
 
 
-def run_full_pipeline() -> dict[str, Any]:
+def run_full_pipeline(force_refresh_market: bool = False) -> dict[str, Any]:
     from src.data_loader import (
         build_zero_leakage_daily_records,
         fetch_and_cache_market_data,
         group_1h_bars_by_session,
     )
+    from src.signal_calendar_exporter import generate_signal_calendar_range
 
     hist_bundle, sig_bundle, _ = load_gold_sheet_bundles(auto_sync_if_missing=True)
-    df_daily, df_1h, df_sess = fetch_and_cache_market_data(force_refresh=False)
+    df_daily, df_1h, df_sess = fetch_and_cache_market_data(force_refresh=force_refresh_market)
     records = build_zero_leakage_daily_records(df_daily, df_sess)
     bars_1h_map = group_1h_bars_by_session(df_1h)
 
@@ -1191,8 +1206,9 @@ def run_full_pipeline() -> dict[str, Any]:
     summary_export = {
         "service": "XAUUSD-FUSION-SIGNAL",
         "version": PIPELINE_VERSION,
-        "versionTag": "v5.2",
+        "versionTag": "v5.2.1",
         "lastUpdatedUtc": now_iso,
+        "latestBarDate": latest_rec["date"],
         "locked_anchor": winner_run["anchor_key"],
         "locked_anchor_label": winner_run["anchor_label"],
         "locked_rounding": winner_run["rounding_mode"],
@@ -1231,6 +1247,7 @@ def run_full_pipeline() -> dict[str, Any]:
             "v50": v50_splits,
             "v51": v51_splits,
             "v52": winner_run["splits"],
+            "v521": winner_run["splits"],
         },
     }
     with open(os.path.join(DATA_DIR, "xauusd_backtest_summary.json"), "w", encoding="utf-8") as f:
@@ -1290,13 +1307,34 @@ def run_full_pipeline() -> dict[str, Any]:
     with open(os.path.join(DATA_DIR, "latest_xauusd_signal.json"), "w", encoding="utf-8") as f:
         json.dump(shard_payload, f, ensure_ascii=False, indent=2)
 
+    history_by_date = {str(r["date"]): r for r in compact_history}
+    sorted_dates = sorted(records_by_date.keys())
+    calendar_payload = generate_signal_calendar_range(
+        start_date_iso="2026-11-30",
+        end_date_iso="2027-03-31",
+        records_by_date=records_by_date,
+        sorted_dates=sorted_dates,
+        history_by_date=history_by_date,
+        archive_full=winner_run["archive_full"],
+        latest_rec=latest_rec,
+        frozen_cfg=frozen_cfg,
+        version=PIPELINE_VERSION,
+    )
+
     print_v5_report(winner_run, live_card, next_card)
+    print(
+        f"  SIGNAL CALENDAR EXPORTED: {calendar_payload['rangeStart']} .. {calendar_payload['rangeEnd']} "
+        f"({calendar_payload['totalWeekdays']} weekdays -> JSON & CSV)"
+    )
     return {
         "summary": summary_export,
         "live_card": live_card,
         "next_card": next_card,
+        "calendar": calendar_payload,
     }
 
 
 if __name__ == "__main__":
-    run_full_pipeline()
+    import sys as _sys
+
+    run_full_pipeline(force_refresh_market=("--refresh-market" in _sys.argv))

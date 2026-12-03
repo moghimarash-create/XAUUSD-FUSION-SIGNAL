@@ -39,8 +39,10 @@ LATEST_SHARD_PATH = os.path.join(SHARDS_DIR, "latest_xauusd_signals.json")
 SUMMARY_PATH = os.path.join(DATA_DIR, "xauusd_backtest_summary.json")
 HISTORY_SHARD_PATH = os.path.join(DATA_DIR, "xauusd_history_shard.json")
 ARCHIVE_PKL_PATH = os.path.join(DATA_DIR, "xauusd_twin_archive.pkl")
+CALENDAR_JSON_PATH = os.path.join(DATA_DIR, "xauusd_signal_calendar_2026_11_to_2027_03.json")
+CALENDAR_CSV_PATH = os.path.join(DATA_DIR, "xauusd_signal_calendar_2026_11_to_2027_03.csv")
 
-SERVICE_VERSION = "5.2.0"
+SERVICE_VERSION = "5.2.1"
 
 _STATE_LOCK = threading.Lock()
 _CACHE: dict[str, Any] = {
@@ -458,6 +460,51 @@ def api_stats_summary() -> dict[str, Any]:
         **summary,
         "version": SERVICE_VERSION,
     }
+
+
+@app.get("/api/signals/calendar")
+def api_signals_calendar(
+    month: str = Query(default="ALL", description="Optional YYYY-MM filter, e.g. 2027-01"),
+    tier: str = Query(default="ALL", description="Optional tier filter: C, B, A, HOLD, or ALL"),
+) -> dict[str, Any]:
+    """Serve the precomputed `2026-11-30 .. 2027-03-31` v5.2.1 Signal Calendar JSON."""
+    if not os.path.exists(CALENDAR_JSON_PATH):
+        raise HTTPException(status_code=404, detail="Signal calendar JSON not generated yet.")
+    with open(CALENDAR_JSON_PATH, encoding="utf-8") as f:
+        cal = json.load(f)
+    items = cal.get("items", [])
+    m_f = month.strip()
+    t_f = tier.strip().upper()
+    if m_f and m_f.upper() != "ALL":
+        items = [x for x in items if str(x.get("month")) == m_f]
+    if t_f == "C":
+        items = [x for x in items if x.get("isC")]
+    elif t_f == "B":
+        items = [x for x in items if x.get("isB")]
+    elif t_f == "A":
+        items = [x for x in items if x.get("isA")]
+    elif t_f in ("HOLD", "VETO"):
+        items = [x for x in items if not x.get("isA")]
+    return {
+        "ok": True,
+        **cal,
+        "version": SERVICE_VERSION,
+        "matchedCount": len(items),
+        "items": items,
+        "rssMb": get_rss_mb(),
+    }
+
+
+@app.get("/api/signals/calendar.csv")
+def api_signals_calendar_csv() -> FileResponse:
+    """Download the `2026-11-30 .. 2027-03-31` v5.2.1 Signal Calendar as UTF-8-SIG CSV."""
+    if not os.path.exists(CALENDAR_CSV_PATH):
+        raise HTTPException(status_code=404, detail="Signal calendar CSV not generated yet.")
+    return FileResponse(
+        CALENDAR_CSV_PATH,
+        media_type="text/csv; charset=utf-8",
+        filename="xauusd_signal_calendar_2026_11_to_2027_03.csv",
+    )
 
 
 @app.post("/api/refresh")

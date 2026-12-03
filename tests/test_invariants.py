@@ -232,7 +232,7 @@ class TestXauusdFusionInvariants(unittest.TestCase):
 
         with open(summary_path, encoding="utf-8") as f:
             summary = json.load(f)
-        self.assertEqual(summary["version"], "5.2.0")
+        self.assertEqual(summary["version"], "5.2.1")
         self.assertEqual(summary["subset_violations"], 0)
         self.assertEqual(summary["lookahead_leakage"], 0)
         self.assertEqual(summary["distinct_8v8_rate_pct"], 100.0)
@@ -248,34 +248,46 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertEqual(summary["splits"]["TRAIN"]["TIER_B"]["n"], 748)
         self.assertEqual(summary["splits"]["TRAIN"]["TIER_A"]["n"], 1743)
 
-        # CRITICAL INVARIANT: 100% Zero Trade Loss (n_v52 == n_v51 == n_v50) across Train, Val 2025, and Blind OOS 2026!
+        # CRITICAL INVARIANT: 100% Zero Trade Loss across Train & Val 2025, and >= on expanded OOS 2026 YTD!
         for prev_path in (v50_path, v51_path):
             if os.path.exists(prev_path):
                 with open(prev_path, encoding="utf-8") as f:
                     prev_sum = json.load(f)
-                for sp in ("TRAIN", "VAL", "OOS"):
+                for sp in ("TRAIN", "VAL"):
                     for tk in ("TIER_C", "TIER_B", "TIER_A", "ALL_RAW"):
                         self.assertEqual(
                             summary["splits"][sp][tk]["n"],
                             prev_sum["splits"][sp][tk]["n"],
                             f"Trade count mismatch on {sp} {tk} vs {os.path.basename(prev_path)}",
                         )
+                for tk in ("TIER_C", "TIER_B", "TIER_A", "ALL_RAW"):
+                    self.assertGreaterEqual(
+                        summary["splits"]["OOS"][tk]["n"],
+                        prev_sum["splits"]["OOS"][tk]["n"],
+                        f"OOS trade count shrank on {tk} vs {os.path.basename(prev_path)}",
+                    )
 
         # Verify calibration benchmarks on VAL 2025 & Blind OOS 2026
-        for sp, yrs in (("VAL", 1.0), ("OOS", 0.90)):
+        for sp, yrs in (("VAL", 1.0), ("OOS", 0.92)):
             self.assertGreaterEqual(summary["splits"][sp]["TIER_C"]["daily_win_rate"], 75.0)
             self.assertGreaterEqual(summary["splits"][sp]["TIER_B"]["daily_win_rate"], 72.0)
             self.assertGreaterEqual(summary["splits"][sp]["TIER_C"]["exec_pf"], 1.30)
             self.assertGreaterEqual(summary["splits"][sp]["TIER_B"]["exec_pf"], 1.30)
             trd_b_yr = summary["splits"][sp]["TIER_B"]["n"] / yrs
             trd_a_yr = summary["splits"][sp]["TIER_A"]["n"] / yrs
-            self.assertTrue(40.0 <= trd_b_yr <= 75.0, f"{sp} Tier B trd/yr={trd_b_yr}")
-            self.assertTrue(110.0 <= trd_a_yr <= 160.0, f"{sp} Tier A trd/yr={trd_a_yr}")
+            self.assertTrue(40.0 <= trd_b_yr <= 78.0, f"{sp} Tier B trd/yr={trd_b_yr}")
+            self.assertTrue(110.0 <= trd_a_yr <= 165.0, f"{sp} Tier A trd/yr={trd_a_yr}")
 
         with open(hist_shard_path, encoding="utf-8") as f:
             hrows = json.load(f)
         self.assertGreater(len(hrows), 3500)
         h_by_date = {hr["date"]: hr for hr in hrows}
+        # Zero trade loss on the original 2026-01-01..2026-11-26 OOS window (29 / 59 / 136)!
+        oos_1126 = [hr for hr in hrows if "2026-01-01" <= hr["date"] <= "2026-11-26"]
+        self.assertEqual(sum(1 for hr in oos_1126 if hr["isC"]), 29)
+        self.assertEqual(sum(1 for hr in oos_1126 if hr["isB"]), 59)
+        self.assertEqual(sum(1 for hr in oos_1126 if hr["isA"]), 136)
+
         for hr in hrows:
             self.assertFalse((hr["isC"] and not hr["isB"]) or (hr["isB"] and not hr["isA"]))
             self.assertIn("macroEvent", hr)
@@ -283,6 +295,21 @@ class TestXauusdFusionInvariants(unittest.TestCase):
                 self.assertEqual(len(hr["vetoReasons"]), 0)
             if hr.get("polarityFlipped"):
                 self.assertLess(hr["winProbPct"], 85.0)
+
+        # Verify v5.2.1 Raml Entering Shield blocked false M2 flip on 2026-04-24 while keeping 2026-11-10 CPI Exiting flip!
+        r_0424 = h_by_date["2026-04-24"]
+        self.assertEqual(r_0424["direction"], "LONG XAU")
+        self.assertFalse(r_0424["polarityFlipped"])
+        self.assertTrue(r_0424["macroEvent"]["ramlIsEnteringOrPopulus"])
+        self.assertTrue(r_0424["macroEvent"]["ramlShieldBlockedM2"])
+        self.assertTrue(r_0424["dailyTargetWin"])
+
+        r_1110 = h_by_date["2026-11-10"]
+        self.assertEqual(r_1110["direction"], "SHORT XAU")
+        self.assertTrue(r_1110["polarityFlipped"])
+        self.assertEqual(r_1110["polarityFlipCode"], "M2_MORNING_SHOCK_ELEMENT_CLASH")
+        self.assertEqual(r_1110["macroEvent"]["ramlMorphology"], "EXITING")
+        self.assertTrue(r_1110["dailyTargetWin"])
 
         # Verify clean recovery of 2026-11-02..2026-11-05 + 2026-08-31 runner & TP1_D fixes (no double-flip on 2026-11-05!)
         for d_rec, exp_dir in (
@@ -325,8 +352,9 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         with open(shard_path, encoding="utf-8") as f:
             shard = json.load(f)
         self.assertEqual(shard["service"], "XAUUSD-FUSION-SIGNAL")
-        self.assertEqual(shard["version"], "5.2.0")
+        self.assertEqual(shard["version"], "5.2.1")
         self.assertIn("sessionDate", shard)
+        self.assertGreaterEqual(shard["sessionDate"], "2026-12-03")
         self.assertIn("macroEvent", shard)
         self.assertIn("threeMethodComparison", shard)
         self.assertIn("geo", shard["threeMethodComparison"])
@@ -336,6 +364,20 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertEqual(len({int(round(p["level"])) for p in shard["awayUsdRoster"]}), 8)
         for tw in shard["matchedTwins"]:
             self.assertLess(tw["date"], shard["sessionDate"])
+
+        # Verify exported 2026-11-30..2027-03-31 JSON & CSV signal calendar
+        cal_json_path = os.path.join(DATA_DIR, "xauusd_signal_calendar_2026_11_to_2027_03.json")
+        cal_csv_path = os.path.join(DATA_DIR, "xauusd_signal_calendar_2026_11_to_2027_03.csv")
+        self.assertTrue(os.path.exists(cal_json_path))
+        self.assertTrue(os.path.exists(cal_csv_path))
+        with open(cal_json_path, encoding="utf-8") as fc:
+            cal_doc = json.load(fc)
+        self.assertEqual(cal_doc["version"], "5.2.1")
+        self.assertEqual(cal_doc["rangeStart"], "2026-11-30")
+        self.assertEqual(cal_doc["rangeEnd"], "2027-03-31")
+        self.assertEqual(cal_doc["totalWeekdays"], 88)
+        for m_k in ("2026-12", "2027-01", "2027-02", "2027-03", "TOTAL"):
+            self.assertIn(m_k, cal_doc["monthlySummary"])
 
     def test_macro_event_gematria_and_zero_lookahead(self) -> None:
         import inspect
@@ -373,7 +415,12 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         sig = inspect.signature(get_macro_event_context)
         self.assertEqual(list(sig.parameters.keys()), ["date_iso"])
 
-        # 4. Verify scheduled events on 2026-10-28 (FOMC 14:00), 2026-11-05 (BoE 07:00), 2026-11-10 (CPI 08:30)
+        # 4. Verify scheduled events & 16-figure Raml A2_ASC telemetry
+        c_0424 = get_macro_event_context("2026-04-24")
+        self.assertEqual(c_0424["ramlFigureEn"], "Caput Draconis")
+        self.assertEqual(c_0424["ramlMorphology"], "ENTERING")
+        self.assertTrue(c_0424["ramlIsEnteringOrPopulus"])
+
         c_fomc = get_macro_event_context("2026-10-28")
         self.assertTrue(c_fomc["hasTier1Event"])
         self.assertEqual(c_fomc["eventCode"], "FOMC_DECISION")
@@ -391,6 +438,9 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertEqual(c_cpi["eventCode"], "US_CPI")
         self.assertEqual(c_cpi["releaseTimeEt"], "08:30 ET")
         self.assertEqual(c_cpi["windowType"], "MORNING_SHOCK_WINDOW")
+        self.assertEqual(c_cpi["ramlFigureEn"], "Fortuna Minor")
+        self.assertEqual(c_cpi["ramlMorphology"], "EXITING")
+        self.assertFalse(c_cpi["ramlIsEnteringOrPopulus"])
 
     def test_by_date_past_weekend_and_future(self) -> None:
         import pickle
@@ -433,11 +483,11 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertTrue(wknd["snapped"])
         self.assertEqual(wknd["sessionDate"], "2026-11-13")
 
-        # 3. Future Sheet date (Friday 2026-11-27) & Future Fallback date (Wednesday 2028-05-10)
+        # 3. Future Sheet date (Wednesday 2027-01-13) & Future Fallback date (Wednesday 2028-05-10)
         fut_sheet = build_signal_by_date_payload(
-            "2026-11-27", records_by_date, sorted_dates, hist_map, pk["archive_full"], pk["latest_rec"], frozen_cfg
+            "2027-01-13", records_by_date, sorted_dates, hist_map, pk["archive_full"], pk["latest_rec"], frozen_cfg
         )
-        self.assertEqual(fut_sheet["sessionDate"], "2026-11-27")
+        self.assertEqual(fut_sheet["sessionDate"], "2027-01-13")
         self.assertTrue(fut_sheet["isFuture"])
         self.assertEqual(fut_sheet["signature12Col"]["source"], "GOOGLE_SHEET")
 

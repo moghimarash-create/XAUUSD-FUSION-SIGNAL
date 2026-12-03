@@ -226,21 +226,32 @@
     const domMeta = ELEM_META[mev.hebrewDominantElement] || { icon: "✨", fa: mev.hebrewDominantElement || "" };
     const arcMeta = ELEM_META[mev.arcanaElement] || { icon: "🔮", fa: mev.arcanaElement || "" };
 
+    const ramlSeg = mev.ramlFigureFa
+      ? ` • شکل رمل: <strong>${mev.ramlFigureFa}</strong> (<span class="ltr-num">${mev.ramlDots || ""}</span> • ${mev.ramlMorphologyFa || mev.ramlMorphology || ""})`
+      : "";
+
     txtEl.innerHTML =
       `📅 رویداد کلان امروز: <strong>${mev.eventNameFa || mev.eventNameEn}</strong> ` +
       `(<span class="ltr-num">${mev.releaseTimeEt || ""}</span>) • ` +
       `جماتریای عبری: <strong class="ltr-num">${mev.hebrewGematria ?? 0}</strong> (${domMeta.icon} ${domMeta.fa}) / ` +
-      `ابجد آرکانا: <strong class="ltr-num">${mev.ordinalGematria ?? 0} → #${mev.arcanaNumber ?? 1}</strong> (${arcMeta.icon} ${arcMeta.fa}) • ` +
+      `ابجد آرکانا: <strong class="ltr-num">${mev.ordinalGematria ?? 0} → #${mev.arcanaNumber ?? 1}</strong> (${arcMeta.icon} ${arcMeta.fa})` +
+      `${ramlSeg} • ` +
       `وضعیت: <strong>${statusFa}</strong>`;
 
     const chips = [
       `<span class="macro-pill code ltr-num">📰 ${mev.eventCode}</span>`,
       `<span class="macro-pill bias-${bias.toLowerCase()}">${statusFa}</span>`,
     ];
+    if (mev.ramlFigureFa) {
+      chips.push(`<span class="macro-pill calm">🎲 ${mev.ramlFigureFa}</span>`);
+    }
+    if (mev.ramlShieldBlockedM2) {
+      chips.unshift(`<span class="macro-pill bias-xau">🛡️ سپر داخله رمل فعال (حفظ جهت اصلی)</span>`);
+    }
     if (isMacroFlip) {
       const ruleTag = mev.macroFlipRule || card.polarityFlipCode || "";
       chips.unshift(
-        `<span class="macro-pill flip">📰🔄 چرخش قطبیت خبر + جماتریا <span class="ltr-num">(${ruleTag})</span></span>`
+        `<span class="macro-pill flip">📰🔄 چرخش قطبیت خبر + رمل <span class="ltr-num">(${ruleTag})</span></span>`
       );
     }
     bdgEl.innerHTML = chips.join("");

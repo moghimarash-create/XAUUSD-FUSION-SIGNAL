@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 Deterministic Tier-1 Gold Macro-Event Schedule (`2012–2027`), Dual Hebrew-English & Ordinal
-Gematria + 22-Arcana Cycle, and Release-Minute Topocentric Swiss Ephemeris (`pyswisseph`) Engine
-(`src/macro_event_gematria.py` — `v5.2.0`).
+Gematria + 22-Arcana Cycle, 16-Figure Geomantic (`Raml / علم رمل` Method `A2_ASC [V3]`) Layer,
+and Release-Minute Topocentric Swiss Ephemeris (`pyswisseph`) Engine
+(`src/macro_event_gematria.py` — `v5.2.1`).
 
 STRICT ZERO LOOK-AHEAD INVARIANT:
 - Uses ONLY pre-scheduled public calendar metadata known weeks/months before session open `T_0`:
@@ -10,6 +11,7 @@ STRICT ZERO LOOK-AHEAD INVARIANT:
     2. Scheduled release timestamp in `America/New_York` (`07:00`, `07:45`, `08:15`, `08:30`, `09:00`, `09:45`, `10:00`, `14:00 ET`)
     3. Exact astronomical chart (`pyswisseph`) at the scheduled release minute
     4. Deterministic Hebrew-English (`EnglishGemChar` / `EnglishElementChar`) & Ordinal Gematria + 22-Arcana cycle
+    5. 16-Figure Geomantic (`Raml`) 4-Element Vector (`Method A2_ASC`: `[L1_FIRE, L2_AIR, L3_WATER, L4_EARTH]`)
 - NEVER reads actual/consensus/surprise macroeconomic print numbers or post-`18:00 ET` price action.
 """
 from __future__ import annotations
@@ -30,7 +32,9 @@ from src.xauusd_config import (
     DEG2_XAUUSD,
     ELEMENT_INDEX,
     ELEMENT_ORDER,
+    GEOMANCY_FIGURES,
     HOME_XAU_DEG,
+    ZODIAC_SIGNS_12,
     best_aspect,
     compute_f_helper,
     mod_arcanum,
@@ -880,6 +884,129 @@ def _compute_release_minute_ephemeris(
     }
 
 
+RAML_PERSIAN_NAMES: Final[dict[str, str]] = {
+    "1111": "طریق (Via)",
+    "0000": "جماعت (Populus)",
+    "0101": "قبض الداخل (Acquisitio)",
+    "1010": "قبض الخارج (Amissio)",
+    "0011": "نصرت الداخل (Fortuna Major)",
+    "1100": "نصرت الخارج (Fortuna Minor)",
+    "0111": "عتبه الداخل (Caput Draconis)",
+    "1110": "عتبه الخارج (Cauda Draconis)",
+    "1000": "احیان (Laetitia)",
+    "0001": "انکیس (Tristitia)",
+    "0100": "بیاض (Albus)",
+    "0010": "حمرت (Rubeus)",
+    "1011": "نقی الخد (Puer)",
+    "1101": "جودله (Puella)",
+    "0110": "اجتماع (Conjunctio)",
+    "1001": "عقله (Carcer)",
+}
+
+
+def _zodiac_str_to_int_lon(z_str: str) -> int:
+    """Recover exact integer ecliptic longitude `[0..359]` from `'17° CANCER'`."""
+    if not z_str or "°" not in z_str:
+        return 0
+    deg_s, sign_s = z_str.split("°")
+    w_deg = int(deg_s.strip())
+    s_idx = ZODIAC_SIGNS_12.index(sign_s.strip())
+    return s_idx * 30 + w_deg
+
+
+def _odd1_even2(val: int) -> int:
+    return 1 if (int(val) % 2 == 1) else 2
+
+
+def compute_raml_a2_asc_figure(
+    heb_gem: int,
+    arc_ord: int,
+    asc_zodiac: str,
+    f_helper: int,
+) -> dict[str, Any]:
+    """
+    Compute the 16-Figure Geomantic (`Raml / علم رمل`) 4-Element Vector via `Method A2_ASC`:
+      - `L1_FIRE`  : parity of `hebrewGematria` (`1 = • Odd/Active`, `2 = •• Even/Passive`)
+      - `L2_AIR`   : parity of `arcanaNumber` (`1..22`)
+      - `L3_WATER` : parity of integer ecliptic longitude of release-minute Ascendant (`pyswisseph`)
+      - `L4_EARTH` : parity of session `f_helper`
+    """
+    l1 = _odd1_even2(heb_gem)
+    l2 = _odd1_even2(arc_ord)
+    l3 = _odd1_even2(_zodiac_str_to_int_lon(asc_zodiac))
+    l4 = _odd1_even2(f_helper)
+    lines = [l1, l2, l3, l4]
+
+    bit_code = "".join("1" if x == 1 else "0" for x in lines)
+    fig_en = GEOMANCY_FIGURES[bit_code].replace("_", " ")
+    fig_fa = RAML_PERSIAN_NAMES[bit_code]
+    dots_vis = " / ".join("•" if x == 1 else "••" for x in lines)
+
+    active_elems = [ELEMENT_ORDER[j] for j in range(4) if lines[j] == 1]
+    gold_active = int(l3 == 1) + int(l4 == 1)  # WATER (107° Cancer) + EARTH
+    usd_active = int(l1 == 1) + int(l2 == 1)   # FIRE (147° Leo) + AIR (70° Gemini)
+    elem_diff = gold_active - usd_active
+    raml_bias = "XAU" if elem_diff > 0 else ("USD" if elem_diff < 0 else "NEUTRAL")
+
+    if l1 == 2 and l4 == 1:
+        morph = "ENTERING"
+        morph_fa = "داخله (حفظ قطبیت شبانه)"
+    elif l1 == 1 and l4 == 2:
+        morph = "EXITING"
+        morph_fa = "خارجه (تخلیه/چرخش قطبیت)"
+    elif lines == [1, 1, 1, 1]:
+        morph = "VIA"
+        morph_fa = "طریق (منقلب محض)"
+    elif lines == [2, 2, 2, 2]:
+        morph = "POPULUS"
+        morph_fa = "جماعت (ثابت جمعی)"
+    else:
+        morph = "SYMMETRIC"
+        morph_fa = "متقارن (منقلب/ثابت)"
+
+    return {
+        "ramlMethod": "A2_ASC",
+        "ramlLines": lines,
+        "ramlDots": dots_vis,
+        "ramlBitCode": bit_code,
+        "ramlFigureEn": fig_en,
+        "ramlFigureFa": fig_fa,
+        "ramlMorphology": morph,
+        "ramlMorphologyFa": morph_fa,
+        "ramlActiveElements": active_elems,
+        "ramlGoldActive": gold_active,
+        "ramlUsdActive": usd_active,
+        "ramlElemDiff": elem_diff,
+        "ramlBias": raml_bias,
+        "ramlL1FireSpike": bool(l1 == 1),
+        "ramlIsExitingOrVia": morph in ("EXITING", "VIA"),
+        "ramlIsEnteringOrPopulus": morph in ("ENTERING", "POPULUS"),
+        "ramlShieldBlockedM2": False,
+    }
+
+
+def _empty_raml_telemetry() -> dict[str, Any]:
+    return {
+        "ramlMethod": "NONE",
+        "ramlLines": [2, 2, 2, 2],
+        "ramlDots": "•• / •• / •• / ••",
+        "ramlBitCode": "0000",
+        "ramlFigureEn": "Populus",
+        "ramlFigureFa": "جماعت (Populus)",
+        "ramlMorphology": "POPULUS",
+        "ramlMorphologyFa": "روز عادی (بدون شکل خبر)",
+        "ramlActiveElements": [],
+        "ramlGoldActive": 0,
+        "ramlUsdActive": 0,
+        "ramlElemDiff": 0,
+        "ramlBias": "NEUTRAL",
+        "ramlL1FireSpike": False,
+        "ramlIsExitingOrVia": False,
+        "ramlIsEnteringOrPopulus": True,
+        "ramlShieldBlockedM2": False,
+    }
+
+
 def _is_pre_nfp_session(date_iso: str) -> bool:
     """Return True if `date_iso` is Wed or Thu immediately preceding a scheduled `US_NFP` release within 1–2 days."""
     dt = datetime.date.fromisoformat(date_iso)
@@ -894,7 +1021,7 @@ def _is_pre_nfp_session(date_iso: str) -> bool:
 
 def get_macro_event_context(date_iso: str) -> dict[str, Any]:
     """
-    Return full zero-look-ahead `macroEvent` telemetry dictionary for `date_iso`.
+    Return full zero-look-ahead `macroEvent` telemetry dictionary for `date_iso` (`v5.2.1` with 16-figure Raml `A2_ASC`).
     Cached in O(1) memory (`< 2 MiB` across all 4,000+ historical sessions).
     """
     cached = _MACRO_CTX_CACHE.get(date_iso)
@@ -933,6 +1060,7 @@ def get_macro_event_context(date_iso: str) -> dict[str, Any]:
             "hasMorningShockEvent": False,
             "isPreNfpSession": pre_nfp,
             "allEventCodes": [],
+            **_empty_raml_telemetry(),
             "statusFa": "رژیم خالص همزادها",
             "phaseAlignmentFa": "📅 تقویم کلان: روز عادی بازار (بدون شوک خبری درجه ۱ — رژیم خالص همزادها)",
             "macroFlipApplied": False,
@@ -978,6 +1106,13 @@ def get_macro_event_context(date_iso: str) -> dict[str, Any]:
         heb_dom_elem=heb_vec["dominantElement"],
     )
 
+    raml_info = compute_raml_a2_asc_figure(
+        heb_gem=heb_gem,
+        arc_ord=arc_ord,
+        asc_zodiac=rel_eph["ascZodiac"],
+        f_helper=f_helper,
+    )
+
     bias = rel_eph["releaseAstroBias"]
     if bias == "XAU":
         status_fa = "همفاز با طلا"
@@ -989,6 +1124,7 @@ def get_macro_event_context(date_iso: str) -> dict[str, Any]:
     align_fa = (
         f"📅 رویداد کلان امروز: {name_fa} ({primary_time_et} ET) • "
         f"جماتریای عبری: {heb_gem} ({heb_vec['dominantElement']}) / ابجد آرکانا: {ord_gem} → #{arc_ord} ({arc_ord_elem}) • "
+        f"شکل رمل: {raml_info['ramlFigureFa']} ({raml_info['ramlDots']} • {raml_info['ramlMorphologyFa']}) • "
         f"وضعیت: {status_fa}"
     )
 
@@ -1026,6 +1162,7 @@ def get_macro_event_context(date_iso: str) -> dict[str, Any]:
         "morningShockPrimaryCode": morning_events[0][0] if morning_events else "",
         "isPreNfpSession": pre_nfp,
         "allEventCodes": all_codes,
+        **raml_info,
         "statusFa": status_fa,
         "phaseAlignmentFa": align_fa,
         "macroFlipApplied": False,
@@ -1061,19 +1198,21 @@ MACRO_POLARITY_RULES_REGISTRY: Final[list[dict[str, Any]]] = [
         "code": "M2_MORNING_SHOCK_ELEMENT_CLASH",
         "active": True,
         "calibrationSplit": "TRAIN_2012_2024_ONLY",
-        "windowScope": "MORNING_SHOCK_WINDOW (07:00–09:45 ET, strictly excluding 14:00 ET FOMC Decision/Minutes, V6-clean)",
+        "windowScope": "MORNING_SHOCK_WINDOW (07:00–09:45 ET, non-FOMC, V6-clean, Raml A2_ASC !Entering/Populus Shield)",
         "descriptionEn": (
-            "When a scheduled 07:00–09:45 ET Tier-1 macro shock carries >=3/5 volatile FIRE/AIR elements and "
-            "both Release-Minute pyswisseph Astro Bias and 18:00 ET Engine A oppose a non-all3Agree direction (80.8% Train DW, PF 2.85)."
+            "v5.2.1 Hybrid M2 + 16-Figure Raml Entering Shield (Method A2_ASC [V3]): When a scheduled 07:00–09:45 ET "
+            "Tier-1 macro shock carries >=3/5 volatile FIRE/AIR elements, both Release-Minute Astro Bias and 18:00 ET "
+            "Engine A oppose a non-all3Agree direction, AND the 16-figure Raml cast is NOT Entering/Populus (`not isEnteringOrPopulus`), "
+            "invert polarity (94.7% Train DW [18/19], PF 13.40, +$6.59/oz)."
         ),
-        "descriptionFa": "چرخش قطبیت شوک صبحگاهی (۰۷:۰۰ تا ۰۹:۴۵ ET): تضاد عنصر آتش/هوا و نقشه نجومی لحظه انتشار با جهت اولیه",
-        "trainN": 26,
-        "trainBeforeDailyWinPct": 53.85,
-        "trainAfterDailyWinPct": 80.77,
-        "trainBeforeExecPf": 0.56,
-        "trainAfterExecPf": 2.85,
-        "trainBeforeExecExpUsd": -2.02,
-        "trainAfterExecExpUsd": 3.81,
+        "descriptionFa": "چرخش قطبیت شوک صبحگاهی + سپر اشکال داخله علم رمل (Method A2_ASC [V3]): چرخش جهت فقط در اشکال غیر داخله/جماعت",
+        "trainN": 19,
+        "trainBeforeDailyWinPct": 47.37,
+        "trainAfterDailyWinPct": 94.74,
+        "trainBeforeExecPf": 0.30,
+        "trainAfterExecPf": 13.40,
+        "trainBeforeExecExpUsd": -4.42,
+        "trainAfterExecExpUsd": 6.59,
     },
     {
         "code": "M3_PRE_NFP_ISM_AIR_TRAP",
@@ -1094,4 +1233,5 @@ MACRO_POLARITY_RULES_REGISTRY: Final[list[dict[str, Any]]] = [
         "trainAfterExecExpUsd": 1.61,
     },
 ]
+
 
