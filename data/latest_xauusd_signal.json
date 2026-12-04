@@ -1,9 +1,9 @@
 {
   "service": "XAUUSD-FUSION-SIGNAL",
-  "version": "5.3.0",
+  "version": "5.3.1",
   "anchor": "ANCHOR_DUAL_POLE_1800",
   "feedSource": "CACHED_VERIFIED_FEED",
-  "lastUpdatedUtc": "2026-12-04T05:37:39Z",
+  "lastUpdatedUtc": "2026-12-04T06:59:58Z",
   "sessionDate": "2026-12-03",
   "weekday": "Thursday",
   "candleOpenUtc": "2026-12-02T23:00:00Z",
@@ -119,6 +119,11 @@
         9,
         12
       ],
+      "sum4": 31,
+      "hot": 10,
+      "cold": 21,
+      "dry": 16,
+      "moist": 15,
       "bitCode": "0001",
       "dots": "•• / •• / •• / •",
       "figureEn": "Tristitia",
@@ -132,6 +137,11 @@
         9,
         9
       ],
+      "sum4": 31,
+      "hot": 13,
+      "cold": 18,
+      "dry": 16,
+      "moist": 15,
       "bitCode": "0001",
       "dots": "•• / •• / •• / •",
       "figureEn": "Tristitia",
@@ -155,6 +165,11 @@
           6,
           12
         ],
+        "sum4": 26,
+        "hot": 8,
+        "cold": 18,
+        "dry": 14,
+        "moist": 12,
         "bitCode": "0001",
         "dots": "•• / •• / •• / •",
         "figureEn": "Tristitia",
@@ -168,6 +183,11 @@
           6,
           9
         ],
+        "sum4": 26,
+        "hot": 11,
+        "cold": 15,
+        "dry": 14,
+        "moist": 12,
         "bitCode": "0001",
         "dots": "•• / •• / •• / •",
         "figureEn": "Tristitia",
@@ -175,6 +195,149 @@
         "score": -3
       },
       "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+    },
+    "s2r2Table": {
+      "mode": "S2R2_LIVE_CHANNEL",
+      "fHelper": 20,
+      "xauPoleVec": [
+        2,
+        6,
+        6,
+        12
+      ],
+      "usdPoleVec": [
+        5,
+        6,
+        6,
+        9
+      ],
+      "openVec": [
+        2,
+        0,
+        3,
+        0
+      ],
+      "entryOpen": 3687.1,
+      "s2Level": 3549.9,
+      "r2Level": 3771.3,
+      "degS2R2": 223,
+      "decanS2R2": 23,
+      "decanLabel": "Scorpio D2",
+      "zodiacLabel": "13° SCORPIO",
+      "channelPosPct": 62.0,
+      "xauTeam": {
+        "vec": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "sum4": 31,
+        "hot": 10,
+        "cold": 21,
+        "dry": 16,
+        "moist": 15,
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          7,
+          6,
+          9,
+          9
+        ],
+        "sum4": 31,
+        "hot": 13,
+        "cold": 18,
+        "dry": 16,
+        "moist": 15,
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "ramlDir": "TIE",
+      "winnerAction": "TIE",
+      "confluence": "TIE",
+      "confluenceMultiplier": 1.0,
+      "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+    },
+    "vbaExcelTable": {
+      "mode": "VBA_GD_FIX_V2_AVG",
+      "fHelper": 20,
+      "xauPoleVec": [
+        4,
+        6,
+        4,
+        5
+      ],
+      "usdPoleVec": [
+        4,
+        6,
+        6,
+        3
+      ],
+      "openVec": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "entryOpen": 3687.1,
+      "openFixDeg": 87,
+      "openFixDecan": 9,
+      "openFixZodiac": "27° GEMINI",
+      "xauTeam": {
+        "vec": [
+          7,
+          7,
+          5,
+          5
+        ],
+        "sum4": 24,
+        "avg": 6.0,
+        "cmpBits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "bitCode": "1100",
+        "dots": "• / • / •• / ••",
+        "figureEn": "Fortuna Minor",
+        "figureFa": "نصرت خارجه (Fortuna Minor)",
+        "score": 1
+      },
+      "usdTeam": {
+        "vec": [
+          7,
+          7,
+          7,
+          3
+        ],
+        "sum4": 24,
+        "avg": 6.0,
+        "cmpBits": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "bitCode": "1110",
+        "dots": "• / • / • / ••",
+        "figureEn": "Cauda Draconis",
+        "figureFa": "ذنب (Cauda Draconis)",
+        "score": -2
+      },
+      "ramlDir": "XAU",
+      "winnerAction": "LONG XAU",
+      "confluence": "AGREE",
+      "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
     }
   },
   "sniperDemotedBToA": false,
@@ -2570,6 +2733,11 @@
           9,
           12
         ],
+        "sum4": 31,
+        "hot": 10,
+        "cold": 21,
+        "dry": 16,
+        "moist": 15,
         "bitCode": "0001",
         "dots": "•• / •• / •• / •",
         "figureEn": "Tristitia",
@@ -2583,6 +2751,11 @@
           9,
           9
         ],
+        "sum4": 31,
+        "hot": 13,
+        "cold": 18,
+        "dry": 16,
+        "moist": 15,
         "bitCode": "0001",
         "dots": "•• / •• / •• / •",
         "figureEn": "Tristitia",
@@ -2606,6 +2779,11 @@
             6,
             12
           ],
+          "sum4": 26,
+          "hot": 8,
+          "cold": 18,
+          "dry": 14,
+          "moist": 12,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -2619,6 +2797,11 @@
             6,
             9
           ],
+          "sum4": 26,
+          "hot": 11,
+          "cold": 15,
+          "dry": 14,
+          "moist": 12,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -2626,6 +2809,149 @@
           "score": -3
         },
         "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+      },
+      "s2r2Table": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "fHelper": 20,
+        "xauPoleVec": [
+          2,
+          6,
+          6,
+          12
+        ],
+        "usdPoleVec": [
+          5,
+          6,
+          6,
+          9
+        ],
+        "openVec": [
+          2,
+          0,
+          3,
+          0
+        ],
+        "entryOpen": 3687.1,
+        "s2Level": 3549.9,
+        "r2Level": 3771.3,
+        "degS2R2": 223,
+        "decanS2R2": 23,
+        "decanLabel": "Scorpio D2",
+        "zodiacLabel": "13° SCORPIO",
+        "channelPosPct": 62.0,
+        "xauTeam": {
+          "vec": [
+            4,
+            6,
+            9,
+            12
+          ],
+          "sum4": 31,
+          "hot": 10,
+          "cold": 21,
+          "dry": 16,
+          "moist": 15,
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            7,
+            6,
+            9,
+            9
+          ],
+          "sum4": 31,
+          "hot": 13,
+          "cold": 18,
+          "dry": 16,
+          "moist": 15,
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "ramlDir": "TIE",
+        "winnerAction": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+      },
+      "vbaExcelTable": {
+        "mode": "VBA_GD_FIX_V2_AVG",
+        "fHelper": 20,
+        "xauPoleVec": [
+          4,
+          6,
+          4,
+          5
+        ],
+        "usdPoleVec": [
+          4,
+          6,
+          6,
+          3
+        ],
+        "openVec": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "entryOpen": 3687.1,
+        "openFixDeg": 87,
+        "openFixDecan": 9,
+        "openFixZodiac": "27° GEMINI",
+        "xauTeam": {
+          "vec": [
+            7,
+            7,
+            5,
+            5
+          ],
+          "sum4": 24,
+          "avg": 6.0,
+          "cmpBits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "bitCode": "1100",
+          "dots": "• / • / •• / ••",
+          "figureEn": "Fortuna Minor",
+          "figureFa": "نصرت خارجه (Fortuna Minor)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            7,
+            7,
+            7,
+            3
+          ],
+          "sum4": 24,
+          "avg": 6.0,
+          "cmpBits": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "bitCode": "1110",
+          "dots": "• / • / • / ••",
+          "figureEn": "Cauda Draconis",
+          "figureFa": "ذنب (Cauda Draconis)",
+          "score": -2
+        },
+        "ramlDir": "XAU",
+        "winnerAction": "LONG XAU",
+        "confluence": "AGREE",
+        "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
       }
     },
     "sniper_demoted_b_to_a": false,
@@ -2820,6 +3146,11 @@
           9,
           12
         ],
+        "sum4": 31,
+        "hot": 10,
+        "cold": 21,
+        "dry": 16,
+        "moist": 15,
         "bitCode": "0001",
         "dots": "•• / •• / •• / •",
         "figureEn": "Tristitia",
@@ -2833,6 +3164,11 @@
           9,
           9
         ],
+        "sum4": 31,
+        "hot": 13,
+        "cold": 18,
+        "dry": 16,
+        "moist": 15,
         "bitCode": "0001",
         "dots": "•• / •• / •• / •",
         "figureEn": "Tristitia",
@@ -2856,6 +3192,11 @@
             6,
             12
           ],
+          "sum4": 26,
+          "hot": 8,
+          "cold": 18,
+          "dry": 14,
+          "moist": 12,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -2869,6 +3210,11 @@
             6,
             9
           ],
+          "sum4": 26,
+          "hot": 11,
+          "cold": 15,
+          "dry": 14,
+          "moist": 12,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -2876,6 +3222,149 @@
           "score": -3
         },
         "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+      },
+      "s2r2Table": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "fHelper": 20,
+        "xauPoleVec": [
+          2,
+          6,
+          6,
+          12
+        ],
+        "usdPoleVec": [
+          5,
+          6,
+          6,
+          9
+        ],
+        "openVec": [
+          2,
+          0,
+          3,
+          0
+        ],
+        "entryOpen": 3687.1,
+        "s2Level": 3549.9,
+        "r2Level": 3771.3,
+        "degS2R2": 223,
+        "decanS2R2": 23,
+        "decanLabel": "Scorpio D2",
+        "zodiacLabel": "13° SCORPIO",
+        "channelPosPct": 62.0,
+        "xauTeam": {
+          "vec": [
+            4,
+            6,
+            9,
+            12
+          ],
+          "sum4": 31,
+          "hot": 10,
+          "cold": 21,
+          "dry": 16,
+          "moist": 15,
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            7,
+            6,
+            9,
+            9
+          ],
+          "sum4": 31,
+          "hot": 13,
+          "cold": 18,
+          "dry": 16,
+          "moist": 15,
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "ramlDir": "TIE",
+        "winnerAction": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+      },
+      "vbaExcelTable": {
+        "mode": "VBA_GD_FIX_V2_AVG",
+        "fHelper": 20,
+        "xauPoleVec": [
+          4,
+          6,
+          4,
+          5
+        ],
+        "usdPoleVec": [
+          4,
+          6,
+          6,
+          3
+        ],
+        "openVec": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "entryOpen": 3687.1,
+        "openFixDeg": 87,
+        "openFixDecan": 9,
+        "openFixZodiac": "27° GEMINI",
+        "xauTeam": {
+          "vec": [
+            7,
+            7,
+            5,
+            5
+          ],
+          "sum4": 24,
+          "avg": 6.0,
+          "cmpBits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "bitCode": "1100",
+          "dots": "• / • / •• / ••",
+          "figureEn": "Fortuna Minor",
+          "figureFa": "نصرت خارجه (Fortuna Minor)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            7,
+            7,
+            7,
+            3
+          ],
+          "sum4": 24,
+          "avg": 6.0,
+          "cmpBits": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "bitCode": "1110",
+          "dots": "• / • / • / ••",
+          "figureEn": "Cauda Draconis",
+          "figureFa": "ذنب (Cauda Draconis)",
+          "score": -2
+        },
+        "ramlDir": "XAU",
+        "winnerAction": "LONG XAU",
+        "confluence": "AGREE",
+        "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
       }
     },
     "sniperDemotedBToA": false,
@@ -5271,6 +5760,11 @@
             9,
             12
           ],
+          "sum4": 31,
+          "hot": 10,
+          "cold": 21,
+          "dry": 16,
+          "moist": 15,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -5284,6 +5778,11 @@
             9,
             9
           ],
+          "sum4": 31,
+          "hot": 13,
+          "cold": 18,
+          "dry": 16,
+          "moist": 15,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -5307,6 +5806,11 @@
               6,
               12
             ],
+            "sum4": 26,
+            "hot": 8,
+            "cold": 18,
+            "dry": 14,
+            "moist": 12,
             "bitCode": "0001",
             "dots": "•• / •• / •• / •",
             "figureEn": "Tristitia",
@@ -5320,6 +5824,11 @@
               6,
               9
             ],
+            "sum4": 26,
+            "hot": 11,
+            "cold": 15,
+            "dry": 14,
+            "moist": 12,
             "bitCode": "0001",
             "dots": "•• / •• / •• / •",
             "figureEn": "Tristitia",
@@ -5327,6 +5836,149 @@
             "score": -3
           },
           "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+        },
+        "s2r2Table": {
+          "mode": "S2R2_LIVE_CHANNEL",
+          "fHelper": 20,
+          "xauPoleVec": [
+            2,
+            6,
+            6,
+            12
+          ],
+          "usdPoleVec": [
+            5,
+            6,
+            6,
+            9
+          ],
+          "openVec": [
+            2,
+            0,
+            3,
+            0
+          ],
+          "entryOpen": 3687.1,
+          "s2Level": 3549.9,
+          "r2Level": 3771.3,
+          "degS2R2": 223,
+          "decanS2R2": 23,
+          "decanLabel": "Scorpio D2",
+          "zodiacLabel": "13° SCORPIO",
+          "channelPosPct": 62.0,
+          "xauTeam": {
+            "vec": [
+              4,
+              6,
+              9,
+              12
+            ],
+            "sum4": 31,
+            "hot": 10,
+            "cold": 21,
+            "dry": 16,
+            "moist": 15,
+            "bitCode": "0001",
+            "dots": "•• / •• / •• / •",
+            "figureEn": "Tristitia",
+            "figureFa": "انکیس (Tristitia)",
+            "score": -3
+          },
+          "usdTeam": {
+            "vec": [
+              7,
+              6,
+              9,
+              9
+            ],
+            "sum4": 31,
+            "hot": 13,
+            "cold": 18,
+            "dry": 16,
+            "moist": 15,
+            "bitCode": "0001",
+            "dots": "•• / •• / •• / •",
+            "figureEn": "Tristitia",
+            "figureFa": "انکیس (Tristitia)",
+            "score": -3
+          },
+          "ramlDir": "TIE",
+          "winnerAction": "TIE",
+          "confluence": "TIE",
+          "confluenceMultiplier": 1.0,
+          "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+        },
+        "vbaExcelTable": {
+          "mode": "VBA_GD_FIX_V2_AVG",
+          "fHelper": 20,
+          "xauPoleVec": [
+            4,
+            6,
+            4,
+            5
+          ],
+          "usdPoleVec": [
+            4,
+            6,
+            6,
+            3
+          ],
+          "openVec": [
+            3,
+            1,
+            1,
+            0
+          ],
+          "entryOpen": 3687.1,
+          "openFixDeg": 87,
+          "openFixDecan": 9,
+          "openFixZodiac": "27° GEMINI",
+          "xauTeam": {
+            "vec": [
+              7,
+              7,
+              5,
+              5
+            ],
+            "sum4": 24,
+            "avg": 6.0,
+            "cmpBits": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "bitCode": "1100",
+            "dots": "• / • / •• / ••",
+            "figureEn": "Fortuna Minor",
+            "figureFa": "نصرت خارجه (Fortuna Minor)",
+            "score": 1
+          },
+          "usdTeam": {
+            "vec": [
+              7,
+              7,
+              7,
+              3
+            ],
+            "sum4": 24,
+            "avg": 6.0,
+            "cmpBits": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "bitCode": "1110",
+            "dots": "• / • / • / ••",
+            "figureEn": "Cauda Draconis",
+            "figureFa": "ذنب (Cauda Draconis)",
+            "score": -2
+          },
+          "ramlDir": "XAU",
+          "winnerAction": "LONG XAU",
+          "confluence": "AGREE",
+          "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
         }
       },
       "sniper_demoted_b_to_a": false,
@@ -5521,6 +6173,11 @@
           10,
           9
         ],
+        "sum4": 31,
+        "hot": 12,
+        "cold": 19,
+        "dry": 12,
+        "moist": 19,
         "bitCode": "0010",
         "dots": "•• / •• / • / ••",
         "figureEn": "Albus",
@@ -5534,6 +6191,11 @@
           10,
           9
         ],
+        "sum4": 31,
+        "hot": 12,
+        "cold": 19,
+        "dry": 12,
+        "moist": 19,
         "bitCode": "0010",
         "dots": "•• / •• / • / ••",
         "figureEn": "Albus",
@@ -5557,6 +6219,11 @@
             7,
             8
           ],
+          "sum4": 26,
+          "hot": 11,
+          "cold": 15,
+          "dry": 11,
+          "moist": 15,
           "bitCode": "0010",
           "dots": "•• / •• / • / ••",
           "figureEn": "Albus",
@@ -5570,6 +6237,11 @@
             7,
             8
           ],
+          "sum4": 26,
+          "hot": 11,
+          "cold": 15,
+          "dry": 11,
+          "moist": 15,
           "bitCode": "0010",
           "dots": "•• / •• / • / ••",
           "figureEn": "Albus",
@@ -5577,6 +6249,149 @@
           "score": 1
         },
         "summaryFa": "قطب خالص: طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ مساوی قطب خالص (1.00x)"
+      },
+      "s2r2Table": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "fHelper": 24,
+        "xauPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "usdPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "openVec": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "entryOpen": 3758.8,
+        "s2Level": 3654.87,
+        "r2Level": 3882.2,
+        "degS2R2": 164,
+        "decanS2R2": 17,
+        "decanLabel": "Virgo D2",
+        "zodiacLabel": "14° VIRGO",
+        "channelPosPct": 45.7,
+        "xauTeam": {
+          "vec": [
+            3,
+            9,
+            10,
+            9
+          ],
+          "sum4": 31,
+          "hot": 12,
+          "cold": 19,
+          "dry": 12,
+          "moist": 19,
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            9,
+            10,
+            9
+          ],
+          "sum4": 31,
+          "hot": 12,
+          "cold": 19,
+          "dry": 12,
+          "moist": 19,
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "ramlDir": "TIE",
+        "winnerAction": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+      },
+      "vbaExcelTable": {
+        "mode": "VBA_GD_FIX_V2_AVG",
+        "fHelper": 24,
+        "xauPoleVec": [
+          4,
+          4,
+          6,
+          6
+        ],
+        "usdPoleVec": [
+          3,
+          6,
+          4,
+          7
+        ],
+        "openVec": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "entryOpen": 3758.8,
+        "openFixDeg": 158,
+        "openFixDecan": 16,
+        "openFixZodiac": "8° VIRGO",
+        "xauTeam": {
+          "vec": [
+            4,
+            7,
+            6,
+            8
+          ],
+          "sum4": 25,
+          "avg": 6.25,
+          "cmpBits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bitCode": "0101",
+          "dots": "•• / • / •• / •",
+          "figureEn": "Acquisitio",
+          "figureFa": "قبض داخل (Acquisitio)",
+          "score": 3
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            9,
+            4,
+            9
+          ],
+          "sum4": 25,
+          "avg": 6.25,
+          "cmpBits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bitCode": "0101",
+          "dots": "•• / • / •• / •",
+          "figureEn": "Acquisitio",
+          "figureFa": "قبض داخل (Acquisitio)",
+          "score": 3
+        },
+        "ramlDir": "TIE",
+        "winnerAction": "TIE",
+        "confluence": "TIE",
+        "badgeFa": "⚖️ مساوی / بدون رأی"
       }
     },
     "sniperDemotedBToA": false,
@@ -7959,6 +8774,11 @@
             10,
             9
           ],
+          "sum4": 31,
+          "hot": 12,
+          "cold": 19,
+          "dry": 12,
+          "moist": 19,
           "bitCode": "0010",
           "dots": "•• / •• / • / ••",
           "figureEn": "Albus",
@@ -7972,6 +8792,11 @@
             10,
             9
           ],
+          "sum4": 31,
+          "hot": 12,
+          "cold": 19,
+          "dry": 12,
+          "moist": 19,
           "bitCode": "0010",
           "dots": "•• / •• / • / ••",
           "figureEn": "Albus",
@@ -7995,6 +8820,11 @@
               7,
               8
             ],
+            "sum4": 26,
+            "hot": 11,
+            "cold": 15,
+            "dry": 11,
+            "moist": 15,
             "bitCode": "0010",
             "dots": "•• / •• / • / ••",
             "figureEn": "Albus",
@@ -8008,6 +8838,11 @@
               7,
               8
             ],
+            "sum4": 26,
+            "hot": 11,
+            "cold": 15,
+            "dry": 11,
+            "moist": 15,
             "bitCode": "0010",
             "dots": "•• / •• / • / ••",
             "figureEn": "Albus",
@@ -8015,6 +8850,149 @@
             "score": 1
           },
           "summaryFa": "قطب خالص: طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ مساوی قطب خالص (1.00x)"
+        },
+        "s2r2Table": {
+          "mode": "S2R2_LIVE_CHANNEL",
+          "fHelper": 24,
+          "xauPoleVec": [
+            3,
+            8,
+            7,
+            8
+          ],
+          "usdPoleVec": [
+            3,
+            8,
+            7,
+            8
+          ],
+          "openVec": [
+            0,
+            1,
+            3,
+            1
+          ],
+          "entryOpen": 3758.8,
+          "s2Level": 3654.87,
+          "r2Level": 3882.2,
+          "degS2R2": 164,
+          "decanS2R2": 17,
+          "decanLabel": "Virgo D2",
+          "zodiacLabel": "14° VIRGO",
+          "channelPosPct": 45.7,
+          "xauTeam": {
+            "vec": [
+              3,
+              9,
+              10,
+              9
+            ],
+            "sum4": 31,
+            "hot": 12,
+            "cold": 19,
+            "dry": 12,
+            "moist": 19,
+            "bitCode": "0010",
+            "dots": "•• / •• / • / ••",
+            "figureEn": "Albus",
+            "figureFa": "بیاض (Albus)",
+            "score": 1
+          },
+          "usdTeam": {
+            "vec": [
+              3,
+              9,
+              10,
+              9
+            ],
+            "sum4": 31,
+            "hot": 12,
+            "cold": 19,
+            "dry": 12,
+            "moist": 19,
+            "bitCode": "0010",
+            "dots": "•• / •• / • / ••",
+            "figureEn": "Albus",
+            "figureFa": "بیاض (Albus)",
+            "score": 1
+          },
+          "ramlDir": "TIE",
+          "winnerAction": "TIE",
+          "confluence": "TIE",
+          "confluenceMultiplier": 1.0,
+          "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+        },
+        "vbaExcelTable": {
+          "mode": "VBA_GD_FIX_V2_AVG",
+          "fHelper": 24,
+          "xauPoleVec": [
+            4,
+            4,
+            6,
+            6
+          ],
+          "usdPoleVec": [
+            3,
+            6,
+            4,
+            7
+          ],
+          "openVec": [
+            0,
+            3,
+            0,
+            2
+          ],
+          "entryOpen": 3758.8,
+          "openFixDeg": 158,
+          "openFixDecan": 16,
+          "openFixZodiac": "8° VIRGO",
+          "xauTeam": {
+            "vec": [
+              4,
+              7,
+              6,
+              8
+            ],
+            "sum4": 25,
+            "avg": 6.25,
+            "cmpBits": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "bitCode": "0101",
+            "dots": "•• / • / •• / •",
+            "figureEn": "Acquisitio",
+            "figureFa": "قبض داخل (Acquisitio)",
+            "score": 3
+          },
+          "usdTeam": {
+            "vec": [
+              3,
+              9,
+              4,
+              9
+            ],
+            "sum4": 25,
+            "avg": 6.25,
+            "cmpBits": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "bitCode": "0101",
+            "dots": "•• / • / •• / •",
+            "figureEn": "Acquisitio",
+            "figureFa": "قبض داخل (Acquisitio)",
+            "score": 3
+          },
+          "ramlDir": "TIE",
+          "winnerAction": "TIE",
+          "confluence": "TIE",
+          "badgeFa": "⚖️ مساوی / بدون رأی"
         }
       },
       "sniper_demoted_b_to_a": false,
@@ -8210,6 +9188,11 @@
           9,
           12
         ],
+        "sum4": 31,
+        "hot": 10,
+        "cold": 21,
+        "dry": 16,
+        "moist": 15,
         "bitCode": "0001",
         "dots": "•• / •• / •• / •",
         "figureEn": "Tristitia",
@@ -8223,6 +9206,11 @@
           9,
           9
         ],
+        "sum4": 31,
+        "hot": 13,
+        "cold": 18,
+        "dry": 16,
+        "moist": 15,
         "bitCode": "0001",
         "dots": "•• / •• / •• / •",
         "figureEn": "Tristitia",
@@ -8246,6 +9234,11 @@
             6,
             12
           ],
+          "sum4": 26,
+          "hot": 8,
+          "cold": 18,
+          "dry": 14,
+          "moist": 12,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -8259,6 +9252,11 @@
             6,
             9
           ],
+          "sum4": 26,
+          "hot": 11,
+          "cold": 15,
+          "dry": 14,
+          "moist": 12,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -8266,6 +9264,149 @@
           "score": -3
         },
         "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+      },
+      "s2r2Table": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "fHelper": 20,
+        "xauPoleVec": [
+          2,
+          6,
+          6,
+          12
+        ],
+        "usdPoleVec": [
+          5,
+          6,
+          6,
+          9
+        ],
+        "openVec": [
+          2,
+          0,
+          3,
+          0
+        ],
+        "entryOpen": 3687.1,
+        "s2Level": 3549.9,
+        "r2Level": 3771.3,
+        "degS2R2": 223,
+        "decanS2R2": 23,
+        "decanLabel": "Scorpio D2",
+        "zodiacLabel": "13° SCORPIO",
+        "channelPosPct": 62.0,
+        "xauTeam": {
+          "vec": [
+            4,
+            6,
+            9,
+            12
+          ],
+          "sum4": 31,
+          "hot": 10,
+          "cold": 21,
+          "dry": 16,
+          "moist": 15,
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            7,
+            6,
+            9,
+            9
+          ],
+          "sum4": 31,
+          "hot": 13,
+          "cold": 18,
+          "dry": 16,
+          "moist": 15,
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "ramlDir": "TIE",
+        "winnerAction": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+      },
+      "vbaExcelTable": {
+        "mode": "VBA_GD_FIX_V2_AVG",
+        "fHelper": 20,
+        "xauPoleVec": [
+          4,
+          6,
+          4,
+          5
+        ],
+        "usdPoleVec": [
+          4,
+          6,
+          6,
+          3
+        ],
+        "openVec": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "entryOpen": 3687.1,
+        "openFixDeg": 87,
+        "openFixDecan": 9,
+        "openFixZodiac": "27° GEMINI",
+        "xauTeam": {
+          "vec": [
+            7,
+            7,
+            5,
+            5
+          ],
+          "sum4": 24,
+          "avg": 6.0,
+          "cmpBits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "bitCode": "1100",
+          "dots": "• / • / •• / ••",
+          "figureEn": "Fortuna Minor",
+          "figureFa": "نصرت خارجه (Fortuna Minor)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            7,
+            7,
+            7,
+            3
+          ],
+          "sum4": 24,
+          "avg": 6.0,
+          "cmpBits": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "bitCode": "1110",
+          "dots": "• / • / • / ••",
+          "figureEn": "Cauda Draconis",
+          "figureFa": "ذنب (Cauda Draconis)",
+          "score": -2
+        },
+        "ramlDir": "XAU",
+        "winnerAction": "LONG XAU",
+        "confluence": "AGREE",
+        "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
       }
     },
     "sniperDemotedBToA": false,
@@ -10661,6 +11802,11 @@
             9,
             12
           ],
+          "sum4": 31,
+          "hot": 10,
+          "cold": 21,
+          "dry": 16,
+          "moist": 15,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -10674,6 +11820,11 @@
             9,
             9
           ],
+          "sum4": 31,
+          "hot": 13,
+          "cold": 18,
+          "dry": 16,
+          "moist": 15,
           "bitCode": "0001",
           "dots": "•• / •• / •• / •",
           "figureEn": "Tristitia",
@@ -10697,6 +11848,11 @@
               6,
               12
             ],
+            "sum4": 26,
+            "hot": 8,
+            "cold": 18,
+            "dry": 14,
+            "moist": 12,
             "bitCode": "0001",
             "dots": "•• / •• / •• / •",
             "figureEn": "Tristitia",
@@ -10710,6 +11866,11 @@
               6,
               9
             ],
+            "sum4": 26,
+            "hot": 11,
+            "cold": 15,
+            "dry": 14,
+            "moist": 12,
             "bitCode": "0001",
             "dots": "•• / •• / •• / •",
             "figureEn": "Tristitia",
@@ -10717,6 +11878,149 @@
             "score": -3
           },
           "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+        },
+        "s2r2Table": {
+          "mode": "S2R2_LIVE_CHANNEL",
+          "fHelper": 20,
+          "xauPoleVec": [
+            2,
+            6,
+            6,
+            12
+          ],
+          "usdPoleVec": [
+            5,
+            6,
+            6,
+            9
+          ],
+          "openVec": [
+            2,
+            0,
+            3,
+            0
+          ],
+          "entryOpen": 3687.1,
+          "s2Level": 3549.9,
+          "r2Level": 3771.3,
+          "degS2R2": 223,
+          "decanS2R2": 23,
+          "decanLabel": "Scorpio D2",
+          "zodiacLabel": "13° SCORPIO",
+          "channelPosPct": 62.0,
+          "xauTeam": {
+            "vec": [
+              4,
+              6,
+              9,
+              12
+            ],
+            "sum4": 31,
+            "hot": 10,
+            "cold": 21,
+            "dry": 16,
+            "moist": 15,
+            "bitCode": "0001",
+            "dots": "•• / •• / •• / •",
+            "figureEn": "Tristitia",
+            "figureFa": "انکیس (Tristitia)",
+            "score": -3
+          },
+          "usdTeam": {
+            "vec": [
+              7,
+              6,
+              9,
+              9
+            ],
+            "sum4": 31,
+            "hot": 13,
+            "cold": 18,
+            "dry": 16,
+            "moist": 15,
+            "bitCode": "0001",
+            "dots": "•• / •• / •• / •",
+            "figureEn": "Tristitia",
+            "figureFa": "انکیس (Tristitia)",
+            "score": -3
+          },
+          "ramlDir": "TIE",
+          "winnerAction": "TIE",
+          "confluence": "TIE",
+          "confluenceMultiplier": 1.0,
+          "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+        },
+        "vbaExcelTable": {
+          "mode": "VBA_GD_FIX_V2_AVG",
+          "fHelper": 20,
+          "xauPoleVec": [
+            4,
+            6,
+            4,
+            5
+          ],
+          "usdPoleVec": [
+            4,
+            6,
+            6,
+            3
+          ],
+          "openVec": [
+            3,
+            1,
+            1,
+            0
+          ],
+          "entryOpen": 3687.1,
+          "openFixDeg": 87,
+          "openFixDecan": 9,
+          "openFixZodiac": "27° GEMINI",
+          "xauTeam": {
+            "vec": [
+              7,
+              7,
+              5,
+              5
+            ],
+            "sum4": 24,
+            "avg": 6.0,
+            "cmpBits": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "bitCode": "1100",
+            "dots": "• / • / •• / ••",
+            "figureEn": "Fortuna Minor",
+            "figureFa": "نصرت خارجه (Fortuna Minor)",
+            "score": 1
+          },
+          "usdTeam": {
+            "vec": [
+              7,
+              7,
+              7,
+              3
+            ],
+            "sum4": 24,
+            "avg": 6.0,
+            "cmpBits": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "bitCode": "1110",
+            "dots": "• / • / • / ••",
+            "figureEn": "Cauda Draconis",
+            "figureFa": "ذنب (Cauda Draconis)",
+            "score": -2
+          },
+          "ramlDir": "XAU",
+          "winnerAction": "LONG XAU",
+          "confluence": "AGREE",
+          "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
         }
       },
       "sniper_demoted_b_to_a": false,
@@ -10911,6 +12215,11 @@
           10,
           9
         ],
+        "sum4": 31,
+        "hot": 12,
+        "cold": 19,
+        "dry": 12,
+        "moist": 19,
         "bitCode": "0010",
         "dots": "•• / •• / • / ••",
         "figureEn": "Albus",
@@ -10924,6 +12233,11 @@
           10,
           9
         ],
+        "sum4": 31,
+        "hot": 12,
+        "cold": 19,
+        "dry": 12,
+        "moist": 19,
         "bitCode": "0010",
         "dots": "•• / •• / • / ••",
         "figureEn": "Albus",
@@ -10947,6 +12261,11 @@
             7,
             8
           ],
+          "sum4": 26,
+          "hot": 11,
+          "cold": 15,
+          "dry": 11,
+          "moist": 15,
           "bitCode": "0010",
           "dots": "•• / •• / • / ••",
           "figureEn": "Albus",
@@ -10960,6 +12279,11 @@
             7,
             8
           ],
+          "sum4": 26,
+          "hot": 11,
+          "cold": 15,
+          "dry": 11,
+          "moist": 15,
           "bitCode": "0010",
           "dots": "•• / •• / • / ••",
           "figureEn": "Albus",
@@ -10967,6 +12291,149 @@
           "score": 1
         },
         "summaryFa": "قطب خالص: طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ مساوی قطب خالص (1.00x)"
+      },
+      "s2r2Table": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "fHelper": 24,
+        "xauPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "usdPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "openVec": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "entryOpen": 3758.8,
+        "s2Level": 3654.87,
+        "r2Level": 3882.2,
+        "degS2R2": 164,
+        "decanS2R2": 17,
+        "decanLabel": "Virgo D2",
+        "zodiacLabel": "14° VIRGO",
+        "channelPosPct": 45.7,
+        "xauTeam": {
+          "vec": [
+            3,
+            9,
+            10,
+            9
+          ],
+          "sum4": 31,
+          "hot": 12,
+          "cold": 19,
+          "dry": 12,
+          "moist": 19,
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            9,
+            10,
+            9
+          ],
+          "sum4": 31,
+          "hot": 12,
+          "cold": 19,
+          "dry": 12,
+          "moist": 19,
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "ramlDir": "TIE",
+        "winnerAction": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+      },
+      "vbaExcelTable": {
+        "mode": "VBA_GD_FIX_V2_AVG",
+        "fHelper": 24,
+        "xauPoleVec": [
+          4,
+          4,
+          6,
+          6
+        ],
+        "usdPoleVec": [
+          3,
+          6,
+          4,
+          7
+        ],
+        "openVec": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "entryOpen": 3758.8,
+        "openFixDeg": 158,
+        "openFixDecan": 16,
+        "openFixZodiac": "8° VIRGO",
+        "xauTeam": {
+          "vec": [
+            4,
+            7,
+            6,
+            8
+          ],
+          "sum4": 25,
+          "avg": 6.25,
+          "cmpBits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bitCode": "0101",
+          "dots": "•• / • / •• / •",
+          "figureEn": "Acquisitio",
+          "figureFa": "قبض داخل (Acquisitio)",
+          "score": 3
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            9,
+            4,
+            9
+          ],
+          "sum4": 25,
+          "avg": 6.25,
+          "cmpBits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bitCode": "0101",
+          "dots": "•• / • / •• / •",
+          "figureEn": "Acquisitio",
+          "figureFa": "قبض داخل (Acquisitio)",
+          "score": 3
+        },
+        "ramlDir": "TIE",
+        "winnerAction": "TIE",
+        "confluence": "TIE",
+        "badgeFa": "⚖️ مساوی / بدون رأی"
       }
     },
     "sniperDemotedBToA": false,
@@ -13349,6 +14816,11 @@
             10,
             9
           ],
+          "sum4": 31,
+          "hot": 12,
+          "cold": 19,
+          "dry": 12,
+          "moist": 19,
           "bitCode": "0010",
           "dots": "•• / •• / • / ••",
           "figureEn": "Albus",
@@ -13362,6 +14834,11 @@
             10,
             9
           ],
+          "sum4": 31,
+          "hot": 12,
+          "cold": 19,
+          "dry": 12,
+          "moist": 19,
           "bitCode": "0010",
           "dots": "•• / •• / • / ••",
           "figureEn": "Albus",
@@ -13385,6 +14862,11 @@
               7,
               8
             ],
+            "sum4": 26,
+            "hot": 11,
+            "cold": 15,
+            "dry": 11,
+            "moist": 15,
             "bitCode": "0010",
             "dots": "•• / •• / • / ••",
             "figureEn": "Albus",
@@ -13398,6 +14880,11 @@
               7,
               8
             ],
+            "sum4": 26,
+            "hot": 11,
+            "cold": 15,
+            "dry": 11,
+            "moist": 15,
             "bitCode": "0010",
             "dots": "•• / •• / • / ••",
             "figureEn": "Albus",
@@ -13405,6 +14892,149 @@
             "score": 1
           },
           "summaryFa": "قطب خالص: طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ مساوی قطب خالص (1.00x)"
+        },
+        "s2r2Table": {
+          "mode": "S2R2_LIVE_CHANNEL",
+          "fHelper": 24,
+          "xauPoleVec": [
+            3,
+            8,
+            7,
+            8
+          ],
+          "usdPoleVec": [
+            3,
+            8,
+            7,
+            8
+          ],
+          "openVec": [
+            0,
+            1,
+            3,
+            1
+          ],
+          "entryOpen": 3758.8,
+          "s2Level": 3654.87,
+          "r2Level": 3882.2,
+          "degS2R2": 164,
+          "decanS2R2": 17,
+          "decanLabel": "Virgo D2",
+          "zodiacLabel": "14° VIRGO",
+          "channelPosPct": 45.7,
+          "xauTeam": {
+            "vec": [
+              3,
+              9,
+              10,
+              9
+            ],
+            "sum4": 31,
+            "hot": 12,
+            "cold": 19,
+            "dry": 12,
+            "moist": 19,
+            "bitCode": "0010",
+            "dots": "•• / •• / • / ••",
+            "figureEn": "Albus",
+            "figureFa": "بیاض (Albus)",
+            "score": 1
+          },
+          "usdTeam": {
+            "vec": [
+              3,
+              9,
+              10,
+              9
+            ],
+            "sum4": 31,
+            "hot": 12,
+            "cold": 19,
+            "dry": 12,
+            "moist": 19,
+            "bitCode": "0010",
+            "dots": "•• / •• / • / ••",
+            "figureEn": "Albus",
+            "figureFa": "بیاض (Albus)",
+            "score": 1
+          },
+          "ramlDir": "TIE",
+          "winnerAction": "TIE",
+          "confluence": "TIE",
+          "confluenceMultiplier": 1.0,
+          "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)"
+        },
+        "vbaExcelTable": {
+          "mode": "VBA_GD_FIX_V2_AVG",
+          "fHelper": 24,
+          "xauPoleVec": [
+            4,
+            4,
+            6,
+            6
+          ],
+          "usdPoleVec": [
+            3,
+            6,
+            4,
+            7
+          ],
+          "openVec": [
+            0,
+            3,
+            0,
+            2
+          ],
+          "entryOpen": 3758.8,
+          "openFixDeg": 158,
+          "openFixDecan": 16,
+          "openFixZodiac": "8° VIRGO",
+          "xauTeam": {
+            "vec": [
+              4,
+              7,
+              6,
+              8
+            ],
+            "sum4": 25,
+            "avg": 6.25,
+            "cmpBits": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "bitCode": "0101",
+            "dots": "•• / • / •• / •",
+            "figureEn": "Acquisitio",
+            "figureFa": "قبض داخل (Acquisitio)",
+            "score": 3
+          },
+          "usdTeam": {
+            "vec": [
+              3,
+              9,
+              4,
+              9
+            ],
+            "sum4": 25,
+            "avg": 6.25,
+            "cmpBits": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "bitCode": "0101",
+            "dots": "•• / • / •• / •",
+            "figureEn": "Acquisitio",
+            "figureFa": "قبض داخل (Acquisitio)",
+            "score": 3
+          },
+          "ramlDir": "TIE",
+          "winnerAction": "TIE",
+          "confluence": "TIE",
+          "badgeFa": "⚖️ مساوی / بدون رأی"
         }
       },
       "sniper_demoted_b_to_a": false,

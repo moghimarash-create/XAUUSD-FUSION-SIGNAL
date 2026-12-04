@@ -1,7 +1,7 @@
 {
   "service": "XAUUSD-FUSION-SIGNAL",
-  "version": "5.3.0",
-  "generatedUtc": "2026-12-04T05:37:45Z",
+  "version": "5.3.1",
+  "generatedUtc": "2026-12-04T07:00:05Z",
   "latestSettledBarDate": "2026-12-03",
   "referenceSpotUsd": 3758.8,
   "referenceAtr14Usd": 110.3,

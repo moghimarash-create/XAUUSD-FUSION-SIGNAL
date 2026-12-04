@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار هوشمند طلا — XAUUSD-FUSION-SIGNAL v5.3.0</title>
+  <title>رادار هوشمند طلا — XAUUSD-FUSION-SIGNAL v5.3.1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -20,10 +20,10 @@
         <div class="brand-copy">
           <div class="brand-title-row">
             <h1 class="brand-title">رادار هوشمند طلا — <span class="ltr-num">XAUUSD-FUSION-SIGNAL</span></h1>
-            <span class="version-pill ltr-num" id="hdr-version">v5.3.0</span>
+            <span class="version-pill ltr-num" id="hdr-version">v5.3.1</span>
           </div>
           <p class="brand-subtitle">
-            آرشیو ۴,۷۰۵ ردیفه شیت طلا • انتخابگر هوشمند ۳ روشه (<span class="ltr-num">LOCK3 / GEO / STEP</span>) • اسنایپر رمل کانال <span class="ltr-num">S2R2</span>، جماتریا و نجوم اخبار کلان (<span class="ltr-num">v5.3.0</span>)
+            آرشیو ۴,۷۰۵ ردیفه شیت طلا • انتخابگر هوشمند ۳ روشه (<span class="ltr-num">LOCK3 / GEO / STEP</span>) • جدول جمع المنت و رمل <span class="ltr-num">S2R2 + VBA</span> (<span class="ltr-num">v5.3.1</span>)
           </p>
         </div>
       </div>
@@ -90,524 +90,742 @@
     <!-- Toast Notification -->
     <div class="toast-banner hidden" id="toast-banner" role="status" aria-live="polite"></div>
 
+    <!-- v5.3.1 Global Accordion Control Bar -->
+    <div class="accordion-global-bar" id="accordion-global-bar">
+      <div class="acc-global-info">
+        <span class="acc-global-badge">🗂️ چیدمان هوشمند باکس‌ها</span>
+        <span class="acc-global-hint">روی هدر هر باکس کلیک کنید تا باز یا بسته شود (وضعیت انتخابی شما در مرورگر ذخیره می‌ماند)</span>
+      </div>
+      <div class="acc-global-actions">
+        <button type="button" class="btn-acc-global" id="btn-expand-all-boxes">▾ باز کردن همه باکس‌ها</button>
+        <button type="button" class="btn-acc-global" id="btn-collapse-all-boxes">▸ بستن همه باکس‌ها</button>
+      </div>
+    </div>
+
     <!-- Walk-Forward Benchmark Overview Strip (Train / Val 2025 / Blind OOS 2026) -->
-    <section class="benchmark-strip" id="section-benchmarks" aria-label="خلاصه عملکرد آزمون‌های بدون نشت">
-      <div class="bench-card" id="bench-oos-2026">
-        <div class="bench-header">
-          <span class="bench-tag gold">آزمون کور خارج از نمونه (Blind OOS 2026 YTD)</span>
-          <span class="bench-sub">برد هدف روزانه (KXGOLDPERP) | استاپ پله‌ای ۰.۸۵ ATR</span>
+    <section class="panel bench-panel-wrap collapsible-box" data-collapse-id="box-benchmarks" id="section-benchmarks-wrap" aria-label="خلاصه عملکرد آزمون‌های بدون نشت">
+      <div class="panel-header collapsible-header" data-collapse-trigger="box-benchmarks">
+        <div>
+          <span class="section-eyebrow">خلاصه عملکرد ۱۵ ساله بدون نشت (Walk-Forward Verification)</span>
+          <h2 class="panel-title">نتایج خلاصه بک‌تست ۳ دوره — <span class="ltr-num">Blind OOS 2026 • Val 2025 • Train 2012–2024</span></h2>
         </div>
-        <div class="bench-grid" id="bench-oos-grid"></div>
+        <button type="button" class="collapse-toggle-btn" data-collapse-trigger="box-benchmarks" aria-expanded="true" title="باز / بسته کردن خلاصه بک‌تست">
+          <span class="collapse-lbl">جمع کردن</span>
+          <span class="collapse-chevron">▾</span>
+        </button>
       </div>
+      <div class="collapsible-body">
+        <div class="benchmark-strip" id="section-benchmarks">
+          <div class="bench-card" id="bench-oos-2026">
+            <div class="bench-header">
+              <span class="bench-tag gold">آزمون کور خارج از نمونه (Blind OOS 2026 YTD)</span>
+              <span class="bench-sub">برد هدف روزانه (KXGOLDPERP) | استاپ پله‌ای ۰.۸۵ ATR</span>
+            </div>
+            <div class="bench-grid" id="bench-oos-grid"></div>
+          </div>
 
-      <div class="bench-card" id="bench-val-2025">
-        <div class="bench-header">
-          <span class="bench-tag emerald">اعتبارسنجی روند بانک‌های مرکزی (Val 2025)</span>
-          <span class="bench-sub">برد هدف روزانه (KXGOLDPERP) | استاپ پله‌ای ۰.۸۵ ATR</span>
-        </div>
-        <div class="bench-grid" id="bench-val-grid"></div>
-      </div>
+          <div class="bench-card" id="bench-val-2025">
+            <div class="bench-header">
+              <span class="bench-tag emerald">اعتبارسنجی روند بانک‌های مرکزی (Val 2025)</span>
+              <span class="bench-sub">برد هدف روزانه (KXGOLDPERP) | استاپ پله‌ای ۰.۸۵ ATR</span>
+            </div>
+            <div class="bench-grid" id="bench-val-grid"></div>
+          </div>
 
-      <div class="bench-card" id="bench-train-1224">
-        <div class="bench-header">
-          <span class="bench-tag slate">دوره کالیبراسیون پایه (Train 2012–2024)</span>
-          <span class="bench-sub">۱۳ سال داده روزانه فریز شده بدون نشت</span>
+          <div class="bench-card" id="bench-train-1224">
+            <div class="bench-header">
+              <span class="bench-tag slate">دوره کالیبراسیون پایه (Train 2012–2024)</span>
+              <span class="bench-sub">۱۳ سال داده روزانه فریز شده بدون نشت</span>
+            </div>
+            <div class="bench-grid" id="bench-train-grid"></div>
+          </div>
         </div>
-        <div class="bench-grid" id="bench-train-grid"></div>
       </div>
     </section>
 
     <!-- SECTION 1: LIVE HERO SIGNAL CARD -->
-    <section class="panel hero-panel" id="section-hero-signal">
-      <div class="panel-header">
+    <section class="panel hero-panel collapsible-box" data-collapse-id="box-hero-signal" id="section-hero-signal">
+      <div class="panel-header collapsible-header" data-collapse-trigger="box-hero-signal">
         <div>
           <span class="section-eyebrow">بخش اول • فرماندهی سشن معاملاتی (گذشته، حال و آینده)</span>
           <h2 class="panel-title">نوار وضعیت و کارت فرماندهی سشن انتخابی</h2>
         </div>
-        <div class="hero-session-meta">
-          <span class="meta-badge" id="hero-session-mode-badge">سشن فعال</span>
-          <span class="meta-date ltr-num" id="hero-session-date">--</span>
-          <span class="meta-utc ltr-num" id="hero-candle-utc">--</span>
+        <div class="panel-header-end">
+          <div class="hero-session-meta">
+            <span class="meta-badge" id="hero-session-mode-badge">سشن فعال</span>
+            <span class="meta-date ltr-num" id="hero-session-date">--</span>
+            <span class="meta-utc ltr-num" id="hero-candle-utc">--</span>
+          </div>
+          <button type="button" class="collapse-toggle-btn" data-collapse-trigger="box-hero-signal" aria-expanded="true" title="باز / بسته کردن کارت فرماندهی">
+            <span class="collapse-lbl">جمع کردن</span>
+            <span class="collapse-chevron">▾</span>
+          </button>
         </div>
       </div>
 
-      <!-- Historical Actual Outcome OR Future Projection Banner -->
-      <div class="hero-outcome-banner hidden" id="hero-outcome-banner"></div>
+      <div class="collapsible-body">
+        <!-- Historical Actual Outcome OR Future Projection Banner -->
+        <div class="hero-outcome-banner hidden" id="hero-outcome-banner"></div>
 
-      <!-- v5.2.0 Macro-Event Gematria & Release-Minute Ephemeris Telemetry Row -->
-      <div class="macro-event-strip regular" id="hero-macro-event-row">
-        <div class="macro-event-main" id="hero-macro-event-text">
-          📅 تقویم کلان: روز عادی بازار (بدون شوک خبری درجه ۱ — رژیم خالص همزادها)
+        <!-- v5.2.0 Macro-Event Gematria & Release-Minute Ephemeris Telemetry Row -->
+        <div class="macro-event-strip regular" id="hero-macro-event-row">
+          <div class="macro-event-main" id="hero-macro-event-text">
+            📅 تقویم کلان: روز عادی بازار (بدون شوک خبری درجه ۱ — رژیم خالص همزادها)
+          </div>
+          <div class="macro-event-badges" id="hero-macro-event-badges"></div>
         </div>
-        <div class="macro-event-badges" id="hero-macro-event-badges"></div>
+
+        <div class="hero-grid">
+          <!-- Main Verdict Column -->
+          <div class="verdict-box" id="hero-verdict-box">
+            <div class="verdict-top">
+              <span class="tier-crown-badge" id="hero-tier-badge">--</span>
+              <span class="kelly-pill ltr-num" id="hero-kelly-pill">Kelly: --</span>
+            </div>
+
+            <div class="verdict-direction" id="hero-direction-fa">--</div>
+            <div class="verdict-sub ltr-num" id="hero-direction-en">--</div>
+            <div class="polarity-flip-pill hidden" id="hero-polarity-flip">
+              🔄 چرخش قطبیت هوشمند
+            </div>
+            <div class="polarity-flip-pill hidden" id="hero-raml-s2r2">
+              🎯 هم‌فازی رمل کانال S2R2
+            </div>
+
+            <div class="prob-meter-wrap">
+              <div class="prob-meter-labels">
+                <span>احتمال برد هدف روزانه (Daily Target Win Prob)</span>
+                <strong class="ltr-num" id="hero-win-prob">--%</strong>
+              </div>
+              <div class="prob-track">
+                <div class="prob-fill" id="hero-prob-fill" style="width: 50%"></div>
+              </div>
+            </div>
+
+            <div class="verdict-kpis">
+              <div class="vkpi">
+                <span class="vkpi-lbl">قیمت لحظه‌ای / مرجع</span>
+                <strong class="vkpi-val ltr-num" id="hero-spot-price">$--</strong>
+              </div>
+              <div class="vkpi">
+                <span class="vkpi-lbl">نوسان روزانه (ATR14)</span>
+                <strong class="vkpi-val ltr-num" id="hero-atr14">$--</strong>
+              </div>
+              <div class="vkpi">
+                <span class="vkpi-lbl">ریوارد میانه به ریسک (TP2/SL)</span>
+                <strong class="vkpi-val ltr-num" id="hero-rr">--</strong>
+              </div>
+              <div class="vkpi">
+                <span class="vkpi-lbl">رژیم کلان بازار</span>
+                <strong class="vkpi-val" id="hero-macro-regime">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Causal Entry / SL / TP1 / TP2 / TP3 Ladder (Collapsible Sub-Box) -->
+          <div class="ladder-box collapsible-box" data-collapse-id="subbox-ladder">
+            <div class="subbox-header collapsible-header" data-collapse-trigger="subbox-ladder">
+              <div>
+                <h3>نردبان سطوح علیتی <span class="ltr-num">KXGOLDPERP</span> (محاسبه در <span class="ltr-num">T₀</span>)</h3>
+                <span class="subbox-note">صدک‌های واقعی همزادهای برنده (<span class="ltr-num">Q25 / Q50 / Q75</span>)</span>
+              </div>
+              <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-ladder" aria-expanded="true">
+                <span class="collapse-chevron">▾</span>
+              </button>
+            </div>
+            <div class="collapsible-body">
+              <div class="price-ladder" id="hero-price-ladder">
+                <div class="ladder-row tp3">
+                  <span class="ladder-tag">هدف سوم (TP3 • Q75 Runner)</span>
+                  <span class="ladder-delta ltr-num" id="lvl-tp3-delta">--</span>
+                  <strong class="ladder-price ltr-num" id="lvl-tp3">$--</strong>
+                </div>
+                <div class="ladder-row tp2">
+                  <span class="ladder-tag">هدف دوم (TP2 • Q50 میانه همزاد)</span>
+                  <span class="ladder-delta ltr-num" id="lvl-tp2-delta">--</span>
+                  <strong class="ladder-price ltr-num" id="lvl-tp2">$--</strong>
+                </div>
+                <div class="ladder-row tp1">
+                  <span class="ladder-tag">هدف اول (TP1 • Q25 نقد روزانه)</span>
+                  <span class="ladder-delta ltr-num" id="lvl-tp1-delta">--</span>
+                  <strong class="ladder-price ltr-num" id="lvl-tp1">$--</strong>
+                </div>
+                <div class="ladder-row entry">
+                  <span class="ladder-tag">نقطه بازگشایی / ورود (Entry)</span>
+                  <span class="ladder-delta ltr-num">T₀ Anchor</span>
+                  <strong class="ladder-price ltr-num" id="lvl-entry">$--</strong>
+                </div>
+                <div class="ladder-row sl">
+                  <span class="ladder-tag">حد ضرر پله‌ای (SL = 0.85 ATR → BE)</span>
+                  <span class="ladder-delta ltr-num" id="lvl-sl-delta">--</span>
+                  <strong class="ladder-price ltr-num" id="lvl-sl">$--</strong>
+                </div>
+              </div>
+
+              <!-- Kalshi Bracket Metadata Strip -->
+              <div class="kalshi-box" id="hero-kalshi-box">
+                <div class="kalshi-top">
+                  <span class="kalshi-badge">قرارداد باینری Kalshi Gold</span>
+                  <strong class="ltr-num" id="kalshi-contract">--</strong>
+                </div>
+                <div class="kalshi-meta">
+                  <span>بازه هسته روزانه: <strong class="ltr-num" id="kalshi-band">--</strong></span>
+                  <span>احتمال بسته شدن بالای Open: <strong class="ltr-num" id="kalshi-prob">--%</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ephemeris & Entity Locks Strip (Collapsible Sub-Box) -->
+        <div class="subcard-collapsible collapsible-box" data-collapse-id="subbox-sky-ephemeris">
+          <div class="subbox-header collapsible-header" data-collapse-trigger="subbox-sky-ephemeris">
+            <h3>قفل‌های ذاتی طلا (<span class="ltr-num">107° / 147°</span>) و طالع لحظه بازگشایی</h3>
+            <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-sky-ephemeris" aria-expanded="true">
+              <span class="collapse-chevron">▾</span>
+            </button>
+          </div>
+          <div class="collapsible-body">
+            <div class="sky-strip" id="hero-sky-strip">
+              <div class="sky-item">
+                <span class="sky-lbl">قفل ذاتی طلا (DEG1)</span>
+                <strong class="ltr-num">107° (17° CANCER • 💧 WATER)</strong>
+              </div>
+              <div class="sky-item">
+                <span class="sky-lbl">قفل نوسان جفت (DEG2)</span>
+                <strong class="ltr-num">147° (27° LEO • 🔥 FIRE)</strong>
+              </div>
+              <div class="sky-item">
+                <span class="sky-lbl">طالع لندن / عاشر نیویورک</span>
+                <strong class="ltr-num" id="sky-asc-mc">--</strong>
+              </div>
+              <div class="sky-item">
+                <span class="sky-lbl">سهم‌السعاده و حاکم ساعت</span>
+                <strong class="ltr-num" id="sky-pof-ph">--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Layer Veto Shield Pills (Collapsible Sub-Box) -->
+        <div class="veto-shield-wrap collapsible-box" data-collapse-id="subbox-veto-shield">
+          <div class="veto-shield-header collapsible-header" data-collapse-trigger="subbox-veto-shield">
+            <h3>سپر حفاظتی ۶ لایه (بدون وتوی کور Zero ELE-P در روندها)</h3>
+            <div class="panel-header-end">
+              <span class="veto-summary-badge" id="veto-summary-badge">--</span>
+              <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-veto-shield" aria-expanded="true">
+                <span class="collapse-chevron">▾</span>
+              </button>
+            </div>
+          </div>
+          <div class="collapsible-body">
+            <div class="veto-pills-grid" id="hero-veto-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW v5.3.1 DEDICATED BOX: HOST+OPEN VS GUEST+OPEN ELEMENTAL & RAML EXCEL MATRIX -->
+    <section class="panel vba-raml-panel collapsible-box" data-collapse-id="box-vba-raml-matrix" id="section-vba-raml">
+      <div class="panel-header collapsible-header" data-collapse-trigger="box-vba-raml-matrix">
+        <div>
+          <span class="section-eyebrow">بخش ویژه v5.3.1 • کالبدشکافی اکسل‌محور جمع ۴ المنت و امتیازدهی اشکال رمل (GeoData)</span>
+          <h2 class="panel-title">جدول جمع المنت میزبان + اوپن در برابر مهمان + اوپن (استراتژی رمل و المنت <span class="ltr-num">VBA</span>)</h2>
+        </div>
+        <div class="panel-header-end">
+          <div class="raml-box-top-pills" id="raml-box-top-pills"></div>
+          <button type="button" class="collapse-toggle-btn" data-collapse-trigger="box-vba-raml-matrix" aria-expanded="true" title="باز / بسته کردن جدول رمل و المنت">
+            <span class="collapse-lbl">جمع کردن</span>
+            <span class="collapse-chevron">▾</span>
+          </button>
+        </div>
       </div>
 
-      <div class="hero-grid">
-        <!-- Main Verdict Column -->
-        <div class="verdict-box" id="hero-verdict-box">
-          <div class="verdict-top">
-            <span class="tier-crown-badge" id="hero-tier-badge">--</span>
-            <span class="kelly-pill ltr-num" id="hero-kelly-pill">Kelly: --</span>
-          </div>
-
-          <div class="verdict-direction" id="hero-direction-fa">--</div>
-          <div class="verdict-sub ltr-num" id="hero-direction-en">--</div>
-          <div class="polarity-flip-pill hidden" id="hero-polarity-flip">
-            🔄 چرخش قطبیت هوشمند
-          </div>
-          <div class="polarity-flip-pill hidden" id="hero-raml-s2r2">
-            🎯 هم‌فازی رمل کانال S2R2
-          </div>
-
-          <div class="prob-meter-wrap">
-            <div class="prob-meter-labels">
-              <span>احتمال برد هدف روزانه (Daily Target Win Prob)</span>
-              <strong class="ltr-num" id="hero-win-prob">--%</strong>
+      <div class="collapsible-body">
+        <div class="raml-dual-tables-grid">
+          <!-- TABLE 1: Core 15-Year Scale-Invariant [S2, R2] V82_V3_QUALITY -->
+          <div class="raml-excel-card core-s2r2 collapsible-box" data-collapse-id="subbox-raml-s2r2">
+            <div class="raml-excel-head collapsible-header" data-collapse-trigger="subbox-raml-s2r2">
+              <div>
+                <span class="raml-table-tag gold">جدول اول • هسته رسمی ۱۵ ساله (اسنایپر v5.3.0)</span>
+                <h3>کانال مستقل از تورم <span class="ltr-num">[S2, R2]</span> با طبع چهارگانه (<span class="ltr-num">V82_V3_QUALITY</span>)</h3>
+              </div>
+              <div class="panel-header-end">
+                <span class="raml-meta-chip ltr-num" id="s2r2-channel-chip">--</span>
+                <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-raml-s2r2" aria-expanded="true">
+                  <span class="collapse-chevron">▾</span>
+                </button>
+              </div>
             </div>
-            <div class="prob-track">
-              <div class="prob-fill" id="hero-prob-fill" style="width: 50%"></div>
-            </div>
-          </div>
-
-          <div class="verdict-kpis">
-            <div class="vkpi">
-              <span class="vkpi-lbl">قیمت لحظه‌ای / مرجع</span>
-              <strong class="vkpi-val ltr-num" id="hero-spot-price">$--</strong>
-            </div>
-            <div class="vkpi">
-              <span class="vkpi-lbl">نوسان روزانه (ATR14)</span>
-              <strong class="vkpi-val ltr-num" id="hero-atr14">$--</strong>
-            </div>
-            <div class="vkpi">
-              <span class="vkpi-lbl">ریوارد میانه به ریسک (TP2/SL)</span>
-              <strong class="vkpi-val ltr-num" id="hero-rr">--</strong>
-            </div>
-            <div class="vkpi">
-              <span class="vkpi-lbl">رژیم کلان بازار</span>
-              <strong class="vkpi-val" id="hero-macro-regime">--</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Causal Entry / SL / TP1 / TP2 / TP3 Ladder -->
-        <div class="ladder-box">
-          <div class="subbox-header">
-            <h3>نردبان سطوح علیتی <span class="ltr-num">KXGOLDPERP</span> (محاسبه در <span class="ltr-num">T₀</span>)</h3>
-            <span class="subbox-note">صدک‌های واقعی همزادهای برنده (<span class="ltr-num">Q25 / Q50 / Q75</span>)</span>
-          </div>
-          <div class="price-ladder" id="hero-price-ladder">
-            <div class="ladder-row tp3">
-              <span class="ladder-tag">هدف سوم (TP3 • Q75 Runner)</span>
-              <span class="ladder-delta ltr-num" id="lvl-tp3-delta">--</span>
-              <strong class="ladder-price ltr-num" id="lvl-tp3">$--</strong>
-            </div>
-            <div class="ladder-row tp2">
-              <span class="ladder-tag">هدف دوم (TP2 • Q50 میانه همزاد)</span>
-              <span class="ladder-delta ltr-num" id="lvl-tp2-delta">--</span>
-              <strong class="ladder-price ltr-num" id="lvl-tp2">$--</strong>
-            </div>
-            <div class="ladder-row tp1">
-              <span class="ladder-tag">هدف اول (TP1 • Q25 نقد روزانه)</span>
-              <span class="ladder-delta ltr-num" id="lvl-tp1-delta">--</span>
-              <strong class="ladder-price ltr-num" id="lvl-tp1">$--</strong>
-            </div>
-            <div class="ladder-row entry">
-              <span class="ladder-tag">نقطه بازگشایی / ورود (Entry)</span>
-              <span class="ladder-delta ltr-num">T₀ Anchor</span>
-              <strong class="ladder-price ltr-num" id="lvl-entry">$--</strong>
-            </div>
-            <div class="ladder-row sl">
-              <span class="ladder-tag">حد ضرر پله‌ای (SL = 0.85 ATR → BE)</span>
-              <span class="ladder-delta ltr-num" id="lvl-sl-delta">--</span>
-              <strong class="ladder-price ltr-num" id="lvl-sl">$--</strong>
+            <div class="collapsible-body">
+              <div class="table-scroll">
+                <table class="excel-raml-table" id="table-raml-s2r2">
+                  <thead>
+                    <tr>
+                      <th>ردیف / بردار مؤلفه</th>
+                      <th class="el-fire">🔥 آتش (<span class="ltr-num">FIRE</span>)</th>
+                      <th class="el-air">💨 هوا (<span class="ltr-num">AIR</span>)</th>
+                      <th class="el-water">💧 آب (<span class="ltr-num">WATER</span>)</th>
+                      <th class="el-earth">🌍 خاک (<span class="ltr-num">EARTH</span>)</th>
+                      <th>جمع / طبع (<span class="ltr-num">Hot-Cold • Dry-Moist</span>)</th>
+                      <th>کد ۴ بیتی و نقاط رمل</th>
+                      <th>شکل رمل و امتیاز <span class="ltr-num">GeoData</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-raml-s2r2"></tbody>
+                </table>
+              </div>
+              <div class="raml-verdict-bar" id="verdict-raml-s2r2">--</div>
             </div>
           </div>
 
-          <!-- Kalshi Bracket Metadata Strip -->
-          <div class="kalshi-box" id="hero-kalshi-box">
-            <div class="kalshi-top">
-              <span class="kalshi-badge">قرارداد باینری Kalshi Gold</span>
-              <strong class="ltr-num" id="kalshi-contract">--</strong>
+          <!-- TABLE 2: Complementary 100-Day Pure VBA Fix(Open)%360 + V2_AVG -->
+          <div class="raml-excel-card vba-direct collapsible-box" data-collapse-id="subbox-raml-vba">
+            <div class="raml-excel-head collapsible-header" data-collapse-trigger="subbox-raml-vba">
+              <div>
+                <span class="raml-table-tag emerald">جدول دوم • تله‌متری مکمل ۱۰۰ روز اخیر (اکسل مستقیم VBA)</span>
+                <h3>فرمول خالص <span class="ltr-num">Fix(Open) % 360 + V2_AVG</span> (<span class="ltr-num">SrcB2_VBA_GD_Fix</span>)</h3>
+              </div>
+              <div class="panel-header-end">
+                <span class="raml-meta-chip ltr-num" id="vba-fix-chip">--</span>
+                <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-raml-vba" aria-expanded="true">
+                  <span class="collapse-chevron">▾</span>
+                </button>
+              </div>
             </div>
-            <div class="kalshi-meta">
-              <span>بازه هسته روزانه: <strong class="ltr-num" id="kalshi-band">--</strong></span>
-              <span>احتمال بسته شدن بالای Open: <strong class="ltr-num" id="kalshi-prob">--%</strong></span>
+            <div class="collapsible-body">
+              <div class="table-scroll">
+                <table class="excel-raml-table" id="table-raml-vba">
+                  <thead>
+                    <tr>
+                      <th>ردیف / بردار مؤلفه</th>
+                      <th class="el-fire">🔥 آتش (<span class="ltr-num">FIRE</span>)</th>
+                      <th class="el-air">💨 هوا (<span class="ltr-num">AIR</span>)</th>
+                      <th class="el-water">💧 آب (<span class="ltr-num">WATER</span>)</th>
+                      <th class="el-earth">🌍 خاک (<span class="ltr-num">EARTH</span>)</th>
+                      <th>میانگین (<span class="ltr-num">avg</span>) و مقایسه (<span class="ltr-num">n &gt; avg</span>)</th>
+                      <th>کد ۴ بیتی و نقاط رمل</th>
+                      <th>شکل رمل و امتیاز <span class="ltr-num">GeoData</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-raml-vba"></tbody>
+                </table>
+              </div>
+              <div class="raml-verdict-bar" id="verdict-raml-vba">--</div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Ephemeris & Entity Locks Strip -->
-      <div class="sky-strip" id="hero-sky-strip">
-        <div class="sky-item">
-          <span class="sky-lbl">قفل ذاتی طلا (DEG1)</span>
-          <strong class="ltr-num">107° (17° CANCER • 💧 WATER)</strong>
-        </div>
-        <div class="sky-item">
-          <span class="sky-lbl">قفل نوسان جفت (DEG2)</span>
-          <strong class="ltr-num">147° (27° LEO • 🔥 FIRE)</strong>
-        </div>
-        <div class="sky-item">
-          <span class="sky-lbl">طالع لندن / عاشر نیویورک</span>
-          <strong class="ltr-num" id="sky-asc-mc">--</strong>
-        </div>
-        <div class="sky-item">
-          <span class="sky-lbl">سهم‌السعاده و حاکم ساعت</span>
-          <strong class="ltr-num" id="sky-pof-ph">--</strong>
-        </div>
-      </div>
-
-      <!-- 6-Layer Veto Shield Pills -->
-      <div class="veto-shield-wrap">
-        <div class="veto-shield-header">
-          <h3>سپر حفاظتی ۶ لایه (بدون وتوی کور Zero ELE-P در روندها)</h3>
-          <span class="veto-summary-badge" id="veto-summary-badge">--</span>
-        </div>
-        <div class="veto-pills-grid" id="hero-veto-grid"></div>
       </div>
     </section>
 
     <!-- SECTION 2: 8v8 TACTICAL PRICE ROSTER -->
-    <section class="panel" id="section-roster">
-      <div class="panel-header">
+    <section class="panel collapsible-box" data-collapse-id="box-roster" id="section-roster">
+      <div class="panel-header collapsible-header" data-collapse-trigger="box-roster">
         <div>
           <span class="section-eyebrow">بخش دوم • هم‌ریختی دقیق با NBA-PLAYER-SIGNAL</span>
           <h2 class="panel-title">زمین مسابقه ۸ به ۸ بازیکنان قیمت — <span class="ltr-num">HOME XAU 77°</span> در برابر <span class="ltr-num">AWAY USD 70°</span></h2>
         </div>
-        <div class="roster-formula-note ltr-num">round(Price) % 360 → Zodiac • 36-Decan • 24-Aspect</div>
-      </div>
-
-      <!-- Team Elemental Dominance Comparison Bar -->
-      <div class="dominance-card" id="team-dominance-card">
-        <div class="dom-header">
-          <div class="dom-team home">
-            <span class="team-dot emerald"></span>
-            <strong>تیم میزبان: گاوهای طلا (<span class="ltr-num">HOME XAU 77° GEMINI</span>)</strong>
-            <span class="dom-sub" id="home-dom-summary">--</span>
-          </div>
-          <div class="dom-poles-ref">
-            قطب‌های مرجع: <span class="water-txt ltr-num">GOLD 107° (💧 WATER)</span> • <span class="fire-txt ltr-num">XAUUSD 147° (🔥 FIRE)</span>
-          </div>
-          <div class="dom-team away">
-            <span class="team-dot crimson"></span>
-            <strong>تیم مهمان: خرس‌های دلار (<span class="ltr-num">AWAY USD 70° GEMINI</span>)</strong>
-            <span class="dom-sub" id="away-dom-summary">--</span>
-          </div>
+        <div class="panel-header-end">
+          <div class="roster-formula-note ltr-num">round(Price) % 360 → Zodiac • 36-Decan • 24-Aspect</div>
+          <button type="button" class="collapse-toggle-btn" data-collapse-trigger="box-roster" aria-expanded="true" title="باز / بسته کردن زمین مسابقه ۸ به ۸">
+            <span class="collapse-lbl">جمع کردن</span>
+            <span class="collapse-chevron">▾</span>
+          </button>
         </div>
-        <div class="elem-bars-grid" id="elem-dominance-bars"></div>
       </div>
 
-      <!-- Two 8-Player Roster Tables -->
-      <div class="rosters-split-grid">
-        <div class="roster-column home-col">
-          <div class="roster-col-header emerald-border">
-            <div>
-              <h3>ترکیب ۸ بازیکن حمایت طلا (<span class="ltr-num">HOME XAU ≤ Open</span>)</h3>
-              <p>۵ بازیکن اصلی (PG..C) + ۳ ذخیره عمیق (B6..B8) — ۱۰۰٪ سطوح متمایز</p>
-            </div>
-            <span class="roster-score-pill emerald ltr-num" id="home-res-pill">--</span>
+      <div class="collapsible-body">
+        <!-- Team Elemental Dominance Comparison Bar (Collapsible Sub-Box) -->
+        <div class="dominance-card collapsible-box" data-collapse-id="subbox-roster-dominance" id="team-dominance-card">
+          <div class="subbox-header collapsible-header" data-collapse-trigger="subbox-roster-dominance">
+            <h3>تراز غلبه عنصری تیم میزبان طلا در برابر مهمان دلار</h3>
+            <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-roster-dominance" aria-expanded="true">
+              <span class="collapse-chevron">▾</span>
+            </button>
           </div>
-          <div class="table-scroll">
-            <table class="roster-table" id="table-home-roster">
-              <thead>
-                <tr>
-                  <th>پست</th>
-                  <th>نقش سطح</th>
-                  <th>قیمت ($)</th>
-                  <th>وزن مجاورت</th>
-                  <th>درجه و برج</th>
-                  <th>عنصر</th>
-                  <th>دکان و حاکم کلدانی</th>
-                  <th>هم‌نوایی</th>
-                  <th>اتصالات سیاره‌ای</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-home-roster"></tbody>
-            </table>
+          <div class="collapsible-body">
+            <div class="dom-header">
+              <div class="dom-team home">
+                <span class="team-dot emerald"></span>
+                <strong>تیم میزبان: گاوهای طلا (<span class="ltr-num">HOME XAU 77° GEMINI</span>)</strong>
+                <span class="dom-sub" id="home-dom-summary">--</span>
+              </div>
+              <div class="dom-poles-ref">
+                قطب‌های مرجع: <span class="water-txt ltr-num">GOLD 107° (💧 WATER)</span> • <span class="fire-txt ltr-num">XAUUSD 147° (🔥 FIRE)</span>
+              </div>
+              <div class="dom-team away">
+                <span class="team-dot crimson"></span>
+                <strong>تیم مهمان: خرس‌های دلار (<span class="ltr-num">AWAY USD 70° GEMINI</span>)</strong>
+                <span class="dom-sub" id="away-dom-summary">--</span>
+              </div>
+            </div>
+            <div class="elem-bars-grid" id="elem-dominance-bars"></div>
           </div>
         </div>
 
-        <div class="roster-column away-col">
-          <div class="roster-col-header crimson-border">
-            <div>
-              <h3>ترکیب ۸ بازیکن مقاومت دلار (<span class="ltr-num">AWAY USD ≥ Open</span>)</h3>
-              <p>۵ بازیکن اصلی (PG..C) + ۳ ذخیره عمیق (B6..B8) — ۱۰۰٪ سطوح متمایز</p>
+        <!-- Two 8-Player Roster Tables (Individually Collapsible Sub-Boxes) -->
+        <div class="rosters-split-grid">
+          <div class="roster-column home-col collapsible-box" data-collapse-id="subbox-roster-home">
+            <div class="roster-col-header emerald-border collapsible-header" data-collapse-trigger="subbox-roster-home">
+              <div>
+                <h3>ترکیب ۸ بازیکن حمایت طلا (<span class="ltr-num">HOME XAU ≤ Open</span>)</h3>
+                <p>۵ بازیکن اصلی (PG..C) + ۳ ذخیره عمیق (B6..B8) — ۱۰۰٪ سطوح متمایز</p>
+              </div>
+              <div class="panel-header-end">
+                <span class="roster-score-pill emerald ltr-num" id="home-res-pill">--</span>
+                <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-roster-home" aria-expanded="true">
+                  <span class="collapse-chevron">▾</span>
+                </button>
+              </div>
             </div>
-            <span class="roster-score-pill crimson ltr-num" id="away-res-pill">--</span>
+            <div class="collapsible-body">
+              <div class="table-scroll">
+                <table class="roster-table" id="table-home-roster">
+                  <thead>
+                    <tr>
+                      <th>پست</th>
+                      <th>نقش سطح</th>
+                      <th>قیمت ($)</th>
+                      <th>وزن مجاورت</th>
+                      <th>درجه و برج</th>
+                      <th>عنصر</th>
+                      <th>دکان و حاکم کلدانی</th>
+                      <th>هم‌نوایی</th>
+                      <th>اتصالات سیاره‌ای</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-home-roster"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
-          <div class="table-scroll">
-            <table class="roster-table" id="table-away-roster">
-              <thead>
-                <tr>
-                  <th>پست</th>
-                  <th>نقش سطح</th>
-                  <th>قیمت ($)</th>
-                  <th>وزن مجاورت</th>
-                  <th>درجه و برج</th>
-                  <th>عنصر</th>
-                  <th>دکان و حاکم کلدانی</th>
-                  <th>هم‌نوایی</th>
-                  <th>اتصالات سیاره‌ای</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-away-roster"></tbody>
-            </table>
+
+          <div class="roster-column away-col collapsible-box" data-collapse-id="subbox-roster-away">
+            <div class="roster-col-header crimson-border collapsible-header" data-collapse-trigger="subbox-roster-away">
+              <div>
+                <h3>ترکیب ۸ بازیکن مقاومت دلار (<span class="ltr-num">AWAY USD ≥ Open</span>)</h3>
+                <p>۵ بازیکن اصلی (PG..C) + ۳ ذخیره عمیق (B6..B8) — ۱۰۰٪ سطوح متمایز</p>
+              </div>
+              <div class="panel-header-end">
+                <span class="roster-score-pill crimson ltr-num" id="away-res-pill">--</span>
+                <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-roster-away" aria-expanded="true">
+                  <span class="collapse-chevron">▾</span>
+                </button>
+              </div>
+            </div>
+            <div class="collapsible-body">
+              <div class="table-scroll">
+                <table class="roster-table" id="table-away-roster">
+                  <thead>
+                    <tr>
+                      <th>پست</th>
+                      <th>نقش سطح</th>
+                      <th>قیمت ($)</th>
+                      <th>وزن مجاورت</th>
+                      <th>درجه و برج</th>
+                      <th>عنصر</th>
+                      <th>دکان و حاکم کلدانی</th>
+                      <th>هم‌نوایی</th>
+                      <th>اتصالات سیاره‌ای</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-away-roster"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SECTION 3: 3-METHOD COMPARISON BAR + 12-COL SHEET TWIN EXPLORER -->
-    <section class="panel" id="section-twins">
-      <div class="panel-header">
+    <section class="panel collapsible-box" data-collapse-id="box-twins" id="section-twins">
+      <div class="panel-header collapsible-header" data-collapse-trigger="box-twins">
         <div>
           <span class="section-eyebrow">بخش سوم • آرشیو شیت طلا و انتخابگر هوشمند ۳ روشه (pickBestSmartNarrowing)</span>
           <h2 class="panel-title">مقایسه هوشمند ۳ روش همزادیابی (<span class="ltr-num">اول GEO | گام‌به‌گام | 🔒 قفل سه‌لایه</span>)</h2>
         </div>
-        <div class="twin-lock-badges" id="twin-header-badges"></div>
-      </div>
-
-      <!-- NEW v5.0.0: 3-Method Comparison Bar (اول GEO | گام‌به‌گام | 🔒 قفل سه‌لایه + حالت ۱/۲/۳) -->
-      <div class="method3-comparison-wrap" id="three-method-bar">
-        <div class="method3-consensus-banner" id="method3-consensus-banner">
-          <div class="m3-banner-right">
-            <span class="m3-mode-pill" id="m3-mode-pill">حالت ۱: اجماع کامل ۳ روش</span>
-            <span class="m3-selected-pill" id="m3-selected-pill">روش منتخب: 🔒 قفل سه‌لایه</span>
-          </div>
-          <span class="m3-rule-reason" id="m3-rule-reason">--</span>
-        </div>
-        <div class="method3-cards-grid" id="method3-cards-grid"></div>
-      </div>
-
-      <div class="twins-top-grid">
-        <!-- 12-Column Matrix + Geomancy Parity -->
-        <div class="sig12-card">
-          <div class="subbox-header">
-            <h3>ماتریس غنی ۱۲ ستونی شیت طلا (<span id="sig-source-lbl">شیت رسمی ۲۰۱۲–۲۰۲۷</span>)</h3>
-            <span class="ltr-num" id="sig-zero-elep">zeroElepCnt: --</span>
-          </div>
-
-          <div class="matrix-12col" id="matrix-12col"></div>
-
-          <div class="parity-codes-row">
-            <div class="parity-box">
-              <span class="parity-lbl">شکل رمل پایه (GEO-FIG)</span>
-              <div class="geo-dots" id="geo-fig-dots"></div>
-              <strong class="ltr-num" id="sig-geo-fig">--</strong>
-            </div>
-            <div class="parity-box">
-              <span class="parity-lbl">کد زوجیت دکان (DEC-GEO)</span>
-              <strong class="ltr-num parity-bits" id="sig-dec-geo">--</strong>
-            </div>
-            <div class="parity-box">
-              <span class="parity-lbl">کد زوجیت حاکم (RULER-GEO)</span>
-              <strong class="ltr-num parity-bits" id="sig-ruler-geo">--</strong>
-            </div>
-          </div>
-
-          <div class="sky-tags-box">
-            <div class="sky-tags-row">
-              <span class="tag-title">لنگرهای دکان آسمان:</span>
-              <div class="chips-wrap ltr-num" id="sig-celestial-tags"></div>
-            </div>
-            <div class="sky-tags-row">
-              <span class="tag-title">قوی‌ترین اتصالات Step-3:</span>
-              <div class="chips-wrap ltr-num" id="sig-step3-hits"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Twin Vote & Recency-ATR Dominance Card -->
-        <div class="twin-vote-card">
-          <div class="subbox-header">
-            <h3>اجماع روش منتخب و صدک‌های حرکتی همزادها</h3>
-            <span class="ltr-num" id="tw-selected-tag">LOCK3</span>
-          </div>
-
-          <div class="twin-tally-big">
-            <div class="tally-side bull">
-              <span class="tally-lbl">همزادهای صعودی (XAU)</span>
-              <strong class="tally-num ltr-num" id="tw-up-count">0</strong>
-            </div>
-            <div class="tally-vs">
-              <span class="ltr-num" id="tw-raw-pct">--%</span>
-              <small>اکثریت</small>
-            </div>
-            <div class="tally-side bear">
-              <span class="tally-lbl">همزادهای نزولی (USD)</span>
-              <strong class="tally-num ltr-num" id="tw-dn-count">0</strong>
-            </div>
-          </div>
-
-          <div class="twin-split-bar">
-            <div class="twin-bar-up" id="tw-bar-up" style="width: 50%"></div>
-            <div class="twin-bar-dn" id="tw-bar-dn" style="width: 50%"></div>
-          </div>
-
-          <div class="twin-metrics-grid">
-            <div class="tmetric">
-              <span>وزن‌یافته زمانی/ATR</span>
-              <strong class="ltr-num" id="tw-weighted-pct">--%</strong>
-            </div>
-            <div class="tmetric">
-              <span>احتمال همزاد (با دکان)</span>
-              <strong class="ltr-num" id="tw-final-prob">--%</strong>
-            </div>
-            <div class="tmetric">
-              <span>میانگین حرکت موافق</span>
-              <strong class="ltr-num" id="tw-maj-atr">-- ATR</strong>
-            </div>
-            <div class="tmetric">
-              <span>میانگین حرکت مخالف</span>
-              <strong class="ltr-num" id="tw-min-atr">-- ATR</strong>
-            </div>
-            <div class="tmetric">
-              <span>برتری دامنه (≥1.35x)</span>
-              <strong id="tw-dom-flag">--</strong>
-            </div>
-            <div class="tmetric">
-              <span>امتیاز گاوسی (Gaussian)</span>
-              <strong class="ltr-num" id="tw-gauss-score">--</strong>
-            </div>
-          </div>
-
-          <button type="button" class="btn-toggle-twins" id="btn-toggle-twins" aria-expanded="true">
-            <span>جدول کامل همزادهای تاریخی منطبق (<span class="ltr-num" id="tw-count-inline">0</span> روز Strictly &lt; T₀)</span>
-            <span id="tw-toggle-arrow">▾</span>
+        <div class="panel-header-end">
+          <div class="twin-lock-badges" id="twin-header-badges"></div>
+          <button type="button" class="collapse-toggle-btn" data-collapse-trigger="box-twins" aria-expanded="true" title="باز / بسته کردن بخش همزادیابی">
+            <span class="collapse-lbl">جمع کردن</span>
+            <span class="collapse-chevron">▾</span>
           </button>
         </div>
       </div>
 
-      <!-- Expandable Matched Historical Twins Table -->
-      <div class="matched-twins-drawer" id="matched-twins-drawer">
-        <div class="table-scroll">
-          <table class="data-table" id="table-matched-twins">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>تاریخ همزاد تاریخی (&lt; T₀)</th>
-                <th>روز هفته</th>
-                <th>جهت کندل</th>
-                <th>حرکت دلاری ($/oz)</th>
-                <th>نسبت به ATR آن دوره</th>
-                <th>تطابق ۱۲ ستونی</th>
-                <th>شباهت دکان</th>
-                <th>وزن ترکیبی همزاد (wᵢ)</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-matched-twins"></tbody>
-          </table>
+      <div class="collapsible-body">
+        <!-- 3-Method Comparison Bar (Collapsible Sub-Box) -->
+        <div class="method3-comparison-wrap collapsible-box" data-collapse-id="subbox-method3" id="three-method-bar">
+          <div class="method3-consensus-banner collapsible-header" data-collapse-trigger="subbox-method3" id="method3-consensus-banner">
+            <div class="m3-banner-right">
+              <span class="m3-mode-pill" id="m3-mode-pill">حالت ۱: اجماع کامل ۳ روش</span>
+              <span class="m3-selected-pill" id="m3-selected-pill">روش منتخب: 🔒 قفل سه‌لایه</span>
+            </div>
+            <div class="panel-header-end">
+              <span class="m3-rule-reason" id="m3-rule-reason">--</span>
+              <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-method3" aria-expanded="true">
+                <span class="collapse-chevron">▾</span>
+              </button>
+            </div>
+          </div>
+          <div class="collapsible-body">
+            <div class="method3-cards-grid" id="method3-cards-grid"></div>
+          </div>
+        </div>
+
+        <div class="twins-top-grid">
+          <!-- 12-Column Matrix + Geomancy Parity (Collapsible Sub-Box) -->
+          <div class="sig12-card collapsible-box" data-collapse-id="subbox-sig12">
+            <div class="subbox-header collapsible-header" data-collapse-trigger="subbox-sig12">
+              <h3>ماتریس غنی ۱۲ ستونی شیت طلا (<span id="sig-source-lbl">شیت رسمی ۲۰۱۲–۲۰۲۷</span>)</h3>
+              <div class="panel-header-end">
+                <span class="ltr-num" id="sig-zero-elep">zeroElepCnt: --</span>
+                <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-sig12" aria-expanded="true">
+                  <span class="collapse-chevron">▾</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="collapsible-body">
+              <div class="matrix-12col" id="matrix-12col"></div>
+
+              <div class="parity-codes-row">
+                <div class="parity-box">
+                  <span class="parity-lbl">شکل رمل پایه (GEO-FIG)</span>
+                  <div class="geo-dots" id="geo-fig-dots"></div>
+                  <strong class="ltr-num" id="sig-geo-fig">--</strong>
+                </div>
+                <div class="parity-box">
+                  <span class="parity-lbl">کد زوجیت دکان (DEC-GEO)</span>
+                  <strong class="ltr-num parity-bits" id="sig-dec-geo">--</strong>
+                </div>
+                <div class="parity-box">
+                  <span class="parity-lbl">کد زوجیت حاکم (RULER-GEO)</span>
+                  <strong class="ltr-num parity-bits" id="sig-ruler-geo">--</strong>
+                </div>
+              </div>
+
+              <div class="sky-tags-box">
+                <div class="sky-tags-row">
+                  <span class="tag-title">لنگرهای دکان آسمان:</span>
+                  <div class="chips-wrap ltr-num" id="sig-celestial-tags"></div>
+                </div>
+                <div class="sky-tags-row">
+                  <span class="tag-title">قوی‌ترین اتصالات Step-3:</span>
+                  <div class="chips-wrap ltr-num" id="sig-step3-hits"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Twin Vote & Recency-ATR Dominance Card (Collapsible Sub-Box) -->
+          <div class="twin-vote-card collapsible-box" data-collapse-id="subbox-twin-votes">
+            <div class="subbox-header collapsible-header" data-collapse-trigger="subbox-twin-votes">
+              <h3>اجماع روش منتخب و صدک‌های حرکتی همزادها</h3>
+              <div class="panel-header-end">
+                <span class="ltr-num" id="tw-selected-tag">LOCK3</span>
+                <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-twin-votes" aria-expanded="true">
+                  <span class="collapse-chevron">▾</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="collapsible-body">
+              <div class="twin-tally-big">
+                <div class="tally-side bull">
+                  <span class="tally-lbl">همزادهای صعودی (XAU)</span>
+                  <strong class="tally-num ltr-num" id="tw-up-count">0</strong>
+                </div>
+                <div class="tally-vs">
+                  <span class="ltr-num" id="tw-raw-pct">--%</span>
+                  <small>اکثریت</small>
+                </div>
+                <div class="tally-side bear">
+                  <span class="tally-lbl">همزادهای نزولی (USD)</span>
+                  <strong class="tally-num ltr-num" id="tw-dn-count">0</strong>
+                </div>
+              </div>
+
+              <div class="twin-split-bar">
+                <div class="twin-bar-up" id="tw-bar-up" style="width: 50%"></div>
+                <div class="twin-bar-dn" id="tw-bar-dn" style="width: 50%"></div>
+              </div>
+
+              <div class="twin-metrics-grid">
+                <div class="tmetric">
+                  <span>وزن‌یافته زمانی/ATR</span>
+                  <strong class="ltr-num" id="tw-weighted-pct">--%</strong>
+                </div>
+                <div class="tmetric">
+                  <span>احتمال همزاد (با دکان)</span>
+                  <strong class="ltr-num" id="tw-final-prob">--%</strong>
+                </div>
+                <div class="tmetric">
+                  <span>میانگین حرکت موافق</span>
+                  <strong class="ltr-num" id="tw-maj-atr">-- ATR</strong>
+                </div>
+                <div class="tmetric">
+                  <span>میانگین حرکت مخالف</span>
+                  <strong class="ltr-num" id="tw-min-atr">-- ATR</strong>
+                </div>
+                <div class="tmetric">
+                  <span>برتری دامنه (≥1.35x)</span>
+                  <strong id="tw-dom-flag">--</strong>
+                </div>
+                <div class="tmetric">
+                  <span>امتیاز گاوسی (Gaussian)</span>
+                  <strong class="ltr-num" id="tw-gauss-score">--</strong>
+                </div>
+              </div>
+
+              <button type="button" class="btn-toggle-twins" id="btn-toggle-twins" aria-expanded="true">
+                <span>جدول کامل همزادهای تاریخی منطبق (<span class="ltr-num" id="tw-count-inline">0</span> روز Strictly &lt; T₀)</span>
+                <span id="tw-toggle-arrow">▾</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Matched Historical Twins Table -->
+        <div class="matched-twins-drawer" id="matched-twins-drawer">
+          <div class="table-scroll">
+            <table class="data-table" id="table-matched-twins">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>تاریخ همزاد تاریخی (&lt; T₀)</th>
+                  <th>روز هفته</th>
+                  <th>جهت کندل</th>
+                  <th>حرکت دلاری ($/oz)</th>
+                  <th>نسبت به ATR آن دوره</th>
+                  <th>تطابق ۱۲ ستونی</th>
+                  <th>شباهت دکان</th>
+                  <th>وزن ترکیبی همزاد (wᵢ)</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-matched-twins"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- SECTION 4: FILTERABLE VERIFICATION LEDGER -->
-    <section class="panel" id="section-ledger">
-      <div class="panel-header">
+    <section class="panel collapsible-box" data-collapse-id="box-ledger" id="section-ledger">
+      <div class="panel-header collapsible-header" data-collapse-trigger="box-ledger">
         <div>
           <span class="section-eyebrow">بخش چهارم • شفافیت کامل دو معیار برد (کلیک روی هر ردیف = بارگذاری کامل رادار آن روز)</span>
           <h2 class="panel-title">آرشیو نتایج و اثبات عملکرد — <span class="ltr-num">KXGOLDPERP Daily Win% &amp; Stepped SL</span></h2>
         </div>
-        <span class="ledger-count-badge" id="ledger-count-badge">-- رکورد</span>
-      </div>
-
-      <!-- Filter Controls -->
-      <div class="ledger-controls">
-        <div class="tier-filter-pills" role="group" aria-label="فیلتر سطح سیگنال">
-          <button type="button" class="filter-pill active" data-tier="ALL" id="flt-tier-all">همه روزها</button>
-          <button type="button" class="filter-pill" data-tier="C" id="flt-tier-c">👑 Tier C (نخبه)</button>
-          <button type="button" class="filter-pill" data-tier="B" id="flt-tier-b">⭐ Tier B (هسته طلایی)</button>
-          <button type="button" class="filter-pill" data-tier="A" id="flt-tier-a">🟢 Tier A (فعال)</button>
-          <button type="button" class="filter-pill" data-tier="VETO" id="flt-tier-veto">🛡️ وتو شده (Hold)</button>
-        </div>
-
-        <div class="ledger-selects">
-          <label class="ctrl-field">
-            <span>بازه زمانی:</span>
-            <select id="flt-split">
-              <option value="VAL_OOS" selected>2025 Val + 2026 Blind OOS</option>
-              <option value="OOS">فقط 2026 Blind OOS</option>
-              <option value="VAL">فقط 2025 Validation</option>
-              <option value="TRAIN">دوره 2012–2024 Train</option>
-              <option value="ALL">کل آرشیو 2012–2026</option>
-            </select>
-          </label>
-
-          <label class="ctrl-field">
-            <span>روز هفته:</span>
-            <select id="flt-day">
-              <option value="ALL" selected>همه روزها</option>
-              <option value="MONDAY">دوشنبه (Monday)</option>
-              <option value="TUESDAY">سه‌شنبه (Tuesday)</option>
-              <option value="WEDNESDAY">چهارشنبه (Wednesday)</option>
-              <option value="THURSDAY">پنج‌شنبه (Thursday)</option>
-              <option value="FRIDAY">جمعه (Friday)</option>
-            </select>
-          </label>
-
-          <label class="ctrl-field search-field">
-            <span>جستجو:</span>
-            <input type="search" id="flt-search" placeholder="مثلاً 2026-11 یا LOCK3..." />
-          </label>
+        <div class="panel-header-end">
+          <span class="ledger-count-badge" id="ledger-count-badge">-- رکورد</span>
+          <button type="button" class="collapse-toggle-btn" data-collapse-trigger="box-ledger" aria-expanded="true" title="باز / بسته کردن آرشیو نتایج">
+            <span class="collapse-lbl">جمع کردن</span>
+            <span class="collapse-chevron">▾</span>
+          </button>
         </div>
       </div>
 
-      <!-- Dynamic Filtered KPI Summary Cards (Side-by-Side Dual Win Metrics!) -->
-      <div class="ledger-kpi-strip" id="ledger-kpi-strip">
-        <div class="lkpi-card">
-          <span class="lkpi-lbl">معاملات فعال فیلترشده</span>
-          <strong class="lkpi-val ltr-num" id="lkpi-trades">--</strong>
-        </div>
-        <div class="lkpi-card highlight-gold">
-          <span class="lkpi-lbl">برد روزانه بدون استاپ تنگ (KXGOLDPERP)</span>
-          <strong class="lkpi-val ltr-num" id="lkpi-daily-wr">--%</strong>
-        </div>
-        <div class="lkpi-card highlight-emerald">
-          <span class="lkpi-lbl">برد اجرایی با استاپ پله‌ای (0.85 ATR)</span>
-          <strong class="lkpi-val ltr-num" id="lkpi-exec-wr">--%</strong>
-        </div>
-        <div class="lkpi-card">
-          <span class="lkpi-lbl">ضریب سود (روزانه / پله‌ای)</span>
-          <strong class="lkpi-val ltr-num" id="lkpi-pf">--</strong>
-        </div>
-        <div class="lkpi-card">
-          <span class="lkpi-lbl">امید ریاضی استاپ پله‌ای ($/oz)</span>
-          <strong class="lkpi-val ltr-num" id="lkpi-exp">$--</strong>
-        </div>
-        <div class="lkpi-card">
-          <span class="lkpi-lbl">اصابت اهداف (TP1 / TP2 / TP3)</span>
-          <strong class="lkpi-val ltr-num" id="lkpi-tps">--</strong>
-        </div>
-      </div>
+      <div class="collapsible-body">
+        <!-- Filter Controls -->
+        <div class="ledger-controls">
+          <div class="tier-filter-pills" role="group" aria-label="فیلتر سطح سیگنال">
+            <button type="button" class="filter-pill active" data-tier="ALL" id="flt-tier-all">همه روزها</button>
+            <button type="button" class="filter-pill" data-tier="C" id="flt-tier-c">👑 Tier C (نخبه)</button>
+            <button type="button" class="filter-pill" data-tier="B" id="flt-tier-b">⭐ Tier B (هسته طلایی)</button>
+            <button type="button" class="filter-pill" data-tier="A" id="flt-tier-a">🟢 Tier A (فعال)</button>
+            <button type="button" class="filter-pill" data-tier="VETO" id="flt-tier-veto">🛡️ وتو شده (Hold)</button>
+          </div>
 
-      <!-- Verification Ledger Table -->
-      <div class="table-scroll ledger-scroll">
-        <table class="data-table" id="table-history-ledger">
-          <thead>
-            <tr>
-              <th>تاریخ سشن</th>
-              <th>روز</th>
-              <th>روش و حالت اجماع</th>
-              <th>تیِر و کلی</th>
-              <th>سیگنال</th>
-              <th>احتمال</th>
-              <th>ورود / SL ($)</th>
-              <th>اهداف Q25 / Q50 / Q75 ($)</th>
-              <th>حرکت واقعی بازار</th>
-              <th>برد روزانه (بدون SL تنگ)</th>
-              <th>نتیجه پله‌ای</th>
-              <th>سود/زیان پله‌ای</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-history-ledger"></tbody>
-        </table>
+          <div class="ledger-selects">
+            <label class="ctrl-field">
+              <span>بازه زمانی:</span>
+              <select id="flt-split">
+                <option value="VAL_OOS" selected>2025 Val + 2026 Blind OOS</option>
+                <option value="OOS">فقط 2026 Blind OOS</option>
+                <option value="VAL">فقط 2025 Validation</option>
+                <option value="TRAIN">دوره 2012–2024 Train</option>
+                <option value="ALL">کل آرشیو 2012–2026</option>
+              </select>
+            </label>
+
+            <label class="ctrl-field">
+              <span>روز هفته:</span>
+              <select id="flt-day">
+                <option value="ALL" selected>همه روزها</option>
+                <option value="MONDAY">دوشنبه (Monday)</option>
+                <option value="TUESDAY">سه‌شنبه (Tuesday)</option>
+                <option value="WEDNESDAY">چهارشنبه (Wednesday)</option>
+                <option value="THURSDAY">پنج‌شنبه (Thursday)</option>
+                <option value="FRIDAY">جمعه (Friday)</option>
+              </select>
+            </label>
+
+            <label class="ctrl-field search-field">
+              <span>جستجو:</span>
+              <input type="search" id="flt-search" placeholder="مثلاً 2026-11 یا LOCK3..." />
+            </label>
+          </div>
+        </div>
+
+        <!-- Dynamic Filtered KPI Summary Cards (Side-by-Side Dual Win Metrics!) -->
+        <div class="ledger-kpi-strip" id="ledger-kpi-strip">
+          <div class="lkpi-card">
+            <span class="lkpi-lbl">معاملات فعال فیلترشده</span>
+            <strong class="lkpi-val ltr-num" id="lkpi-trades">--</strong>
+          </div>
+          <div class="lkpi-card highlight-gold">
+            <span class="lkpi-lbl">برد روزانه بدون استاپ تنگ (KXGOLDPERP)</span>
+            <strong class="lkpi-val ltr-num" id="lkpi-daily-wr">--%</strong>
+          </div>
+          <div class="lkpi-card highlight-emerald">
+            <span class="lkpi-lbl">برد اجرایی با استاپ پله‌ای (0.85 ATR)</span>
+            <strong class="lkpi-val ltr-num" id="lkpi-exec-wr">--%</strong>
+          </div>
+          <div class="lkpi-card">
+            <span class="lkpi-lbl">ضریب سود (روزانه / پله‌ای)</span>
+            <strong class="lkpi-val ltr-num" id="lkpi-pf">--</strong>
+          </div>
+          <div class="lkpi-card">
+            <span class="lkpi-lbl">امید ریاضی استاپ پله‌ای ($/oz)</span>
+            <strong class="lkpi-val ltr-num" id="lkpi-exp">$--</strong>
+          </div>
+          <div class="lkpi-card">
+            <span class="lkpi-lbl">اصابت اهداف (TP1 / TP2 / TP3)</span>
+            <strong class="lkpi-val ltr-num" id="lkpi-tps">--</strong>
+          </div>
+        </div>
+
+        <!-- Verification Ledger Table -->
+        <div class="table-scroll ledger-scroll">
+          <table class="data-table" id="table-history-ledger">
+            <thead>
+              <tr>
+                <th>تاریخ سشن</th>
+                <th>روز</th>
+                <th>روش و حالت اجماع</th>
+                <th>تیِر و کلی</th>
+                <th>سیگنال</th>
+                <th>احتمال</th>
+                <th>ورود / SL ($)</th>
+                <th>اهداف Q25 / Q50 / Q75 ($)</th>
+                <th>حرکت واقعی بازار</th>
+                <th>برد روزانه (بدون SL تنگ)</th>
+                <th>نتیجه پله‌ای</th>
+                <th>سود/زیان پله‌ای</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-history-ledger"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>سامانه <strong class="ltr-num">XAUUSD-FUSION-SIGNAL v5.3.0</strong> • آرشیو شیت ۱۲ ستونی + انتخابگر هوشمند <span class="ltr-num">LOCK3/GEO/STEP</span> + اسنایپر رمل کانال <span class="ltr-num">S2R2</span>، جماتریا و نجوم اخبار کلان</span>
+      <span>سامانه <strong class="ltr-num">XAUUSD-FUSION-SIGNAL v5.3.1</strong> • آرشیو شیت ۱۲ ستونی + انتخابگر هوشمند <span class="ltr-num">LOCK3/GEO/STEP</span> + جدول جمع المنت و رمل <span class="ltr-num">S2R2 + VBA</span></span>
       <span class="ltr-num">DEG1=107° CANCER • DEG2=147° LEO • HOME=77° GEMINI • AWAY=70° GEMINI</span>
     </div>
   </footer>

@@ -1,8 +1,8 @@
 {
   "service": "XAUUSD-FUSION-SIGNAL",
-  "version": "5.3.0",
-  "versionTag": "v5.3.0",
-  "lastUpdatedUtc": "2026-12-04T05:37:39Z",
+  "version": "5.3.1",
+  "versionTag": "v5.3.1",
+  "lastUpdatedUtc": "2026-12-04T06:59:58Z",
   "latestBarDate": "2026-12-03",
   "locked_anchor": "ANCHOR_DUAL_POLE_1800",
   "locked_anchor_label": "Dual-Pole Fusion (18:00 NY D-1 Candle Birth: XAU @ LBMA London vs USD @ COMEX NY)",

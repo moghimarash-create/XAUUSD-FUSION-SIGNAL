@@ -56,7 +56,7 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 SHARDS_DIR = os.path.join(ROOT_DIR, "shards")
 
-PIPELINE_VERSION = "5.3.0"
+PIPELINE_VERSION = "5.3.1"
 LOCKED_ANCHOR_KEY = "ANCHOR_DUAL_POLE_1800"
 LOCKED_ROUNDING_MODE = "round"
 
@@ -167,7 +167,11 @@ def _build_compact_history_row(r: dict[str, Any]) -> dict[str, Any]:
         "ramlS2R2Confluence": r.get("raml_s2r2_confluence", "TIE"),
         "ramlS2R2Dir": r.get("raml_s2r2_dir", "TIE"),
         "ramlS2R2Deg": r.get("raml_s2r2_deg"),
-        "ramlS2R2": r.get("raml_s2r2", {}),
+        "ramlS2R2": {
+            "summaryFa": (r.get("raml_s2r2") or {}).get("summaryFa", ""),
+            "confluence": r.get("raml_s2r2_confluence", "TIE"),
+            "confluenceBadgeFa": (r.get("raml_s2r2") or {}).get("confluenceBadgeFa", ""),
+        },
         "sniperDemotedBToA": bool(r.get("sniper_demoted_b_to_a", False)),
         "sniperDemotionCode": r.get("sniper_demotion_code", ""),
         "sniperDemotionReasonFa": r.get("sniper_demotion_reason_fa", ""),
@@ -1234,7 +1238,7 @@ def run_full_pipeline(force_refresh_market: bool = False) -> dict[str, Any]:
     summary_export = {
         "service": "XAUUSD-FUSION-SIGNAL",
         "version": PIPELINE_VERSION,
-        "versionTag": "v5.3.0",
+        "versionTag": "v5.3.1",
         "lastUpdatedUtc": now_iso,
         "latestBarDate": latest_rec["date"],
         "locked_anchor": winner_run["anchor_key"],

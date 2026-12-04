@@ -2004,3 +2004,355 @@ body {
   color: #fde68a;
 }
 
+
+/* =========================================================================
+   v5.3.1 Universal Collapsible Accordions & Dual Excel VBA/S2R2 Raml Matrix
+   ========================================================================= */
+
+.accordion-global-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(20, 25, 35, 0.96), rgba(27, 34, 48, 0.92));
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+.acc-global-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.acc-global-badge {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--gold-bright);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.acc-global-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.acc-global-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-acc-global {
+  background: var(--bg-obsidian);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-family: var(--font-fa);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-acc-global:hover {
+  border-color: var(--gold-bullion);
+  color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.panel-header-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.collapsible-header {
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s ease;
+}
+
+.collapsible-header:hover .collapse-toggle-btn {
+  border-color: var(--gold-bullion);
+  color: var(--gold-bright);
+}
+
+.collapse-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(8, 10, 14, 0.75);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-family: var(--font-fa);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.collapse-toggle-btn.mini {
+  padding: 3px 8px;
+  font-size: 0.78rem;
+}
+
+.collapse-chevron {
+  display: inline-block;
+  font-size: 0.88rem;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.collapsible-box.is-collapsed > .collapsible-body {
+  display: none !important;
+}
+
+.collapsible-box.is-collapsed > .panel-header,
+.collapsible-box.is-collapsed > .subbox-header,
+.collapsible-box.is-collapsed > .veto-shield-header,
+.collapsible-box.is-collapsed > .roster-col-header,
+.collapsible-box.is-collapsed > .method3-consensus-banner,
+.collapsible-box.is-collapsed > .raml-excel-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 4px;
+  border-bottom-color: transparent;
+}
+
+.bench-panel-wrap {
+  padding: 16px 20px;
+}
+
+.subcard-collapsible {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 19, 27, 0.65);
+  border: 1px solid var(--border-subtle);
+}
+
+.subcard-collapsible .sky-strip {
+  margin-top: 10px;
+}
+
+/* Dedicated Dual S2R2 + VBA Excel Elemental-Raml Matrix Box */
+.vba-raml-panel {
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  background: linear-gradient(180deg, rgba(20, 25, 35, 0.98) 0%, rgba(13, 17, 24, 0.98) 100%);
+}
+
+.raml-box-top-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.raml-dual-tables-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.raml-excel-card {
+  border-radius: var(--radius-md);
+  background: rgba(10, 13, 19, 0.88);
+  border: 1px solid var(--border-subtle);
+  padding: 14px 16px;
+}
+
+.raml-excel-card.core-s2r2 {
+  border-color: rgba(212, 175, 55, 0.34);
+}
+
+.raml-excel-card.vba-direct {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.raml-excel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.raml-excel-head h3 {
+  margin: 4px 0 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.raml-table-tag {
+  display: inline-block;
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.raml-table-tag.gold {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--gold-bright);
+  border: 1px solid var(--border-gold);
+}
+
+.raml-table-tag.emerald {
+  background: var(--emerald-soft);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.raml-meta-chip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.excel-raml-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.excel-raml-table th,
+.excel-raml-table td {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 8px 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.excel-raml-table th:first-child,
+.excel-raml-table td:first-child {
+  text-align: right;
+  min-width: 210px;
+}
+
+.excel-raml-table thead th {
+  background: rgba(27, 34, 48, 0.95);
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: 0.77rem;
+}
+
+.excel-raml-table thead th.el-fire {
+  color: var(--fire-orange);
+}
+.excel-raml-table thead th.el-air {
+  color: var(--air-teal);
+}
+.excel-raml-table thead th.el-water {
+  color: var(--water-blue);
+}
+.excel-raml-table thead th.el-earth {
+  color: var(--earth-ochre);
+}
+
+.excel-raml-table tr.comp-row {
+  background: rgba(15, 19, 27, 0.72);
+}
+
+.excel-raml-table tr.open-row {
+  background: rgba(56, 189, 248, 0.07);
+}
+
+.excel-raml-table tr.sum-xau-row {
+  background: rgba(16, 185, 129, 0.13);
+  font-weight: 800;
+}
+
+.excel-raml-table tr.sum-usd-row {
+  background: rgba(244, 63, 94, 0.12);
+  font-weight: 800;
+}
+
+.excel-num-cell {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.excel-num-cell.above-avg {
+  color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.raml-bit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(8, 10, 14, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.geo-score-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.8rem;
+  margin-right: 5px;
+}
+
+.geo-score-badge.pos {
+  background: var(--emerald-soft);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.geo-score-badge.neg {
+  background: var(--crimson-soft);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+}
+
+.geo-score-badge.zero {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.raml-verdict-bar {
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: rgba(20, 25, 35, 0.92);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}

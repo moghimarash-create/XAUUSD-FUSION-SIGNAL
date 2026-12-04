@@ -233,7 +233,7 @@ class TestXauusdFusionInvariants(unittest.TestCase):
 
         with open(summary_path, encoding="utf-8") as f:
             summary = json.load(f)
-        self.assertEqual(summary["version"], "5.3.0")
+        self.assertEqual(summary["version"], "5.3.1")
         self.assertEqual(summary["subset_violations"], 0)
         self.assertEqual(summary["lookahead_leakage"], 0)
         self.assertEqual(summary["distinct_8v8_rate_pct"], 100.0)
@@ -367,11 +367,15 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         with open(shard_path, encoding="utf-8") as f:
             shard = json.load(f)
         self.assertEqual(shard["service"], "XAUUSD-FUSION-SIGNAL")
-        self.assertEqual(shard["version"], "5.3.0")
+        self.assertEqual(shard["version"], "5.3.1")
         self.assertIn("sessionDate", shard)
         self.assertGreaterEqual(shard["sessionDate"], "2026-12-03")
         self.assertIn("macroEvent", shard)
         self.assertIn("ramlS2R2", shard)
+        self.assertIn("s2r2Table", shard["ramlS2R2"])
+        self.assertIn("vbaExcelTable", shard["ramlS2R2"])
+        self.assertEqual(len(shard["ramlS2R2"]["s2r2Table"]["xauTeam"]["vec"]), 4)
+        self.assertEqual(len(shard["ramlS2R2"]["vbaExcelTable"]["xauTeam"]["vec"]), 4)
         self.assertIn("threeMethodComparison", shard)
         self.assertIn("geo", shard["threeMethodComparison"])
         self.assertIn("step", shard["threeMethodComparison"])
@@ -388,7 +392,7 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertTrue(os.path.exists(cal_csv_path))
         with open(cal_json_path, encoding="utf-8") as fc:
             cal_doc = json.load(fc)
-        self.assertEqual(cal_doc["version"], "5.3.0")
+        self.assertEqual(cal_doc["version"], "5.3.1")
         self.assertIn("ramlMethodologyNoteFa", cal_doc)
         self.assertEqual(cal_doc["rangeStart"], "2026-11-30")
         self.assertEqual(cal_doc["rangeEnd"], "2027-03-31")
@@ -538,6 +542,12 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertEqual(live_c["mode"], "S2R2_LIVE_CHANNEL")
         self.assertEqual(live_c["degS2R2"], 180)
         self.assertIn(live_c["confluence"], ("AGREE", "TIE", "OPPOSE"))
+        for tbl_key in ("s2r2Table", "vbaExcelTable"):
+            self.assertIn(tbl_key, live_c)
+            tb = live_c[tbl_key]
+            for k in range(4):
+                self.assertEqual(tb["xauTeam"]["vec"][k], tb["xauPoleVec"][k] + tb["openVec"][k])
+                self.assertEqual(tb["usdTeam"]["vec"][k], tb["usdPoleVec"][k] + tb["openVec"][k])
 
         # 3. Verify 2026-06-01 losing Tier B trade (-$63.63) is cleanly demoted to Tier A (`B_DEMOTED_TO_A_RAML_OPPOSE`)
         with open(os.path.join(DATA_DIR, "xauusd_history_shard.json"), encoding="utf-8") as fh:

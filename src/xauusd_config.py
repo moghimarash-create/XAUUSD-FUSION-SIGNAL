@@ -466,6 +466,42 @@ V82_ARCANUM_3ELEM_MAP: Final[dict[int, tuple[str, str, str]]] = {
     for _k, _v in ARCANUM_22_MAP.items()
 }
 
+# Classical VBA Tarot 22-Arcana 3-Element Table `GetElementArray(1..22)` (`SrcB2_VBA_GD_Fix :: V2_AVG`)
+VBA_GET_ELEMENT_ARRAY_GD: Final[dict[int, tuple[str, str, str]]] = {
+    1:  ("AIR",   "AIR",   "EARTH"),
+    2:  ("WATER", "WATER", "AIR"),
+    3:  ("EARTH", "AIR",   "WATER"),
+    4:  ("FIRE",  "FIRE",  "FIRE"),
+    5:  ("EARTH", "EARTH", "WATER"),
+    6:  ("AIR",   "AIR",   "EARTH"),
+    7:  ("WATER", "WATER", "WATER"),
+    8:  ("FIRE",  "FIRE",  "FIRE"),
+    9:  ("EARTH", "EARTH", "AIR"),
+    10: ("FIRE",  "AIR",   "WATER"),
+    11: ("AIR",   "EARTH", "WATER"),
+    12: ("WATER", "WATER", "WATER"),
+    13: ("WATER", "WATER", "FIRE"),
+    14: ("FIRE",  "FIRE",  "AIR"),
+    15: ("EARTH", "EARTH", "EARTH"),
+    16: ("FIRE",  "FIRE",  "EARTH"),
+    17: ("AIR",   "AIR",   "EARTH"),
+    18: ("WATER", "WATER", "AIR"),
+    19: ("FIRE",  "FIRE",  "FIRE"),
+    20: ("FIRE",  "FIRE",  "WATER"),
+    21: ("EARTH", "EARTH", "AIR"),
+    22: ("AIR",   "AIR",   "AIR"),
+}
+
+VBA_WEEKDAY_PLANET_ELEM: Final[dict[str, tuple[int, int, int, int]]] = {
+    "MONDAY":    (0, 0, 2, 0),
+    "TUESDAY":   (2, 0, 0, 0),
+    "WEDNESDAY": (0, 1, 0, 1),
+    "THURSDAY":  (1, 1, 0, 0),
+    "FRIDAY":    (0, 0, 1, 1),
+    "SATURDAY":  (0, 0, 0, 2),
+    "SUNDAY":    (2, 0, 0, 0),
+}
+
 
 def compute_s2r2_relative_degree(entry_open: float, s2_level: float, r2_level: float) -> int:
     """
@@ -483,6 +519,18 @@ def _build_v82_degree_elem_vec(deg: int, f_helper: int) -> tuple[int, int, int, 
     arc = mod_arcanum(p)
     out = [0, 0, 0, 0]
     for el in V82_ARCANUM_3ELEM_MAP[arc]:
+        out[ELEMENT_INDEX[el]] += 1
+    out[ELEMENT_INDEX[zodiac_from_deg(d)[1]]] += 1
+    out[ELEMENT_INDEX[zodiac_from_deg(p)[1]]] += 1
+    return (out[0], out[1], out[2], out[3])
+
+
+def _build_gd_degree_elem_vec(deg: int, f_helper: int) -> tuple[int, int, int, int]:
+    d = int(deg) % 360
+    p = d + int(f_helper)
+    arc = mod_arcanum(p)
+    out = [0, 0, 0, 0]
+    for el in VBA_GET_ELEMENT_ARRAY_GD[arc]:
         out[ELEMENT_INDEX[el]] += 1
     out[ELEMENT_INDEX[zodiac_from_deg(d)[1]]] += 1
     out[ELEMENT_INDEX[zodiac_from_deg(p)[1]]] += 1
@@ -510,6 +558,36 @@ def eval_v82_v3_quality_figure(vec: tuple[int, int, int, int]) -> dict[str, Any]
     dots = " / ".join("•" if ch == "1" else "••" for ch in bit_code)
     return {
         "vec": [f, a, w, e],
+        "sum4": f + a + w + e,
+        "hot": hot,
+        "cold": cold,
+        "dry": dry,
+        "moist": moist,
+        "bitCode": bit_code,
+        "dots": dots,
+        "figureEn": fig_en,
+        "figureFa": fig_fa,
+        "score": int(score),
+    }
+
+
+def eval_vba_v2_avg_figure(vec: tuple[int, int, int, int]) -> dict[str, Any]:
+    """
+    Convert 4-element team vector `(Fire, Air, Water, Earth)` via `ELEM_FIGURE_AVG` (`n > avg`)
+    into a 16-figure Raml code and `VBA_GEO_DATA` score (`-3..+3`) — exact Excel `SrcB2_VBA_GD_Fix :: V2_AVG`.
+    """
+    f, a, w, e = int(vec[0]), int(vec[1]), int(vec[2]), int(vec[3])
+    s4 = f + a + w + e
+    avg = s4 / 4.0
+    bits = [1 if f > avg else 0, 1 if a > avg else 0, 1 if w > avg else 0, 1 if e > avg else 0]
+    bit_code = f"{bits[0]}{bits[1]}{bits[2]}{bits[3]}"
+    fig_en, fig_fa, score = VBA_GEO_DATA[bit_code]
+    dots = " / ".join("•" if ch == "1" else "••" for ch in bit_code)
+    return {
+        "vec": [f, a, w, e],
+        "sum4": s4,
+        "avg": round(avg, 2),
+        "cmpBits": bits,
         "bitCode": bit_code,
         "dots": dots,
         "figureEn": fig_en,
@@ -526,13 +604,14 @@ def evaluate_raml_s2r2_confluence(
     signal_dir: str,
 ) -> dict[str, Any]:
     """
-    Evaluate `v5.3.0` Scale-Invariant `S2R2-Raml` (`N2a_SR_S2R2 :: V82_V3_QUALITY`) AND
-    Price-Free `Pure Pole` (`N0_PURE_POLE :: V82_V3_QUALITY`) team comparison:
-      - `XAU_Team = pole_vec(107, 147, 77) + deg_s2r2_vec`
-      - `USD_Team = pole_vec(107, 147, 70) + deg_s2r2_vec`
-      - Confluence vs `signal_dir`: `AGREE` (`1.30x`), `TIE` (`1.00x`), `OPPOSE` (`0.65x`).
+    Evaluate `v5.3.1` Dual Elemental-Raml Telemetry (zero change to `v5.3.0` core trading logic!):
+      1. Core 15-Year Official Engine (`s2r2Table`): Scale-Invariant `S2R2-Raml` (`N2a_SR_S2R2 :: V82_V3_QUALITY`)
+         + Price-Free `Pure Pole` (`N0_PURE_POLE :: V82_V3_QUALITY`) fallback when pre-open.
+      2. Complementary 100-Day Excel Telemetry (`vbaExcelTable`): Pure VBA `Fix(Open) % 360 + GD + V2_AVG`
+         (`SrcB2_VBA_GD_Fix :: V2_AVG`).
     """
     fh = int(d_ctx["f_helper"])
+    wd_up = str(d_ctx.get("weekday_up", "MONDAY")).upper()
     raw_day_sum = d_ctx.get("ele_date_sum", (0, 0, 0, 0))
     day_vec = (int(raw_day_sum[0]), int(raw_day_sum[1]), int(raw_day_sum[2]), int(raw_day_sum[3]))
 
@@ -543,6 +622,27 @@ def evaluate_raml_s2r2_confluence(
 
     xau_pole_vec = _add_elem_vec4(_add_elem_vec4(_add_elem_vec4(v_gold, v_pair), v_home), day_vec)
     usd_pole_vec = _add_elem_vec4(_add_elem_vec4(_add_elem_vec4(v_gold, v_pair), v_away), day_vec)
+
+    # Pure Excel VBA GD Pole vectors (`SrcB2_VBA_GD_Fix :: V2_AVG`)
+    gd_day_bits = tuple(int(c) for c in DAY_CODE_MAP.get(wd_up, "0101"))
+    gd_day_vec = _add_elem_vec4(
+        (gd_day_bits[0], gd_day_bits[1], gd_day_bits[2], gd_day_bits[3]),
+        VBA_WEEKDAY_PLANET_ELEM.get(wd_up, (0, 0, 0, 0)),
+    )
+    gd_xau_pole = _add_elem_vec4(
+        _add_elem_vec4(
+            _add_elem_vec4(_build_gd_degree_elem_vec(DEG1_GOLD, fh), _build_gd_degree_elem_vec(DEG2_XAUUSD, fh)),
+            _build_gd_degree_elem_vec(HOME_XAU_DEG, fh),
+        ),
+        gd_day_vec,
+    )
+    gd_usd_pole = _add_elem_vec4(
+        _add_elem_vec4(
+            _add_elem_vec4(_build_gd_degree_elem_vec(DEG1_GOLD, fh), _build_gd_degree_elem_vec(DEG2_XAUUSD, fh)),
+            _build_gd_degree_elem_vec(AWAY_USD_DEG, fh),
+        ),
+        gd_day_vec,
+    )
 
     # 1. Price-Free Pure Pole (`N0_PURE_POLE :: V82_V3_QUALITY`) — known months in advance!
     pp_xau = eval_v82_v3_quality_figure(xau_pole_vec)
@@ -579,8 +679,12 @@ def evaluate_raml_s2r2_confluence(
         ),
     }
 
-    # 2. Live Scale-Invariant `[S2, R2]` Channel `S2R2-Raml` (`N2a_SR_S2R2 :: V82_V3_QUALITY`)
+    # 2. Pre-open fallback when `entry_open` is not available yet
     if entry_open is None or s2_level is None or r2_level is None:
+        gd_pp_xau = eval_vba_v2_avg_figure(gd_xau_pole)
+        gd_pp_usd = eval_vba_v2_avg_figure(gd_usd_pole)
+        gd_pp_dir = "XAU" if gd_pp_xau["score"] > gd_pp_usd["score"] else ("USD" if gd_pp_usd["score"] > gd_pp_xau["score"] else "TIE")
+        gd_pp_conf = "TIE" if (gd_pp_dir == "TIE" or signal_dir not in ("XAU", "USD")) else ("AGREE" if gd_pp_dir == signal_dir else "OPPOSE")
         return {
             "mode": "PURE_POLE_PRE_OPEN",
             "degS2R2": None,
@@ -594,10 +698,51 @@ def evaluate_raml_s2r2_confluence(
             "confluenceBadgeFa": pp_badge_fa,
             "summaryFa": pure_pole_preview["summaryFa"],
             "purePolePreview": pure_pole_preview,
+            "s2r2Table": {
+                "mode": "PURE_POLE_PRE_OPEN",
+                "fHelper": fh,
+                "xauPoleVec": list(xau_pole_vec),
+                "usdPoleVec": list(usd_pole_vec),
+                "openVec": [0, 0, 0, 0],
+                "entryOpen": None,
+                "s2Level": None,
+                "r2Level": None,
+                "degS2R2": None,
+                "decanS2R2": None,
+                "decanLabel": "در انتظار 18:00 ET",
+                "zodiacLabel": "—",
+                "channelPosPct": None,
+                "xauTeam": pp_xau,
+                "usdTeam": pp_usd,
+                "ramlDir": pp_dir,
+                "winnerAction": "LONG XAU" if pp_dir == "XAU" else ("SHORT XAU" if pp_dir == "USD" else "TIE"),
+                "confluence": pp_conf,
+                "confluenceMultiplier": pp_mult,
+                "confluenceBadgeFa": pp_badge_fa,
+            },
+            "vbaExcelTable": {
+                "mode": "PURE_POLE_PRE_OPEN",
+                "fHelper": fh,
+                "xauPoleVec": list(gd_xau_pole),
+                "usdPoleVec": list(gd_usd_pole),
+                "openVec": [0, 0, 0, 0],
+                "entryOpen": None,
+                "openFixDeg": None,
+                "openFixDecan": None,
+                "openFixZodiac": "در انتظار 18:00 ET",
+                "xauTeam": gd_pp_xau,
+                "usdTeam": gd_pp_usd,
+                "ramlDir": gd_pp_dir,
+                "winnerAction": "LONG XAU" if gd_pp_dir == "XAU" else ("SHORT XAU" if gd_pp_dir == "USD" else "TIE"),
+                "confluence": gd_pp_conf,
+            },
         }
 
+    # 3. Live Scale-Invariant `[S2, R2]` Channel `S2R2-Raml` (`N2a_SR_S2R2 :: V82_V3_QUALITY`)
     deg_s2r2 = compute_s2r2_relative_degree(entry_open, s2_level, r2_level)
     decan_s2r2 = deg_to_decan36(deg_s2r2)
+    decan_s2r2_lbl = decan36_info(decan_s2r2)["label"]
+    zod_s2r2_lbl = zodiac_from_deg(deg_s2r2)[0]
     span = max(0.01, float(r2_level) - float(s2_level))
     pos_pct = round(min(99.99, max(0.0, (float(entry_open) - float(s2_level)) / span * 100.0)), 1)
 
@@ -631,6 +776,33 @@ def evaluate_raml_s2r2_confluence(
         f"دلار {usd_team['figureFa']} ({usd_team['score']:+d}) → {badge_fa}"
     )
 
+    # 4. Complementary Pure Excel VBA `Fix(Open) % 360 + GD + V2_AVG` (`SrcB2_VBA_GD_Fix :: V2_AVG`)
+    deg_fix = int(math.trunc(float(entry_open))) % 360
+    dec_fix = deg_to_decan36(deg_fix)
+    zod_fix_lbl = zodiac_from_deg(deg_fix)[0]
+    v_gd_open = _build_gd_degree_elem_vec(deg_fix, fh)
+    gd_xau_team = eval_vba_v2_avg_figure(_add_elem_vec4(gd_xau_pole, v_gd_open))
+    gd_usd_team = eval_vba_v2_avg_figure(_add_elem_vec4(gd_usd_pole, v_gd_open))
+
+    if gd_xau_team["score"] > gd_usd_team["score"]:
+        gd_dir = "XAU"
+    elif gd_usd_team["score"] > gd_xau_team["score"]:
+        gd_dir = "USD"
+    else:
+        gd_dir = "TIE"
+
+    if gd_dir == "TIE" or signal_dir not in ("XAU", "USD"):
+        gd_conf = "TIE"
+    elif gd_dir == signal_dir:
+        gd_conf = "AGREE"
+    else:
+        gd_conf = "OPPOSE"
+    gd_badge_fa = (
+        "✓ هم‌جهت با سیگنال اصلی"
+        if gd_conf == "AGREE"
+        else ("⚖️ مساوی / بدون رأی" if gd_conf == "TIE" else "⚠️ مخالف سیگنال اصلی")
+    )
+
     return {
         "mode": "S2R2_LIVE_CHANNEL",
         "degS2R2": deg_s2r2,
@@ -644,6 +816,45 @@ def evaluate_raml_s2r2_confluence(
         "confluenceBadgeFa": badge_fa,
         "summaryFa": summary_fa,
         "purePolePreview": pure_pole_preview,
+        "s2r2Table": {
+            "mode": "S2R2_LIVE_CHANNEL",
+            "fHelper": fh,
+            "xauPoleVec": list(xau_pole_vec),
+            "usdPoleVec": list(usd_pole_vec),
+            "openVec": list(v_s2r2),
+            "entryOpen": round(float(entry_open), 2),
+            "s2Level": round(float(s2_level), 2),
+            "r2Level": round(float(r2_level), 2),
+            "degS2R2": deg_s2r2,
+            "decanS2R2": decan_s2r2,
+            "decanLabel": decan_s2r2_lbl,
+            "zodiacLabel": zod_s2r2_lbl,
+            "channelPosPct": pos_pct,
+            "xauTeam": xau_team,
+            "usdTeam": usd_team,
+            "ramlDir": raml_dir,
+            "winnerAction": "LONG XAU" if raml_dir == "XAU" else ("SHORT XAU" if raml_dir == "USD" else "TIE"),
+            "confluence": conf,
+            "confluenceMultiplier": conf_mult,
+            "confluenceBadgeFa": badge_fa,
+        },
+        "vbaExcelTable": {
+            "mode": "VBA_GD_FIX_V2_AVG",
+            "fHelper": fh,
+            "xauPoleVec": list(gd_xau_pole),
+            "usdPoleVec": list(gd_usd_pole),
+            "openVec": list(v_gd_open),
+            "entryOpen": round(float(entry_open), 2),
+            "openFixDeg": deg_fix,
+            "openFixDecan": dec_fix,
+            "openFixZodiac": zod_fix_lbl,
+            "xauTeam": gd_xau_team,
+            "usdTeam": gd_usd_team,
+            "ramlDir": gd_dir,
+            "winnerAction": "LONG XAU" if gd_dir == "XAU" else ("SHORT XAU" if gd_dir == "USD" else "TIE"),
+            "confluence": gd_conf,
+            "badgeFa": gd_badge_fa,
+        },
     }
 
 # ---------------------------------------------------------------------------

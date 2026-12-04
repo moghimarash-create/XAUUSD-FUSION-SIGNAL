@@ -671,6 +671,217 @@
       .join("");
   }
 
+  function renderVbaRamlMatrixBox(card) {
+    if (!card) return;
+    const rs2 = card.ramlS2R2 || {};
+    const t1 = rs2.s2r2Table || null;
+    const t2 = rs2.vbaExcelTable || null;
+
+    const fmtScoreBadge = (sc) => {
+      const n = Number(sc || 0);
+      const cls = n > 0 ? "pos" : n < 0 ? "neg" : "zero";
+      const sgn = n > 0 ? "+" : "";
+      return `<span class="geo-score-badge ${cls}">${sgn}${n}</span>`;
+    };
+
+    const fmtWinnerHtml = (act) => {
+      if (act === "LONG XAU") return `<strong class="pos-res ltr-num">▲ LONG XAU</strong>`;
+      if (act === "SHORT XAU") return `<strong class="neg-res ltr-num">▼ SHORT XAU</strong>`;
+      return `<strong class="ltr-num" style="color:var(--text-secondary)">⚖️ TIE (مساوی)</strong>`;
+    };
+
+    // Header summary pills on the outer box
+    const topPillsEl = $("raml-box-top-pills");
+    if (topPillsEl) {
+      const p1 = t1
+        ? `<span class="macro-pill ${t1.confluence === "AGREE" ? "bias-xau" : t1.confluence === "OPPOSE" ? "bias-usd" : "calm"}">S2R2: ${t1.winnerAction} (${t1.confluence} ${Number(t1.confluenceMultiplier || 1).toFixed(2)}x)</span>`
+        : "";
+      const p2 = t2
+        ? `<span class="macro-pill ${t2.confluence === "AGREE" ? "bias-xau" : t2.confluence === "OPPOSE" ? "bias-usd" : "calm"}">VBA Fix: ${t2.winnerAction} (${t2.confluence})</span>`
+        : "";
+      topPillsEl.innerHTML = `${p1}${p2}`;
+    }
+
+    // 1. Render Table 1: Core 15-Year Scale-Invariant [S2, R2] V82_V3_QUALITY
+    const tbody1 = $("tbody-raml-s2r2");
+    const verdict1 = $("verdict-raml-s2r2");
+    const chip1 = $("s2r2-channel-chip");
+    if (tbody1 && t1) {
+      const xp = t1.xauPoleVec || [0, 0, 0, 0];
+      const up = t1.usdPoleVec || [0, 0, 0, 0];
+      const ov = t1.openVec || [0, 0, 0, 0];
+      const xt = t1.xauTeam || { vec: [0, 0, 0, 0], hot: 0, cold: 0, dry: 0, moist: 0, bitCode: "0000", dots: "", figureFa: "--", figureEn: "--", score: 0 };
+      const ut = t1.usdTeam || { vec: [0, 0, 0, 0], hot: 0, cold: 0, dry: 0, moist: 0, bitCode: "0000", dots: "", figureFa: "--", figureEn: "--", score: 0 };
+
+      if (chip1) {
+        chip1.textContent =
+          t1.degS2R2 !== null && t1.degS2R2 !== undefined
+            ? `S2=${fmtUsd(t1.s2Level)} .. R2=${fmtUsd(t1.r2Level)} • deg=${t1.degS2R2}° (D${t1.decanS2R2})`
+            : "پیش از بازگشایی 18:00 ET (قطب خالص)";
+      }
+
+      const sumArr = (a) => a.reduce((acc, v) => acc + Number(v || 0), 0);
+      const openRowTitle =
+        t1.degS2R2 !== null && t1.degS2R2 !== undefined
+          ? `ردیف ۳: اوپن در کانال <span class="ltr-num">[S2, R2]</span> (<span class="ltr-num">deg=${t1.degS2R2}° • ${t1.decanLabel}</span>)`
+          : `ردیف ۳: اوپن در کانال <span class="ltr-num">[S2, R2]</span> (در انتظار 18:00 ET)`;
+      const openMetaTxt =
+        t1.degS2R2 !== null && t1.degS2R2 !== undefined
+          ? `Open ${fmtUsd(t1.entryOpen)} (${t1.channelPosPct}% کانال) • Σ=${sumArr(ov)}`
+          : "بردار صفر پیش از اوپن";
+
+      tbody1.innerHTML = `
+        <tr class="comp-row">
+          <td>ردیف ۱: بردار میزبان طلا (<span class="ltr-num">HOME XAU 77° + f=${t1.fHelper}</span>)</td>
+          <td class="excel-num-cell">${xp[0]}</td>
+          <td class="excel-num-cell">${xp[1]}</td>
+          <td class="excel-num-cell">${xp[2]}</td>
+          <td class="excel-num-cell">${xp[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(xp)}</td>
+          <td class="ltr-num">—</td>
+          <td>قطب پایه طلا</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۲: بردار مهمان دلار (<span class="ltr-num">AWAY USD 70° + f=${t1.fHelper}</span>)</td>
+          <td class="excel-num-cell">${up[0]}</td>
+          <td class="excel-num-cell">${up[1]}</td>
+          <td class="excel-num-cell">${up[2]}</td>
+          <td class="excel-num-cell">${up[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(up)}</td>
+          <td class="ltr-num">—</td>
+          <td>قطب پایه دلار</td>
+        </tr>
+        <tr class="open-row">
+          <td>${openRowTitle}</td>
+          <td class="excel-num-cell">${ov[0]}</td>
+          <td class="excel-num-cell">${ov[1]}</td>
+          <td class="excel-num-cell">${ov[2]}</td>
+          <td class="excel-num-cell">${ov[3]}</td>
+          <td class="ltr-num">${openMetaTxt}</td>
+          <td class="ltr-num">—</td>
+          <td>بردار مشترک اوپن</td>
+        </tr>
+        <tr class="sum-xau-row">
+          <td>🟢 ردیف ۴: <strong>تیم طلا = میزبان + اوپن</strong></td>
+          <td class="excel-num-cell">${xt.vec[0]}</td>
+          <td class="excel-num-cell">${xt.vec[1]}</td>
+          <td class="excel-num-cell">${xt.vec[2]}</td>
+          <td class="excel-num-cell">${xt.vec[3]}</td>
+          <td class="ltr-num">Hot=${xt.hot ?? (xt.vec[0] + xt.vec[1])}, Cold=${xt.cold ?? (xt.vec[2] + xt.vec[3])} | Dry=${xt.dry ?? (xt.vec[0] + xt.vec[3])}, Moist=${xt.moist ?? (xt.vec[1] + xt.vec[2])}</td>
+          <td><span class="raml-bit-pill">${xt.bitCode} • ${xt.dots}</span></td>
+          <td>${fmtScoreBadge(xt.score)} <strong>${xt.figureFa}</strong></td>
+        </tr>
+        <tr class="sum-usd-row">
+          <td>🔴 ردیف ۵: <strong>تیم دلار = مهمان + اوپن</strong></td>
+          <td class="excel-num-cell">${ut.vec[0]}</td>
+          <td class="excel-num-cell">${ut.vec[1]}</td>
+          <td class="excel-num-cell">${ut.vec[2]}</td>
+          <td class="excel-num-cell">${ut.vec[3]}</td>
+          <td class="ltr-num">Hot=${ut.hot ?? (ut.vec[0] + ut.vec[1])}, Cold=${ut.cold ?? (ut.vec[2] + ut.vec[3])} | Dry=${ut.dry ?? (ut.vec[0] + ut.vec[3])}, Moist=${ut.moist ?? (ut.vec[1] + ut.vec[2])}</td>
+          <td><span class="raml-bit-pill">${ut.bitCode} • ${ut.dots}</span></td>
+          <td>${fmtScoreBadge(ut.score)} <strong>${ut.figureFa}</strong></td>
+        </tr>
+      `;
+
+      if (verdict1) {
+        const sniperNote = card.sniperDemotedBToA
+          ? `<span class="macro-pill flip">🎯 اسنایپر فعال: تنزل Tier B → Tier A (B_DEMOTED_TO_A_RAML_OPPOSE)</span>`
+          : `<span class="macro-pill ${t1.confluence === "AGREE" ? "bias-xau" : t1.confluence === "OPPOSE" ? "bias-usd" : "calm"}">${t1.confluenceBadgeFa || t1.confluence}</span>`;
+        verdict1.innerHTML = `
+          <div>حکم مقایسه رمل کانال <span class="ltr-num">[S2, R2]</span>: ${fmtWinnerHtml(t1.winnerAction)} <span class="ltr-num">(XAU ${xt.score >= 0 ? "+" : ""}${xt.score} vs USD ${ut.score >= 0 ? "+" : ""}${ut.score})</span></div>
+          <div>وضعیت هم‌فازی با سیگنال اصلی (${card.direction}): ${sniperNote}</div>
+        `;
+      }
+    }
+
+    // 2. Render Table 2: Pure Excel VBA Fix(Open)%360 + GD + V2_AVG (`SrcB2_VBA_GD_Fix :: V2_AVG`)
+    const tbody2 = $("tbody-raml-vba");
+    const verdict2 = $("verdict-raml-vba");
+    const chip2 = $("vba-fix-chip");
+    if (tbody2 && t2) {
+      const xp = t2.xauPoleVec || [0, 0, 0, 0];
+      const up = t2.usdPoleVec || [0, 0, 0, 0];
+      const ov = t2.openVec || [0, 0, 0, 0];
+      const xt = t2.xauTeam || { vec: [0, 0, 0, 0], avg: 0, cmpBits: [0, 0, 0, 0], bitCode: "0000", dots: "", figureFa: "--", score: 0 };
+      const ut = t2.usdTeam || { vec: [0, 0, 0, 0], avg: 0, cmpBits: [0, 0, 0, 0], bitCode: "0000", dots: "", figureFa: "--", score: 0 };
+
+      if (chip2) {
+        chip2.textContent =
+          t2.openFixDeg !== null && t2.openFixDeg !== undefined
+            ? `Fix(${fmtUsd(t2.entryOpen)}) % 360 = ${t2.openFixDeg}° (${t2.openFixZodiac} • D${t2.openFixDecan})`
+            : "پیش از بازگشایی 18:00 ET";
+      }
+
+      const sumArr = (a) => a.reduce((acc, v) => acc + Number(v || 0), 0);
+      const cellAvgCls = (val, avgVal) => (Number(val) > Number(avgVal) ? "excel-num-cell above-avg" : "excel-num-cell");
+      const openFixTitle =
+        t2.openFixDeg !== null && t2.openFixDeg !== undefined
+          ? `ردیف ۳: بردار اوپن خام اکسل (<span class="ltr-num">Fix(Open)%360 = ${t2.openFixDeg}° • ${t2.openFixZodiac}</span>)`
+          : `ردیف ۳: بردار اوپن خام اکسل (در انتظار 18:00 ET)`;
+
+      tbody2.innerHTML = `
+        <tr class="comp-row">
+          <td>ردیف ۱: بردار میزبان طلا (<span class="ltr-num">HOME XAU 77° • VBA GD + f=${t2.fHelper}</span>)</td>
+          <td class="excel-num-cell">${xp[0]}</td>
+          <td class="excel-num-cell">${xp[1]}</td>
+          <td class="excel-num-cell">${xp[2]}</td>
+          <td class="excel-num-cell">${xp[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(xp)}</td>
+          <td class="ltr-num">—</td>
+          <td>قطب پایه طلا (GD)</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۲: بردار مهمان دلار (<span class="ltr-num">AWAY USD 70° • VBA GD + f=${t2.fHelper}</span>)</td>
+          <td class="excel-num-cell">${up[0]}</td>
+          <td class="excel-num-cell">${up[1]}</td>
+          <td class="excel-num-cell">${up[2]}</td>
+          <td class="excel-num-cell">${up[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(up)}</td>
+          <td class="ltr-num">—</td>
+          <td>قطب پایه دلار (GD)</td>
+        </tr>
+        <tr class="open-row">
+          <td>${openFixTitle}</td>
+          <td class="excel-num-cell">${ov[0]}</td>
+          <td class="excel-num-cell">${ov[1]}</td>
+          <td class="excel-num-cell">${ov[2]}</td>
+          <td class="excel-num-cell">${ov[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(ov)}</td>
+          <td class="ltr-num">—</td>
+          <td>بردار مشترک Fix(Open)</td>
+        </tr>
+        <tr class="sum-xau-row">
+          <td>🟢 ردیف ۴: <strong>تیم طلا = میزبان + اوپن</strong></td>
+          <td class="${cellAvgCls(xt.vec[0], xt.avg)}" title="${xt.vec[0]} ${xt.vec[0] > xt.avg ? ">" : "<="} ${xt.avg}">${xt.vec[0]}</td>
+          <td class="${cellAvgCls(xt.vec[1], xt.avg)}" title="${xt.vec[1]} ${xt.vec[1] > xt.avg ? ">" : "<="} ${xt.avg}">${xt.vec[1]}</td>
+          <td class="${cellAvgCls(xt.vec[2], xt.avg)}" title="${xt.vec[2]} ${xt.vec[2] > xt.avg ? ">" : "<="} ${xt.avg}">${xt.vec[2]}</td>
+          <td class="${cellAvgCls(xt.vec[3], xt.avg)}" title="${xt.vec[3]} ${xt.vec[3] > xt.avg ? ">" : "<="} ${xt.avg}">${xt.vec[3]}</td>
+          <td class="ltr-num">Σ=${xt.sum4 ?? sumArr(xt.vec)} • avg=${Number(xt.avg || 0).toFixed(2)} → (${(xt.cmpBits || []).join(",")})</td>
+          <td><span class="raml-bit-pill">${xt.bitCode} • ${xt.dots}</span></td>
+          <td>${fmtScoreBadge(xt.score)} <strong>${xt.figureFa}</strong></td>
+        </tr>
+        <tr class="sum-usd-row">
+          <td>🔴 ردیف ۵: <strong>تیم دلار = مهمان + اوپن</strong></td>
+          <td class="${cellAvgCls(ut.vec[0], ut.avg)}" title="${ut.vec[0]} ${ut.vec[0] > ut.avg ? ">" : "<="} ${ut.avg}">${ut.vec[0]}</td>
+          <td class="${cellAvgCls(ut.vec[1], ut.avg)}" title="${ut.vec[1]} ${ut.vec[1] > ut.avg ? ">" : "<="} ${ut.avg}">${ut.vec[1]}</td>
+          <td class="${cellAvgCls(ut.vec[2], ut.avg)}" title="${ut.vec[2]} ${ut.vec[2] > ut.avg ? ">" : "<="} ${ut.avg}">${ut.vec[2]}</td>
+          <td class="${cellAvgCls(ut.vec[3], ut.avg)}" title="${ut.vec[3]} ${ut.vec[3] > ut.avg ? ">" : "<="} ${ut.avg}">${ut.vec[3]}</td>
+          <td class="ltr-num">Σ=${ut.sum4 ?? sumArr(ut.vec)} • avg=${Number(ut.avg || 0).toFixed(2)} → (${(ut.cmpBits || []).join(",")})</td>
+          <td><span class="raml-bit-pill">${ut.bitCode} • ${ut.dots}</span></td>
+          <td>${fmtScoreBadge(ut.score)} <strong>${ut.figureFa}</strong></td>
+        </tr>
+      `;
+
+      if (verdict2) {
+        const vCls = t2.confluence === "AGREE" ? "bias-xau" : t2.confluence === "OPPOSE" ? "bias-usd" : "calm";
+        verdict2.innerHTML = `
+          <div>برنده فرمول مستقیم اکسل (<span class="ltr-num">Fix(Open)%360 + V2_AVG</span>): ${fmtWinnerHtml(t2.winnerAction)} <span class="ltr-num">(XAU ${xt.score >= 0 ? "+" : ""}${xt.score} vs USD ${ut.score >= 0 ? "+" : ""}${ut.score})</span></div>
+          <div>مقایسه تله‌متری با سیگنال اصلی: <span class="macro-pill ${vCls}">${t2.badgeFa || t2.confluence}</span></div>
+        `;
+      }
+    }
+  }
+
   function applyFullSessionCard(card) {
     if (!card) return;
     state.activeCard = card;
@@ -678,6 +889,7 @@
       $("hdr-rss").textContent = `RSS: ${Number(card.rssMb).toFixed(1)} MiB`;
     }
     renderHeroAndCard(card);
+    renderVbaRamlMatrixBox(card);
     renderRosters(card);
     renderThreeMethodBar(card);
     renderTwinsExplorer(card);
@@ -905,13 +1117,126 @@
       }
     });
 
+    // Persistent Collapsible Boxes & Accordions (v5.3.1 localStorage)
+    const COLLAPSED_STORAGE_KEY = "xauusd_collapsed_boxes_v531";
+    const TWINS_DRAWER_STORAGE_KEY = "xauusd_twins_drawer_v531";
+
+    const loadCollapsedSet = () => {
+      try {
+        const raw = window.localStorage.getItem(COLLAPSED_STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? new Set(parsed.map(String)) : new Set();
+      } catch (_e) {
+        return new Set();
+      }
+    };
+
+    const saveCollapsedSet = (setObj) => {
+      try {
+        window.localStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify(Array.from(setObj)));
+      } catch (_e) {
+        // Ignore storage quota / privacy mode errors
+      }
+    };
+
+    const applyTwinsDrawerState = (expanded) => {
+      state.twinsExpanded = Boolean(expanded);
+      const drawer = $("matched-twins-drawer");
+      if (drawer) drawer.classList.toggle("collapsed", !state.twinsExpanded);
+      const btnTw = $("btn-toggle-twins");
+      if (btnTw) btnTw.setAttribute("aria-expanded", String(state.twinsExpanded));
+      const arrTw = $("tw-toggle-arrow");
+      if (arrTw) arrTw.textContent = state.twinsExpanded ? "▾" : "▸";
+      try {
+        window.localStorage.setItem(TWINS_DRAWER_STORAGE_KEY, state.twinsExpanded ? "1" : "0");
+      } catch (_e) {
+        // Ignore storage errors
+      }
+    };
+
+    const applyCollapsedStateToBox = (collapseId, isCollapsed) => {
+      if (!collapseId) return;
+      const boxEl = document.querySelector(`.collapsible-box[data-collapse-id="${collapseId}"]`);
+      if (boxEl) {
+        boxEl.classList.toggle("is-collapsed", Boolean(isCollapsed));
+      }
+      document
+        .querySelectorAll(`button.collapse-toggle-btn[data-collapse-trigger="${collapseId}"]`)
+        .forEach((btn) => {
+          btn.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+          const chev = btn.querySelector(".collapse-chevron");
+          if (chev) chev.textContent = isCollapsed ? "▸" : "▾";
+          const lbl = btn.querySelector(".collapse-lbl");
+          if (lbl) lbl.textContent = isCollapsed ? "باز کردن" : "جمع کردن";
+        });
+    };
+
+    const collapsedSet = loadCollapsedSet();
+    document.querySelectorAll(".collapsible-box[data-collapse-id]").forEach((boxEl) => {
+      const cid = boxEl.getAttribute("data-collapse-id");
+      applyCollapsedStateToBox(cid, collapsedSet.has(cid));
+    });
+
+    try {
+      const savedTw = window.localStorage.getItem(TWINS_DRAWER_STORAGE_KEY);
+      if (savedTw === "0" || savedTw === "1") {
+        applyTwinsDrawerState(savedTw === "1");
+      }
+    } catch (_e) {
+      // Ignore storage errors
+    }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-collapse-trigger]");
+      if (!trigger) return;
+      const interactiveOther = e.target.closest(
+        "a, input, select, textarea, button:not([data-collapse-trigger])"
+      );
+      if (interactiveOther && trigger.contains(interactiveOther)) return;
+
+      const cid = trigger.getAttribute("data-collapse-trigger");
+      if (!cid) return;
+      const nextCollapsed = !collapsedSet.has(cid);
+      if (nextCollapsed) {
+        collapsedSet.add(cid);
+      } else {
+        collapsedSet.delete(cid);
+      }
+      applyCollapsedStateToBox(cid, nextCollapsed);
+      saveCollapsedSet(collapsedSet);
+    });
+
+    const btnExpandAll = $("btn-expand-all-boxes");
+    if (btnExpandAll) {
+      btnExpandAll.addEventListener("click", () => {
+        collapsedSet.clear();
+        document.querySelectorAll(".collapsible-box[data-collapse-id]").forEach((boxEl) => {
+          applyCollapsedStateToBox(boxEl.getAttribute("data-collapse-id"), false);
+        });
+        saveCollapsedSet(collapsedSet);
+        applyTwinsDrawerState(true);
+      });
+    }
+
+    const btnCollapseAll = $("btn-collapse-all-boxes");
+    if (btnCollapseAll) {
+      btnCollapseAll.addEventListener("click", () => {
+        document.querySelectorAll(".collapsible-box[data-collapse-id]").forEach((boxEl) => {
+          const cid = boxEl.getAttribute("data-collapse-id");
+          if (cid) {
+            collapsedSet.add(cid);
+            applyCollapsedStateToBox(cid, true);
+          }
+        });
+        saveCollapsedSet(collapsedSet);
+        applyTwinsDrawerState(false);
+      });
+    }
+
     // Twins Drawer Toggle
     $("btn-toggle-twins").addEventListener("click", () => {
-      state.twinsExpanded = !state.twinsExpanded;
-      const drawer = $("matched-twins-drawer");
-      drawer.classList.toggle("collapsed", !state.twinsExpanded);
-      $("btn-toggle-twins").setAttribute("aria-expanded", String(state.twinsExpanded));
-      $("tw-toggle-arrow").textContent = state.twinsExpanded ? "▾" : "◂";
+      applyTwinsDrawerState(!state.twinsExpanded);
     });
 
     // Ledger Tier Pills

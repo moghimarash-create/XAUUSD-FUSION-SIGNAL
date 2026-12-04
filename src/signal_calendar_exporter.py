@@ -439,7 +439,7 @@ def generate_signal_calendar_range(
     archive_full: HistoricalTwinArchive,
     latest_rec: dict[str, Any],
     frozen_cfg: FrozenGoldCbaConfig,
-    version: str = "5.3.0",
+    version: str = "5.3.1",
 ) -> dict[str, Any]:
     """
     Generate the complete weekday signal calendar from `start_date_iso` through `end_date_iso`,
