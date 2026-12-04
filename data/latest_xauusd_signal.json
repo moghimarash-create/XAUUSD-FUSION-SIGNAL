@@ -1,9 +1,9 @@
 {
   "service": "XAUUSD-FUSION-SIGNAL",
-  "version": "5.3.1",
+  "version": "5.3.2",
   "anchor": "ANCHOR_DUAL_POLE_1800",
   "feedSource": "CACHED_VERIFIED_FEED",
-  "lastUpdatedUtc": "2026-12-04T06:59:58Z",
+  "lastUpdatedUtc": "2026-12-04T11:15:34Z",
   "sessionDate": "2026-12-03",
   "weekday": "Thursday",
   "candleOpenUtc": "2026-12-02T23:00:00Z",
@@ -340,6 +340,345 @@
       "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
     }
   },
+  "ramlSdConfluence": "OPPOSE",
+  "ramlSdDir": "USD",
+  "ramlSd2v2": {
+    "mode": "SD_2V2_LIVE",
+    "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+    "fHelper": 20,
+    "entryOpen": 3687.1,
+    "atr14": 110.3,
+    "xauPoleVec": [
+      2,
+      6,
+      6,
+      12
+    ],
+    "usdPoleVec": [
+      5,
+      6,
+      6,
+      9
+    ],
+    "zones": {
+      "freshDemand": {
+        "date": "2026-11-25",
+        "age": 5,
+        "proximal": 3492.52,
+        "distal": 3425.2,
+        "impulse_atr": 1.16,
+        "virgin": true,
+        "touches": 0,
+        "strength": 1.665,
+        "source": "OB_DEMAND",
+        "siDeg": 317,
+        "decan": 32,
+        "decanLabel": "Aquarius D2",
+        "zodiacLabel": "17° AQUARIUS",
+        "vec": [
+          0,
+          1,
+          1,
+          3
+        ]
+      },
+      "majorDemand": {
+        "date": "2026-11-27",
+        "age": 3,
+        "proximal": 3614.95,
+        "distal": 3549.9,
+        "impulse_atr": 0.79,
+        "virgin": false,
+        "touches": 2,
+        "strength": 0.691,
+        "source": "OB_DEMAND",
+        "siDeg": 117,
+        "decan": 12,
+        "decanLabel": "Cancer D3",
+        "zodiacLabel": "27° CANCER",
+        "vec": [
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "freshSupply": {
+        "date": "2026-11-18",
+        "age": 10,
+        "proximal": 3804.4,
+        "distal": 3859.3,
+        "impulse_atr": 3.71,
+        "virgin": true,
+        "touches": 0,
+        "strength": 4.642,
+        "source": "OB_SUPPLY",
+        "siDeg": 191,
+        "decan": 20,
+        "decanLabel": "Libra D2",
+        "zodiacLabel": "11° LIBRA",
+        "vec": [
+          0,
+          3,
+          1,
+          1
+        ]
+      },
+      "majorSupply": {
+        "date": "2026-11-17",
+        "age": 11,
+        "proximal": 3859.5,
+        "distal": 3894.0,
+        "impulse_atr": 3.98,
+        "virgin": true,
+        "touches": 0,
+        "strength": 4.978,
+        "source": "OB_SUPPLY",
+        "siDeg": 281,
+        "decan": 29,
+        "decanLabel": "Capricorn D2",
+        "zodiacLabel": "11° CAPRICORN",
+        "vec": [
+          3,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "xauTeam": {
+      "vec": [
+        3,
+        9,
+        8,
+        16
+      ],
+      "sum4": 36,
+      "avg": 9.0,
+      "cmpBits": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bitCode": "0001",
+      "dots": "•• / •• / •• / •",
+      "figureEn": "Tristitia",
+      "figureFa": "انکیس (Tristitia)",
+      "score": -3
+    },
+    "usdTeam": {
+      "vec": [
+        8,
+        10,
+        7,
+        11
+      ],
+      "sum4": 36,
+      "avg": 9.0,
+      "cmpBits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "bitCode": "0101",
+      "dots": "•• / • / •• / •",
+      "figureEn": "Acquisitio",
+      "figureFa": "قبض داخل (Acquisitio)",
+      "score": 3
+    },
+    "scoreDiff": -6,
+    "ramlDir": "USD",
+    "winnerAction": "SHORT XAU",
+    "confluence": "OPPOSE",
+    "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+    "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار قبض داخل (Acquisitio) (+3) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+  },
+  "ramlTpoConfluence": "AGREE",
+  "ramlTpoDir": "XAU",
+  "ramlTpo2v2": {
+    "mode": "TPO_2V2_LIVE",
+    "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+    "fHelper": 20,
+    "entryOpen": 3687.1,
+    "atr14": 110.3,
+    "prevDate": "2026-12-02",
+    "xauPoleVec": [
+      2,
+      6,
+      6,
+      12
+    ],
+    "usdPoleVec": [
+      5,
+      6,
+      6,
+      9
+    ],
+    "levels": {
+      "vp1D": {
+        "val": 3635.92,
+        "poc": 3656.47,
+        "vah": 3685.44
+      },
+      "vp5D": {
+        "val": 3611.72,
+        "poc": 3619.83,
+        "vah": 3674.55
+      },
+      "vp20D": {
+        "val": 3505.47,
+        "poc": 3619.2,
+        "vah": 3893.46
+      },
+      "tpo5D": {
+        "val": 3610.7,
+        "poc": 3618.81,
+        "vah": 3672.52
+      },
+      "tpo20D": {
+        "val": 3505.47,
+        "poc": 3619.2,
+        "vah": 3900.15
+      }
+    },
+    "players": {
+      "xau1D": {
+        "label": "VAL_1D",
+        "level": 3635.92,
+        "weight": 2,
+        "siDeg": 83,
+        "decan": 9,
+        "decanLabel": "Gemini D3",
+        "zodiacLabel": "23° GEMINI",
+        "unitVec": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weightedVec": [
+          6,
+          2,
+          2,
+          0
+        ]
+      },
+      "xau20D": {
+        "label": "TPO_VAL_20D",
+        "level": 3505.47,
+        "weight": 1,
+        "siDeg": 296,
+        "decan": 30,
+        "decanLabel": "Capricorn D3",
+        "zodiacLabel": "26° CAPRICORN",
+        "unitVec": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weightedVec": [
+          0,
+          3,
+          1,
+          1
+        ]
+      },
+      "usd1D": {
+        "label": "VAH_1D",
+        "level": 3685.44,
+        "weight": 2,
+        "siDeg": 2,
+        "decan": 1,
+        "decanLabel": "Aries D1",
+        "zodiacLabel": "2° ARIES",
+        "unitVec": [
+          2,
+          0,
+          0,
+          3
+        ],
+        "weightedVec": [
+          4,
+          0,
+          0,
+          6
+        ]
+      },
+      "usd20D": {
+        "label": "TPO_VAH_20D",
+        "level": 3900.15,
+        "weight": 1,
+        "siDeg": 347,
+        "decan": 35,
+        "decanLabel": "Pisces D2",
+        "zodiacLabel": "17° PISCES",
+        "unitVec": [
+          4,
+          0,
+          1,
+          0
+        ],
+        "weightedVec": [
+          4,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "xauTeam": {
+      "vec": [
+        8,
+        11,
+        9,
+        13
+      ],
+      "sum4": 41,
+      "avg": 10.25,
+      "cmpBits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "bitCode": "0101",
+      "dots": "•• / • / •• / •",
+      "figureEn": "Acquisitio",
+      "figureFa": "قبض داخل (Acquisitio)",
+      "score": 3
+    },
+    "usdTeam": {
+      "vec": [
+        13,
+        6,
+        7,
+        15
+      ],
+      "sum4": 41,
+      "avg": 10.25,
+      "cmpBits": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "bitCode": "1001",
+      "dots": "• / •• / •• / •",
+      "figureEn": "Carcer",
+      "figureFa": "عقله (Carcer)",
+      "score": -2
+    },
+    "scoreDiff": 5,
+    "ramlDir": "XAU",
+    "winnerAction": "LONG XAU",
+    "confluence": "AGREE",
+    "badgeFa": "✓ هم‌فاز حراج بازار TPO (2×1D+20D)",
+    "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا قبض داخل (Acquisitio) (+3) در برابر دلار عقله (Carcer) (-2) → ✓ هم‌فاز حراج بازار TPO (2×1D+20D)"
+  },
+  "sniperDemotedCToB": false,
   "sniperDemotedBToA": false,
   "sniperDemotionCode": "",
   "sniperDemotionReasonFa": "",
@@ -2954,6 +3293,345 @@
         "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
       }
     },
+    "raml_sd_2v2_confluence": "OPPOSE",
+    "raml_sd_2v2_dir": "USD",
+    "raml_sd_2v2": {
+      "mode": "SD_2V2_LIVE",
+      "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+      "fHelper": 20,
+      "entryOpen": 3687.1,
+      "atr14": 110.3,
+      "xauPoleVec": [
+        2,
+        6,
+        6,
+        12
+      ],
+      "usdPoleVec": [
+        5,
+        6,
+        6,
+        9
+      ],
+      "zones": {
+        "freshDemand": {
+          "date": "2026-11-25",
+          "age": 5,
+          "proximal": 3492.52,
+          "distal": 3425.2,
+          "impulse_atr": 1.16,
+          "virgin": true,
+          "touches": 0,
+          "strength": 1.665,
+          "source": "OB_DEMAND",
+          "siDeg": 317,
+          "decan": 32,
+          "decanLabel": "Aquarius D2",
+          "zodiacLabel": "17° AQUARIUS",
+          "vec": [
+            0,
+            1,
+            1,
+            3
+          ]
+        },
+        "majorDemand": {
+          "date": "2026-11-27",
+          "age": 3,
+          "proximal": 3614.95,
+          "distal": 3549.9,
+          "impulse_atr": 0.79,
+          "virgin": false,
+          "touches": 2,
+          "strength": 0.691,
+          "source": "OB_DEMAND",
+          "siDeg": 117,
+          "decan": 12,
+          "decanLabel": "Cancer D3",
+          "zodiacLabel": "27° CANCER",
+          "vec": [
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        "freshSupply": {
+          "date": "2026-11-18",
+          "age": 10,
+          "proximal": 3804.4,
+          "distal": 3859.3,
+          "impulse_atr": 3.71,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.642,
+          "source": "OB_SUPPLY",
+          "siDeg": 191,
+          "decan": 20,
+          "decanLabel": "Libra D2",
+          "zodiacLabel": "11° LIBRA",
+          "vec": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        "majorSupply": {
+          "date": "2026-11-17",
+          "age": 11,
+          "proximal": 3859.5,
+          "distal": 3894.0,
+          "impulse_atr": 3.98,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.978,
+          "source": "OB_SUPPLY",
+          "siDeg": 281,
+          "decan": 29,
+          "decanLabel": "Capricorn D2",
+          "zodiacLabel": "11° CAPRICORN",
+          "vec": [
+            3,
+            1,
+            0,
+            1
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          3,
+          9,
+          8,
+          16
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          8,
+          10,
+          7,
+          11
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "bitCode": "0101",
+        "dots": "•• / • / •• / •",
+        "figureEn": "Acquisitio",
+        "figureFa": "قبض داخل (Acquisitio)",
+        "score": 3
+      },
+      "scoreDiff": -6,
+      "ramlDir": "USD",
+      "winnerAction": "SHORT XAU",
+      "confluence": "OPPOSE",
+      "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+      "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار قبض داخل (Acquisitio) (+3) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+    },
+    "raml_tpo_2v2_confluence": "AGREE",
+    "raml_tpo_2v2_dir": "XAU",
+    "raml_tpo_2v2": {
+      "mode": "TPO_2V2_LIVE",
+      "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+      "fHelper": 20,
+      "entryOpen": 3687.1,
+      "atr14": 110.3,
+      "prevDate": "2026-12-02",
+      "xauPoleVec": [
+        2,
+        6,
+        6,
+        12
+      ],
+      "usdPoleVec": [
+        5,
+        6,
+        6,
+        9
+      ],
+      "levels": {
+        "vp1D": {
+          "val": 3635.92,
+          "poc": 3656.47,
+          "vah": 3685.44
+        },
+        "vp5D": {
+          "val": 3611.72,
+          "poc": 3619.83,
+          "vah": 3674.55
+        },
+        "vp20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3893.46
+        },
+        "tpo5D": {
+          "val": 3610.7,
+          "poc": 3618.81,
+          "vah": 3672.52
+        },
+        "tpo20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3900.15
+        }
+      },
+      "players": {
+        "xau1D": {
+          "label": "VAL_1D",
+          "level": 3635.92,
+          "weight": 2,
+          "siDeg": 83,
+          "decan": 9,
+          "decanLabel": "Gemini D3",
+          "zodiacLabel": "23° GEMINI",
+          "unitVec": [
+            3,
+            1,
+            1,
+            0
+          ],
+          "weightedVec": [
+            6,
+            2,
+            2,
+            0
+          ]
+        },
+        "xau20D": {
+          "label": "TPO_VAL_20D",
+          "level": 3505.47,
+          "weight": 1,
+          "siDeg": 296,
+          "decan": 30,
+          "decanLabel": "Capricorn D3",
+          "zodiacLabel": "26° CAPRICORN",
+          "unitVec": [
+            0,
+            3,
+            1,
+            1
+          ],
+          "weightedVec": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        "usd1D": {
+          "label": "VAH_1D",
+          "level": 3685.44,
+          "weight": 2,
+          "siDeg": 2,
+          "decan": 1,
+          "decanLabel": "Aries D1",
+          "zodiacLabel": "2° ARIES",
+          "unitVec": [
+            2,
+            0,
+            0,
+            3
+          ],
+          "weightedVec": [
+            4,
+            0,
+            0,
+            6
+          ]
+        },
+        "usd20D": {
+          "label": "TPO_VAH_20D",
+          "level": 3900.15,
+          "weight": 1,
+          "siDeg": 347,
+          "decan": 35,
+          "decanLabel": "Pisces D2",
+          "zodiacLabel": "17° PISCES",
+          "unitVec": [
+            4,
+            0,
+            1,
+            0
+          ],
+          "weightedVec": [
+            4,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          8,
+          11,
+          9,
+          13
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "bitCode": "0101",
+        "dots": "•• / • / •• / •",
+        "figureEn": "Acquisitio",
+        "figureFa": "قبض داخل (Acquisitio)",
+        "score": 3
+      },
+      "usdTeam": {
+        "vec": [
+          13,
+          6,
+          7,
+          15
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "1001",
+        "dots": "• / •• / •• / •",
+        "figureEn": "Carcer",
+        "figureFa": "عقله (Carcer)",
+        "score": -2
+      },
+      "scoreDiff": 5,
+      "ramlDir": "XAU",
+      "winnerAction": "LONG XAU",
+      "confluence": "AGREE",
+      "badgeFa": "✓ هم‌فاز حراج بازار TPO (2×1D+20D)",
+      "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا قبض داخل (Acquisitio) (+3) در برابر دلار عقله (Carcer) (-2) → ✓ هم‌فاز حراج بازار TPO (2×1D+20D)"
+    },
+    "sniper_demoted_c_to_b": false,
     "sniper_demoted_b_to_a": false,
     "sniper_demotion_code": "",
     "sniper_demotion_reason_fa": "",
@@ -3367,6 +4045,345 @@
         "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
       }
     },
+    "ramlSdConfluence": "OPPOSE",
+    "ramlSdDir": "USD",
+    "ramlSd2v2": {
+      "mode": "SD_2V2_LIVE",
+      "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+      "fHelper": 20,
+      "entryOpen": 3687.1,
+      "atr14": 110.3,
+      "xauPoleVec": [
+        2,
+        6,
+        6,
+        12
+      ],
+      "usdPoleVec": [
+        5,
+        6,
+        6,
+        9
+      ],
+      "zones": {
+        "freshDemand": {
+          "date": "2026-11-25",
+          "age": 5,
+          "proximal": 3492.52,
+          "distal": 3425.2,
+          "impulse_atr": 1.16,
+          "virgin": true,
+          "touches": 0,
+          "strength": 1.665,
+          "source": "OB_DEMAND",
+          "siDeg": 317,
+          "decan": 32,
+          "decanLabel": "Aquarius D2",
+          "zodiacLabel": "17° AQUARIUS",
+          "vec": [
+            0,
+            1,
+            1,
+            3
+          ]
+        },
+        "majorDemand": {
+          "date": "2026-11-27",
+          "age": 3,
+          "proximal": 3614.95,
+          "distal": 3549.9,
+          "impulse_atr": 0.79,
+          "virgin": false,
+          "touches": 2,
+          "strength": 0.691,
+          "source": "OB_DEMAND",
+          "siDeg": 117,
+          "decan": 12,
+          "decanLabel": "Cancer D3",
+          "zodiacLabel": "27° CANCER",
+          "vec": [
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        "freshSupply": {
+          "date": "2026-11-18",
+          "age": 10,
+          "proximal": 3804.4,
+          "distal": 3859.3,
+          "impulse_atr": 3.71,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.642,
+          "source": "OB_SUPPLY",
+          "siDeg": 191,
+          "decan": 20,
+          "decanLabel": "Libra D2",
+          "zodiacLabel": "11° LIBRA",
+          "vec": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        "majorSupply": {
+          "date": "2026-11-17",
+          "age": 11,
+          "proximal": 3859.5,
+          "distal": 3894.0,
+          "impulse_atr": 3.98,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.978,
+          "source": "OB_SUPPLY",
+          "siDeg": 281,
+          "decan": 29,
+          "decanLabel": "Capricorn D2",
+          "zodiacLabel": "11° CAPRICORN",
+          "vec": [
+            3,
+            1,
+            0,
+            1
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          3,
+          9,
+          8,
+          16
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          8,
+          10,
+          7,
+          11
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "bitCode": "0101",
+        "dots": "•• / • / •• / •",
+        "figureEn": "Acquisitio",
+        "figureFa": "قبض داخل (Acquisitio)",
+        "score": 3
+      },
+      "scoreDiff": -6,
+      "ramlDir": "USD",
+      "winnerAction": "SHORT XAU",
+      "confluence": "OPPOSE",
+      "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+      "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار قبض داخل (Acquisitio) (+3) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+    },
+    "ramlTpoConfluence": "AGREE",
+    "ramlTpoDir": "XAU",
+    "ramlTpo2v2": {
+      "mode": "TPO_2V2_LIVE",
+      "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+      "fHelper": 20,
+      "entryOpen": 3687.1,
+      "atr14": 110.3,
+      "prevDate": "2026-12-02",
+      "xauPoleVec": [
+        2,
+        6,
+        6,
+        12
+      ],
+      "usdPoleVec": [
+        5,
+        6,
+        6,
+        9
+      ],
+      "levels": {
+        "vp1D": {
+          "val": 3635.92,
+          "poc": 3656.47,
+          "vah": 3685.44
+        },
+        "vp5D": {
+          "val": 3611.72,
+          "poc": 3619.83,
+          "vah": 3674.55
+        },
+        "vp20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3893.46
+        },
+        "tpo5D": {
+          "val": 3610.7,
+          "poc": 3618.81,
+          "vah": 3672.52
+        },
+        "tpo20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3900.15
+        }
+      },
+      "players": {
+        "xau1D": {
+          "label": "VAL_1D",
+          "level": 3635.92,
+          "weight": 2,
+          "siDeg": 83,
+          "decan": 9,
+          "decanLabel": "Gemini D3",
+          "zodiacLabel": "23° GEMINI",
+          "unitVec": [
+            3,
+            1,
+            1,
+            0
+          ],
+          "weightedVec": [
+            6,
+            2,
+            2,
+            0
+          ]
+        },
+        "xau20D": {
+          "label": "TPO_VAL_20D",
+          "level": 3505.47,
+          "weight": 1,
+          "siDeg": 296,
+          "decan": 30,
+          "decanLabel": "Capricorn D3",
+          "zodiacLabel": "26° CAPRICORN",
+          "unitVec": [
+            0,
+            3,
+            1,
+            1
+          ],
+          "weightedVec": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        "usd1D": {
+          "label": "VAH_1D",
+          "level": 3685.44,
+          "weight": 2,
+          "siDeg": 2,
+          "decan": 1,
+          "decanLabel": "Aries D1",
+          "zodiacLabel": "2° ARIES",
+          "unitVec": [
+            2,
+            0,
+            0,
+            3
+          ],
+          "weightedVec": [
+            4,
+            0,
+            0,
+            6
+          ]
+        },
+        "usd20D": {
+          "label": "TPO_VAH_20D",
+          "level": 3900.15,
+          "weight": 1,
+          "siDeg": 347,
+          "decan": 35,
+          "decanLabel": "Pisces D2",
+          "zodiacLabel": "17° PISCES",
+          "unitVec": [
+            4,
+            0,
+            1,
+            0
+          ],
+          "weightedVec": [
+            4,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          8,
+          11,
+          9,
+          13
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "bitCode": "0101",
+        "dots": "•• / • / •• / •",
+        "figureEn": "Acquisitio",
+        "figureFa": "قبض داخل (Acquisitio)",
+        "score": 3
+      },
+      "usdTeam": {
+        "vec": [
+          13,
+          6,
+          7,
+          15
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "1001",
+        "dots": "• / •• / •• / •",
+        "figureEn": "Carcer",
+        "figureFa": "عقله (Carcer)",
+        "score": -2
+      },
+      "scoreDiff": 5,
+      "ramlDir": "XAU",
+      "winnerAction": "LONG XAU",
+      "confluence": "AGREE",
+      "badgeFa": "✓ هم‌فاز حراج بازار TPO (2×1D+20D)",
+      "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا قبض داخل (Acquisitio) (+3) در برابر دلار عقله (Carcer) (-2) → ✓ هم‌فاز حراج بازار TPO (2×1D+20D)"
+    },
+    "sniperDemotedCToB": false,
     "sniperDemotedBToA": false,
     "sniperDemotionCode": "",
     "sniperDemotionReasonFa": "",
@@ -5981,6 +6998,345 @@
           "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
         }
       },
+      "raml_sd_2v2_confluence": "OPPOSE",
+      "raml_sd_2v2_dir": "USD",
+      "raml_sd_2v2": {
+        "mode": "SD_2V2_LIVE",
+        "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+        "fHelper": 20,
+        "entryOpen": 3687.1,
+        "atr14": 110.3,
+        "xauPoleVec": [
+          2,
+          6,
+          6,
+          12
+        ],
+        "usdPoleVec": [
+          5,
+          6,
+          6,
+          9
+        ],
+        "zones": {
+          "freshDemand": {
+            "date": "2026-11-25",
+            "age": 5,
+            "proximal": 3492.52,
+            "distal": 3425.2,
+            "impulse_atr": 1.16,
+            "virgin": true,
+            "touches": 0,
+            "strength": 1.665,
+            "source": "OB_DEMAND",
+            "siDeg": 317,
+            "decan": 32,
+            "decanLabel": "Aquarius D2",
+            "zodiacLabel": "17° AQUARIUS",
+            "vec": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          "majorDemand": {
+            "date": "2026-11-27",
+            "age": 3,
+            "proximal": 3614.95,
+            "distal": 3549.9,
+            "impulse_atr": 0.79,
+            "virgin": false,
+            "touches": 2,
+            "strength": 0.691,
+            "source": "OB_DEMAND",
+            "siDeg": 117,
+            "decan": 12,
+            "decanLabel": "Cancer D3",
+            "zodiacLabel": "27° CANCER",
+            "vec": [
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          "freshSupply": {
+            "date": "2026-11-18",
+            "age": 10,
+            "proximal": 3804.4,
+            "distal": 3859.3,
+            "impulse_atr": 3.71,
+            "virgin": true,
+            "touches": 0,
+            "strength": 4.642,
+            "source": "OB_SUPPLY",
+            "siDeg": 191,
+            "decan": 20,
+            "decanLabel": "Libra D2",
+            "zodiacLabel": "11° LIBRA",
+            "vec": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          "majorSupply": {
+            "date": "2026-11-17",
+            "age": 11,
+            "proximal": 3859.5,
+            "distal": 3894.0,
+            "impulse_atr": 3.98,
+            "virgin": true,
+            "touches": 0,
+            "strength": 4.978,
+            "source": "OB_SUPPLY",
+            "siDeg": 281,
+            "decan": 29,
+            "decanLabel": "Capricorn D2",
+            "zodiacLabel": "11° CAPRICORN",
+            "vec": [
+              3,
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "xauTeam": {
+          "vec": [
+            3,
+            9,
+            8,
+            16
+          ],
+          "sum4": 36,
+          "avg": 9.0,
+          "cmpBits": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            8,
+            10,
+            7,
+            11
+          ],
+          "sum4": 36,
+          "avg": 9.0,
+          "cmpBits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bitCode": "0101",
+          "dots": "•• / • / •• / •",
+          "figureEn": "Acquisitio",
+          "figureFa": "قبض داخل (Acquisitio)",
+          "score": 3
+        },
+        "scoreDiff": -6,
+        "ramlDir": "USD",
+        "winnerAction": "SHORT XAU",
+        "confluence": "OPPOSE",
+        "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+        "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار قبض داخل (Acquisitio) (+3) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+      },
+      "raml_tpo_2v2_confluence": "AGREE",
+      "raml_tpo_2v2_dir": "XAU",
+      "raml_tpo_2v2": {
+        "mode": "TPO_2V2_LIVE",
+        "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+        "fHelper": 20,
+        "entryOpen": 3687.1,
+        "atr14": 110.3,
+        "prevDate": "2026-12-02",
+        "xauPoleVec": [
+          2,
+          6,
+          6,
+          12
+        ],
+        "usdPoleVec": [
+          5,
+          6,
+          6,
+          9
+        ],
+        "levels": {
+          "vp1D": {
+            "val": 3635.92,
+            "poc": 3656.47,
+            "vah": 3685.44
+          },
+          "vp5D": {
+            "val": 3611.72,
+            "poc": 3619.83,
+            "vah": 3674.55
+          },
+          "vp20D": {
+            "val": 3505.47,
+            "poc": 3619.2,
+            "vah": 3893.46
+          },
+          "tpo5D": {
+            "val": 3610.7,
+            "poc": 3618.81,
+            "vah": 3672.52
+          },
+          "tpo20D": {
+            "val": 3505.47,
+            "poc": 3619.2,
+            "vah": 3900.15
+          }
+        },
+        "players": {
+          "xau1D": {
+            "label": "VAL_1D",
+            "level": 3635.92,
+            "weight": 2,
+            "siDeg": 83,
+            "decan": 9,
+            "decanLabel": "Gemini D3",
+            "zodiacLabel": "23° GEMINI",
+            "unitVec": [
+              3,
+              1,
+              1,
+              0
+            ],
+            "weightedVec": [
+              6,
+              2,
+              2,
+              0
+            ]
+          },
+          "xau20D": {
+            "label": "TPO_VAL_20D",
+            "level": 3505.47,
+            "weight": 1,
+            "siDeg": 296,
+            "decan": 30,
+            "decanLabel": "Capricorn D3",
+            "zodiacLabel": "26° CAPRICORN",
+            "unitVec": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "weightedVec": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          "usd1D": {
+            "label": "VAH_1D",
+            "level": 3685.44,
+            "weight": 2,
+            "siDeg": 2,
+            "decan": 1,
+            "decanLabel": "Aries D1",
+            "zodiacLabel": "2° ARIES",
+            "unitVec": [
+              2,
+              0,
+              0,
+              3
+            ],
+            "weightedVec": [
+              4,
+              0,
+              0,
+              6
+            ]
+          },
+          "usd20D": {
+            "label": "TPO_VAH_20D",
+            "level": 3900.15,
+            "weight": 1,
+            "siDeg": 347,
+            "decan": 35,
+            "decanLabel": "Pisces D2",
+            "zodiacLabel": "17° PISCES",
+            "unitVec": [
+              4,
+              0,
+              1,
+              0
+            ],
+            "weightedVec": [
+              4,
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        "xauTeam": {
+          "vec": [
+            8,
+            11,
+            9,
+            13
+          ],
+          "sum4": 41,
+          "avg": 10.25,
+          "cmpBits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bitCode": "0101",
+          "dots": "•• / • / •• / •",
+          "figureEn": "Acquisitio",
+          "figureFa": "قبض داخل (Acquisitio)",
+          "score": 3
+        },
+        "usdTeam": {
+          "vec": [
+            13,
+            6,
+            7,
+            15
+          ],
+          "sum4": 41,
+          "avg": 10.25,
+          "cmpBits": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "bitCode": "1001",
+          "dots": "• / •• / •• / •",
+          "figureEn": "Carcer",
+          "figureFa": "عقله (Carcer)",
+          "score": -2
+        },
+        "scoreDiff": 5,
+        "ramlDir": "XAU",
+        "winnerAction": "LONG XAU",
+        "confluence": "AGREE",
+        "badgeFa": "✓ هم‌فاز حراج بازار TPO (2×1D+20D)",
+        "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا قبض داخل (Acquisitio) (+3) در برابر دلار عقله (Carcer) (-2) → ✓ هم‌فاز حراج بازار TPO (2×1D+20D)"
+      },
+      "sniper_demoted_c_to_b": false,
       "sniper_demoted_b_to_a": false,
       "sniper_demotion_code": "",
       "sniper_demotion_reason_fa": "",
@@ -6394,6 +7750,345 @@
         "badgeFa": "⚖️ مساوی / بدون رأی"
       }
     },
+    "ramlSdConfluence": "OPPOSE",
+    "ramlSdDir": "USD",
+    "ramlSd2v2": {
+      "mode": "SD_2V2_LIVE",
+      "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+      "fHelper": 24,
+      "entryOpen": 3758.8,
+      "atr14": 110.3,
+      "xauPoleVec": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "usdPoleVec": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "zones": {
+        "freshDemand": {
+          "date": "2026-12-02",
+          "age": 1,
+          "proximal": 3656.25,
+          "distal": 3594.8,
+          "impulse_atr": 1.14,
+          "virgin": true,
+          "touches": 0,
+          "strength": 1.64,
+          "source": "OB_DEMAND",
+          "siDeg": 167,
+          "decan": 17,
+          "decanLabel": "Virgo D2",
+          "zodiacLabel": "17° VIRGO",
+          "vec": [
+            3,
+            1,
+            0,
+            1
+          ]
+        },
+        "majorDemand": {
+          "date": "2026-11-25",
+          "age": 6,
+          "proximal": 3492.52,
+          "distal": 3425.2,
+          "impulse_atr": 1.16,
+          "virgin": true,
+          "touches": 0,
+          "strength": 1.665,
+          "source": "OB_DEMAND",
+          "siDeg": 359,
+          "decan": 36,
+          "decanLabel": "Pisces D3",
+          "zodiacLabel": "29° PISCES",
+          "vec": [
+            1,
+            0,
+            1,
+            3
+          ]
+        },
+        "freshSupply": {
+          "date": "2026-11-18",
+          "age": 11,
+          "proximal": 3804.4,
+          "distal": 3859.3,
+          "impulse_atr": 3.71,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.642,
+          "source": "OB_SUPPLY",
+          "siDeg": 74,
+          "decan": 8,
+          "decanLabel": "Gemini D2",
+          "zodiacLabel": "14° GEMINI",
+          "vec": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        "majorSupply": {
+          "date": "2026-11-17",
+          "age": 12,
+          "proximal": 3859.5,
+          "distal": 3894.0,
+          "impulse_atr": 3.98,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.978,
+          "source": "OB_SUPPLY",
+          "siDeg": 164,
+          "decan": 17,
+          "decanLabel": "Virgo D2",
+          "zodiacLabel": "14° VIRGO",
+          "vec": [
+            0,
+            1,
+            3,
+            1
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          7,
+          9,
+          8,
+          12
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          3,
+          12,
+          11,
+          10
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "bitCode": "0111",
+        "dots": "•• / • / • / •",
+        "figureEn": "Caput Draconis",
+        "figureFa": "رأس (Caput Draconis)",
+        "score": 2
+      },
+      "scoreDiff": -5,
+      "ramlDir": "USD",
+      "winnerAction": "SHORT XAU",
+      "confluence": "OPPOSE",
+      "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+      "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار رأس (Caput Draconis) (+2) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+    },
+    "ramlTpoConfluence": "OPPOSE",
+    "ramlTpoDir": "USD",
+    "ramlTpo2v2": {
+      "mode": "TPO_2V2_LIVE",
+      "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+      "fHelper": 24,
+      "entryOpen": 3758.8,
+      "atr14": 110.3,
+      "prevDate": "2026-12-03",
+      "xauPoleVec": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "usdPoleVec": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "levels": {
+        "vp1D": {
+          "val": 3697.14,
+          "poc": 3723.11,
+          "vah": 3766.8
+        },
+        "vp5D": {
+          "val": 3605.13,
+          "poc": 3640.54,
+          "vah": 3698.6
+        },
+        "vp20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3870.05
+        },
+        "tpo5D": {
+          "val": 3613.63,
+          "poc": 3670.28,
+          "vah": 3692.94
+        },
+        "tpo20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3880.09
+        }
+      },
+      "players": {
+        "xau1D": {
+          "label": "VAL_1D",
+          "level": 3697.14,
+          "weight": 2,
+          "siDeg": 100,
+          "decan": 11,
+          "decanLabel": "Cancer D2",
+          "zodiacLabel": "10° CANCER",
+          "unitVec": [
+            4,
+            0,
+            1,
+            0
+          ],
+          "weightedVec": [
+            8,
+            0,
+            2,
+            0
+          ]
+        },
+        "xau20D": {
+          "label": "TPO_VAL_20D",
+          "level": 3505.47,
+          "weight": 1,
+          "siDeg": 359,
+          "decan": 36,
+          "decanLabel": "Pisces D3",
+          "zodiacLabel": "29° PISCES",
+          "unitVec": [
+            1,
+            0,
+            1,
+            3
+          ],
+          "weightedVec": [
+            1,
+            0,
+            1,
+            3
+          ]
+        },
+        "usd1D": {
+          "label": "VAH_1D",
+          "level": 3766.8,
+          "weight": 2,
+          "siDeg": 13,
+          "decan": 2,
+          "decanLabel": "Aries D2",
+          "zodiacLabel": "13° ARIES",
+          "unitVec": [
+            4,
+            0,
+            0,
+            1
+          ],
+          "weightedVec": [
+            8,
+            0,
+            0,
+            2
+          ]
+        },
+        "usd20D": {
+          "label": "TPO_VAH_20D",
+          "level": 3880.09,
+          "weight": 1,
+          "siDeg": 197,
+          "decan": 20,
+          "decanLabel": "Libra D2",
+          "zodiacLabel": "17° LIBRA",
+          "unitVec": [
+            1,
+            1,
+            3,
+            0
+          ],
+          "weightedVec": [
+            1,
+            1,
+            3,
+            0
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          12,
+          8,
+          10,
+          11
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "1001",
+        "dots": "• / •• / •• / •",
+        "figureEn": "Carcer",
+        "figureFa": "عقله (Carcer)",
+        "score": -2
+      },
+      "usdTeam": {
+        "vec": [
+          12,
+          9,
+          10,
+          10
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "bitCode": "1000",
+        "dots": "• / •• / •• / ••",
+        "figureEn": "Laetitia",
+        "figureFa": "حمره/فرح (Laetitia)",
+        "score": 3
+      },
+      "scoreDiff": -5,
+      "ramlDir": "USD",
+      "winnerAction": "SHORT XAU",
+      "confluence": "OPPOSE",
+      "badgeFa": "⚠️ تضاد حراج بازار TPO (2×1D+20D)",
+      "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا عقله (Carcer) (-2) در برابر دلار حمره/فرح (Laetitia) (+3) → ⚠️ تضاد حراج بازار TPO (2×1D+20D)"
+    },
+    "sniperDemotedCToB": false,
     "sniperDemotedBToA": false,
     "sniperDemotionCode": "",
     "sniperDemotionReasonFa": "",
@@ -8995,6 +10690,345 @@
           "badgeFa": "⚖️ مساوی / بدون رأی"
         }
       },
+      "raml_sd_2v2_confluence": "OPPOSE",
+      "raml_sd_2v2_dir": "USD",
+      "raml_sd_2v2": {
+        "mode": "SD_2V2_LIVE",
+        "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+        "fHelper": 24,
+        "entryOpen": 3758.8,
+        "atr14": 110.3,
+        "xauPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "usdPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "zones": {
+          "freshDemand": {
+            "date": "2026-12-02",
+            "age": 1,
+            "proximal": 3656.25,
+            "distal": 3594.8,
+            "impulse_atr": 1.14,
+            "virgin": true,
+            "touches": 0,
+            "strength": 1.64,
+            "source": "OB_DEMAND",
+            "siDeg": 167,
+            "decan": 17,
+            "decanLabel": "Virgo D2",
+            "zodiacLabel": "17° VIRGO",
+            "vec": [
+              3,
+              1,
+              0,
+              1
+            ]
+          },
+          "majorDemand": {
+            "date": "2026-11-25",
+            "age": 6,
+            "proximal": 3492.52,
+            "distal": 3425.2,
+            "impulse_atr": 1.16,
+            "virgin": true,
+            "touches": 0,
+            "strength": 1.665,
+            "source": "OB_DEMAND",
+            "siDeg": 359,
+            "decan": 36,
+            "decanLabel": "Pisces D3",
+            "zodiacLabel": "29° PISCES",
+            "vec": [
+              1,
+              0,
+              1,
+              3
+            ]
+          },
+          "freshSupply": {
+            "date": "2026-11-18",
+            "age": 11,
+            "proximal": 3804.4,
+            "distal": 3859.3,
+            "impulse_atr": 3.71,
+            "virgin": true,
+            "touches": 0,
+            "strength": 4.642,
+            "source": "OB_SUPPLY",
+            "siDeg": 74,
+            "decan": 8,
+            "decanLabel": "Gemini D2",
+            "zodiacLabel": "14° GEMINI",
+            "vec": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          "majorSupply": {
+            "date": "2026-11-17",
+            "age": 12,
+            "proximal": 3859.5,
+            "distal": 3894.0,
+            "impulse_atr": 3.98,
+            "virgin": true,
+            "touches": 0,
+            "strength": 4.978,
+            "source": "OB_SUPPLY",
+            "siDeg": 164,
+            "decan": 17,
+            "decanLabel": "Virgo D2",
+            "zodiacLabel": "14° VIRGO",
+            "vec": [
+              0,
+              1,
+              3,
+              1
+            ]
+          }
+        },
+        "xauTeam": {
+          "vec": [
+            7,
+            9,
+            8,
+            12
+          ],
+          "sum4": 36,
+          "avg": 9.0,
+          "cmpBits": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            12,
+            11,
+            10
+          ],
+          "sum4": 36,
+          "avg": 9.0,
+          "cmpBits": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "bitCode": "0111",
+          "dots": "•• / • / • / •",
+          "figureEn": "Caput Draconis",
+          "figureFa": "رأس (Caput Draconis)",
+          "score": 2
+        },
+        "scoreDiff": -5,
+        "ramlDir": "USD",
+        "winnerAction": "SHORT XAU",
+        "confluence": "OPPOSE",
+        "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+        "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار رأس (Caput Draconis) (+2) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+      },
+      "raml_tpo_2v2_confluence": "OPPOSE",
+      "raml_tpo_2v2_dir": "USD",
+      "raml_tpo_2v2": {
+        "mode": "TPO_2V2_LIVE",
+        "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+        "fHelper": 24,
+        "entryOpen": 3758.8,
+        "atr14": 110.3,
+        "prevDate": "2026-12-03",
+        "xauPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "usdPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "levels": {
+          "vp1D": {
+            "val": 3697.14,
+            "poc": 3723.11,
+            "vah": 3766.8
+          },
+          "vp5D": {
+            "val": 3605.13,
+            "poc": 3640.54,
+            "vah": 3698.6
+          },
+          "vp20D": {
+            "val": 3505.47,
+            "poc": 3619.2,
+            "vah": 3870.05
+          },
+          "tpo5D": {
+            "val": 3613.63,
+            "poc": 3670.28,
+            "vah": 3692.94
+          },
+          "tpo20D": {
+            "val": 3505.47,
+            "poc": 3619.2,
+            "vah": 3880.09
+          }
+        },
+        "players": {
+          "xau1D": {
+            "label": "VAL_1D",
+            "level": 3697.14,
+            "weight": 2,
+            "siDeg": 100,
+            "decan": 11,
+            "decanLabel": "Cancer D2",
+            "zodiacLabel": "10° CANCER",
+            "unitVec": [
+              4,
+              0,
+              1,
+              0
+            ],
+            "weightedVec": [
+              8,
+              0,
+              2,
+              0
+            ]
+          },
+          "xau20D": {
+            "label": "TPO_VAL_20D",
+            "level": 3505.47,
+            "weight": 1,
+            "siDeg": 359,
+            "decan": 36,
+            "decanLabel": "Pisces D3",
+            "zodiacLabel": "29° PISCES",
+            "unitVec": [
+              1,
+              0,
+              1,
+              3
+            ],
+            "weightedVec": [
+              1,
+              0,
+              1,
+              3
+            ]
+          },
+          "usd1D": {
+            "label": "VAH_1D",
+            "level": 3766.8,
+            "weight": 2,
+            "siDeg": 13,
+            "decan": 2,
+            "decanLabel": "Aries D2",
+            "zodiacLabel": "13° ARIES",
+            "unitVec": [
+              4,
+              0,
+              0,
+              1
+            ],
+            "weightedVec": [
+              8,
+              0,
+              0,
+              2
+            ]
+          },
+          "usd20D": {
+            "label": "TPO_VAH_20D",
+            "level": 3880.09,
+            "weight": 1,
+            "siDeg": 197,
+            "decan": 20,
+            "decanLabel": "Libra D2",
+            "zodiacLabel": "17° LIBRA",
+            "unitVec": [
+              1,
+              1,
+              3,
+              0
+            ],
+            "weightedVec": [
+              1,
+              1,
+              3,
+              0
+            ]
+          }
+        },
+        "xauTeam": {
+          "vec": [
+            12,
+            8,
+            10,
+            11
+          ],
+          "sum4": 41,
+          "avg": 10.25,
+          "cmpBits": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "bitCode": "1001",
+          "dots": "• / •• / •• / •",
+          "figureEn": "Carcer",
+          "figureFa": "عقله (Carcer)",
+          "score": -2
+        },
+        "usdTeam": {
+          "vec": [
+            12,
+            9,
+            10,
+            10
+          ],
+          "sum4": 41,
+          "avg": 10.25,
+          "cmpBits": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "bitCode": "1000",
+          "dots": "• / •• / •• / ••",
+          "figureEn": "Laetitia",
+          "figureFa": "حمره/فرح (Laetitia)",
+          "score": 3
+        },
+        "scoreDiff": -5,
+        "ramlDir": "USD",
+        "winnerAction": "SHORT XAU",
+        "confluence": "OPPOSE",
+        "badgeFa": "⚠️ تضاد حراج بازار TPO (2×1D+20D)",
+        "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا عقله (Carcer) (-2) در برابر دلار حمره/فرح (Laetitia) (+3) → ⚠️ تضاد حراج بازار TPO (2×1D+20D)"
+      },
+      "sniper_demoted_c_to_b": false,
       "sniper_demoted_b_to_a": false,
       "sniper_demotion_code": "",
       "sniper_demotion_reason_fa": "",
@@ -9409,6 +11443,345 @@
         "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
       }
     },
+    "ramlSdConfluence": "OPPOSE",
+    "ramlSdDir": "USD",
+    "ramlSd2v2": {
+      "mode": "SD_2V2_LIVE",
+      "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+      "fHelper": 20,
+      "entryOpen": 3687.1,
+      "atr14": 110.3,
+      "xauPoleVec": [
+        2,
+        6,
+        6,
+        12
+      ],
+      "usdPoleVec": [
+        5,
+        6,
+        6,
+        9
+      ],
+      "zones": {
+        "freshDemand": {
+          "date": "2026-11-25",
+          "age": 5,
+          "proximal": 3492.52,
+          "distal": 3425.2,
+          "impulse_atr": 1.16,
+          "virgin": true,
+          "touches": 0,
+          "strength": 1.665,
+          "source": "OB_DEMAND",
+          "siDeg": 317,
+          "decan": 32,
+          "decanLabel": "Aquarius D2",
+          "zodiacLabel": "17° AQUARIUS",
+          "vec": [
+            0,
+            1,
+            1,
+            3
+          ]
+        },
+        "majorDemand": {
+          "date": "2026-11-27",
+          "age": 3,
+          "proximal": 3614.95,
+          "distal": 3549.9,
+          "impulse_atr": 0.79,
+          "virgin": false,
+          "touches": 2,
+          "strength": 0.691,
+          "source": "OB_DEMAND",
+          "siDeg": 117,
+          "decan": 12,
+          "decanLabel": "Cancer D3",
+          "zodiacLabel": "27° CANCER",
+          "vec": [
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        "freshSupply": {
+          "date": "2026-11-18",
+          "age": 10,
+          "proximal": 3804.4,
+          "distal": 3859.3,
+          "impulse_atr": 3.71,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.642,
+          "source": "OB_SUPPLY",
+          "siDeg": 191,
+          "decan": 20,
+          "decanLabel": "Libra D2",
+          "zodiacLabel": "11° LIBRA",
+          "vec": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        "majorSupply": {
+          "date": "2026-11-17",
+          "age": 11,
+          "proximal": 3859.5,
+          "distal": 3894.0,
+          "impulse_atr": 3.98,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.978,
+          "source": "OB_SUPPLY",
+          "siDeg": 281,
+          "decan": 29,
+          "decanLabel": "Capricorn D2",
+          "zodiacLabel": "11° CAPRICORN",
+          "vec": [
+            3,
+            1,
+            0,
+            1
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          3,
+          9,
+          8,
+          16
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          8,
+          10,
+          7,
+          11
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "bitCode": "0101",
+        "dots": "•• / • / •• / •",
+        "figureEn": "Acquisitio",
+        "figureFa": "قبض داخل (Acquisitio)",
+        "score": 3
+      },
+      "scoreDiff": -6,
+      "ramlDir": "USD",
+      "winnerAction": "SHORT XAU",
+      "confluence": "OPPOSE",
+      "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+      "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار قبض داخل (Acquisitio) (+3) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+    },
+    "ramlTpoConfluence": "AGREE",
+    "ramlTpoDir": "XAU",
+    "ramlTpo2v2": {
+      "mode": "TPO_2V2_LIVE",
+      "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+      "fHelper": 20,
+      "entryOpen": 3687.1,
+      "atr14": 110.3,
+      "prevDate": "2026-12-02",
+      "xauPoleVec": [
+        2,
+        6,
+        6,
+        12
+      ],
+      "usdPoleVec": [
+        5,
+        6,
+        6,
+        9
+      ],
+      "levels": {
+        "vp1D": {
+          "val": 3635.92,
+          "poc": 3656.47,
+          "vah": 3685.44
+        },
+        "vp5D": {
+          "val": 3611.72,
+          "poc": 3619.83,
+          "vah": 3674.55
+        },
+        "vp20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3893.46
+        },
+        "tpo5D": {
+          "val": 3610.7,
+          "poc": 3618.81,
+          "vah": 3672.52
+        },
+        "tpo20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3900.15
+        }
+      },
+      "players": {
+        "xau1D": {
+          "label": "VAL_1D",
+          "level": 3635.92,
+          "weight": 2,
+          "siDeg": 83,
+          "decan": 9,
+          "decanLabel": "Gemini D3",
+          "zodiacLabel": "23° GEMINI",
+          "unitVec": [
+            3,
+            1,
+            1,
+            0
+          ],
+          "weightedVec": [
+            6,
+            2,
+            2,
+            0
+          ]
+        },
+        "xau20D": {
+          "label": "TPO_VAL_20D",
+          "level": 3505.47,
+          "weight": 1,
+          "siDeg": 296,
+          "decan": 30,
+          "decanLabel": "Capricorn D3",
+          "zodiacLabel": "26° CAPRICORN",
+          "unitVec": [
+            0,
+            3,
+            1,
+            1
+          ],
+          "weightedVec": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        "usd1D": {
+          "label": "VAH_1D",
+          "level": 3685.44,
+          "weight": 2,
+          "siDeg": 2,
+          "decan": 1,
+          "decanLabel": "Aries D1",
+          "zodiacLabel": "2° ARIES",
+          "unitVec": [
+            2,
+            0,
+            0,
+            3
+          ],
+          "weightedVec": [
+            4,
+            0,
+            0,
+            6
+          ]
+        },
+        "usd20D": {
+          "label": "TPO_VAH_20D",
+          "level": 3900.15,
+          "weight": 1,
+          "siDeg": 347,
+          "decan": 35,
+          "decanLabel": "Pisces D2",
+          "zodiacLabel": "17° PISCES",
+          "unitVec": [
+            4,
+            0,
+            1,
+            0
+          ],
+          "weightedVec": [
+            4,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          8,
+          11,
+          9,
+          13
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "bitCode": "0101",
+        "dots": "•• / • / •• / •",
+        "figureEn": "Acquisitio",
+        "figureFa": "قبض داخل (Acquisitio)",
+        "score": 3
+      },
+      "usdTeam": {
+        "vec": [
+          13,
+          6,
+          7,
+          15
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "1001",
+        "dots": "• / •• / •• / •",
+        "figureEn": "Carcer",
+        "figureFa": "عقله (Carcer)",
+        "score": -2
+      },
+      "scoreDiff": 5,
+      "ramlDir": "XAU",
+      "winnerAction": "LONG XAU",
+      "confluence": "AGREE",
+      "badgeFa": "✓ هم‌فاز حراج بازار TPO (2×1D+20D)",
+      "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا قبض داخل (Acquisitio) (+3) در برابر دلار عقله (Carcer) (-2) → ✓ هم‌فاز حراج بازار TPO (2×1D+20D)"
+    },
+    "sniperDemotedCToB": false,
     "sniperDemotedBToA": false,
     "sniperDemotionCode": "",
     "sniperDemotionReasonFa": "",
@@ -12023,6 +14396,345 @@
           "badgeFa": "✓ هم‌جهت با سیگنال اصلی"
         }
       },
+      "raml_sd_2v2_confluence": "OPPOSE",
+      "raml_sd_2v2_dir": "USD",
+      "raml_sd_2v2": {
+        "mode": "SD_2V2_LIVE",
+        "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+        "fHelper": 20,
+        "entryOpen": 3687.1,
+        "atr14": 110.3,
+        "xauPoleVec": [
+          2,
+          6,
+          6,
+          12
+        ],
+        "usdPoleVec": [
+          5,
+          6,
+          6,
+          9
+        ],
+        "zones": {
+          "freshDemand": {
+            "date": "2026-11-25",
+            "age": 5,
+            "proximal": 3492.52,
+            "distal": 3425.2,
+            "impulse_atr": 1.16,
+            "virgin": true,
+            "touches": 0,
+            "strength": 1.665,
+            "source": "OB_DEMAND",
+            "siDeg": 317,
+            "decan": 32,
+            "decanLabel": "Aquarius D2",
+            "zodiacLabel": "17° AQUARIUS",
+            "vec": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          "majorDemand": {
+            "date": "2026-11-27",
+            "age": 3,
+            "proximal": 3614.95,
+            "distal": 3549.9,
+            "impulse_atr": 0.79,
+            "virgin": false,
+            "touches": 2,
+            "strength": 0.691,
+            "source": "OB_DEMAND",
+            "siDeg": 117,
+            "decan": 12,
+            "decanLabel": "Cancer D3",
+            "zodiacLabel": "27° CANCER",
+            "vec": [
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          "freshSupply": {
+            "date": "2026-11-18",
+            "age": 10,
+            "proximal": 3804.4,
+            "distal": 3859.3,
+            "impulse_atr": 3.71,
+            "virgin": true,
+            "touches": 0,
+            "strength": 4.642,
+            "source": "OB_SUPPLY",
+            "siDeg": 191,
+            "decan": 20,
+            "decanLabel": "Libra D2",
+            "zodiacLabel": "11° LIBRA",
+            "vec": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          "majorSupply": {
+            "date": "2026-11-17",
+            "age": 11,
+            "proximal": 3859.5,
+            "distal": 3894.0,
+            "impulse_atr": 3.98,
+            "virgin": true,
+            "touches": 0,
+            "strength": 4.978,
+            "source": "OB_SUPPLY",
+            "siDeg": 281,
+            "decan": 29,
+            "decanLabel": "Capricorn D2",
+            "zodiacLabel": "11° CAPRICORN",
+            "vec": [
+              3,
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "xauTeam": {
+          "vec": [
+            3,
+            9,
+            8,
+            16
+          ],
+          "sum4": 36,
+          "avg": 9.0,
+          "cmpBits": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            8,
+            10,
+            7,
+            11
+          ],
+          "sum4": 36,
+          "avg": 9.0,
+          "cmpBits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bitCode": "0101",
+          "dots": "•• / • / •• / •",
+          "figureEn": "Acquisitio",
+          "figureFa": "قبض داخل (Acquisitio)",
+          "score": 3
+        },
+        "scoreDiff": -6,
+        "ramlDir": "USD",
+        "winnerAction": "SHORT XAU",
+        "confluence": "OPPOSE",
+        "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+        "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار قبض داخل (Acquisitio) (+3) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+      },
+      "raml_tpo_2v2_confluence": "AGREE",
+      "raml_tpo_2v2_dir": "XAU",
+      "raml_tpo_2v2": {
+        "mode": "TPO_2V2_LIVE",
+        "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+        "fHelper": 20,
+        "entryOpen": 3687.1,
+        "atr14": 110.3,
+        "prevDate": "2026-12-02",
+        "xauPoleVec": [
+          2,
+          6,
+          6,
+          12
+        ],
+        "usdPoleVec": [
+          5,
+          6,
+          6,
+          9
+        ],
+        "levels": {
+          "vp1D": {
+            "val": 3635.92,
+            "poc": 3656.47,
+            "vah": 3685.44
+          },
+          "vp5D": {
+            "val": 3611.72,
+            "poc": 3619.83,
+            "vah": 3674.55
+          },
+          "vp20D": {
+            "val": 3505.47,
+            "poc": 3619.2,
+            "vah": 3893.46
+          },
+          "tpo5D": {
+            "val": 3610.7,
+            "poc": 3618.81,
+            "vah": 3672.52
+          },
+          "tpo20D": {
+            "val": 3505.47,
+            "poc": 3619.2,
+            "vah": 3900.15
+          }
+        },
+        "players": {
+          "xau1D": {
+            "label": "VAL_1D",
+            "level": 3635.92,
+            "weight": 2,
+            "siDeg": 83,
+            "decan": 9,
+            "decanLabel": "Gemini D3",
+            "zodiacLabel": "23° GEMINI",
+            "unitVec": [
+              3,
+              1,
+              1,
+              0
+            ],
+            "weightedVec": [
+              6,
+              2,
+              2,
+              0
+            ]
+          },
+          "xau20D": {
+            "label": "TPO_VAL_20D",
+            "level": 3505.47,
+            "weight": 1,
+            "siDeg": 296,
+            "decan": 30,
+            "decanLabel": "Capricorn D3",
+            "zodiacLabel": "26° CAPRICORN",
+            "unitVec": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "weightedVec": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          "usd1D": {
+            "label": "VAH_1D",
+            "level": 3685.44,
+            "weight": 2,
+            "siDeg": 2,
+            "decan": 1,
+            "decanLabel": "Aries D1",
+            "zodiacLabel": "2° ARIES",
+            "unitVec": [
+              2,
+              0,
+              0,
+              3
+            ],
+            "weightedVec": [
+              4,
+              0,
+              0,
+              6
+            ]
+          },
+          "usd20D": {
+            "label": "TPO_VAH_20D",
+            "level": 3900.15,
+            "weight": 1,
+            "siDeg": 347,
+            "decan": 35,
+            "decanLabel": "Pisces D2",
+            "zodiacLabel": "17° PISCES",
+            "unitVec": [
+              4,
+              0,
+              1,
+              0
+            ],
+            "weightedVec": [
+              4,
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        "xauTeam": {
+          "vec": [
+            8,
+            11,
+            9,
+            13
+          ],
+          "sum4": 41,
+          "avg": 10.25,
+          "cmpBits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bitCode": "0101",
+          "dots": "•• / • / •• / •",
+          "figureEn": "Acquisitio",
+          "figureFa": "قبض داخل (Acquisitio)",
+          "score": 3
+        },
+        "usdTeam": {
+          "vec": [
+            13,
+            6,
+            7,
+            15
+          ],
+          "sum4": 41,
+          "avg": 10.25,
+          "cmpBits": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "bitCode": "1001",
+          "dots": "• / •• / •• / •",
+          "figureEn": "Carcer",
+          "figureFa": "عقله (Carcer)",
+          "score": -2
+        },
+        "scoreDiff": 5,
+        "ramlDir": "XAU",
+        "winnerAction": "LONG XAU",
+        "confluence": "AGREE",
+        "badgeFa": "✓ هم‌فاز حراج بازار TPO (2×1D+20D)",
+        "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا قبض داخل (Acquisitio) (+3) در برابر دلار عقله (Carcer) (-2) → ✓ هم‌فاز حراج بازار TPO (2×1D+20D)"
+      },
+      "sniper_demoted_c_to_b": false,
       "sniper_demoted_b_to_a": false,
       "sniper_demotion_code": "",
       "sniper_demotion_reason_fa": "",
@@ -12436,6 +15148,345 @@
         "badgeFa": "⚖️ مساوی / بدون رأی"
       }
     },
+    "ramlSdConfluence": "OPPOSE",
+    "ramlSdDir": "USD",
+    "ramlSd2v2": {
+      "mode": "SD_2V2_LIVE",
+      "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+      "fHelper": 24,
+      "entryOpen": 3758.8,
+      "atr14": 110.3,
+      "xauPoleVec": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "usdPoleVec": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "zones": {
+        "freshDemand": {
+          "date": "2026-12-02",
+          "age": 1,
+          "proximal": 3656.25,
+          "distal": 3594.8,
+          "impulse_atr": 1.14,
+          "virgin": true,
+          "touches": 0,
+          "strength": 1.64,
+          "source": "OB_DEMAND",
+          "siDeg": 167,
+          "decan": 17,
+          "decanLabel": "Virgo D2",
+          "zodiacLabel": "17° VIRGO",
+          "vec": [
+            3,
+            1,
+            0,
+            1
+          ]
+        },
+        "majorDemand": {
+          "date": "2026-11-25",
+          "age": 6,
+          "proximal": 3492.52,
+          "distal": 3425.2,
+          "impulse_atr": 1.16,
+          "virgin": true,
+          "touches": 0,
+          "strength": 1.665,
+          "source": "OB_DEMAND",
+          "siDeg": 359,
+          "decan": 36,
+          "decanLabel": "Pisces D3",
+          "zodiacLabel": "29° PISCES",
+          "vec": [
+            1,
+            0,
+            1,
+            3
+          ]
+        },
+        "freshSupply": {
+          "date": "2026-11-18",
+          "age": 11,
+          "proximal": 3804.4,
+          "distal": 3859.3,
+          "impulse_atr": 3.71,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.642,
+          "source": "OB_SUPPLY",
+          "siDeg": 74,
+          "decan": 8,
+          "decanLabel": "Gemini D2",
+          "zodiacLabel": "14° GEMINI",
+          "vec": [
+            0,
+            3,
+            1,
+            1
+          ]
+        },
+        "majorSupply": {
+          "date": "2026-11-17",
+          "age": 12,
+          "proximal": 3859.5,
+          "distal": 3894.0,
+          "impulse_atr": 3.98,
+          "virgin": true,
+          "touches": 0,
+          "strength": 4.978,
+          "source": "OB_SUPPLY",
+          "siDeg": 164,
+          "decan": 17,
+          "decanLabel": "Virgo D2",
+          "zodiacLabel": "14° VIRGO",
+          "vec": [
+            0,
+            1,
+            3,
+            1
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          7,
+          9,
+          8,
+          12
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          3,
+          12,
+          11,
+          10
+        ],
+        "sum4": 36,
+        "avg": 9.0,
+        "cmpBits": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "bitCode": "0111",
+        "dots": "•• / • / • / •",
+        "figureEn": "Caput Draconis",
+        "figureFa": "رأس (Caput Draconis)",
+        "score": 2
+      },
+      "scoreDiff": -5,
+      "ramlDir": "USD",
+      "winnerAction": "SHORT XAU",
+      "confluence": "OPPOSE",
+      "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+      "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار رأس (Caput Draconis) (+2) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+    },
+    "ramlTpoConfluence": "OPPOSE",
+    "ramlTpoDir": "USD",
+    "ramlTpo2v2": {
+      "mode": "TPO_2V2_LIVE",
+      "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+      "fHelper": 24,
+      "entryOpen": 3758.8,
+      "atr14": 110.3,
+      "prevDate": "2026-12-03",
+      "xauPoleVec": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "usdPoleVec": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "levels": {
+        "vp1D": {
+          "val": 3697.14,
+          "poc": 3723.11,
+          "vah": 3766.8
+        },
+        "vp5D": {
+          "val": 3605.13,
+          "poc": 3640.54,
+          "vah": 3698.6
+        },
+        "vp20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3870.05
+        },
+        "tpo5D": {
+          "val": 3613.63,
+          "poc": 3670.28,
+          "vah": 3692.94
+        },
+        "tpo20D": {
+          "val": 3505.47,
+          "poc": 3619.2,
+          "vah": 3880.09
+        }
+      },
+      "players": {
+        "xau1D": {
+          "label": "VAL_1D",
+          "level": 3697.14,
+          "weight": 2,
+          "siDeg": 100,
+          "decan": 11,
+          "decanLabel": "Cancer D2",
+          "zodiacLabel": "10° CANCER",
+          "unitVec": [
+            4,
+            0,
+            1,
+            0
+          ],
+          "weightedVec": [
+            8,
+            0,
+            2,
+            0
+          ]
+        },
+        "xau20D": {
+          "label": "TPO_VAL_20D",
+          "level": 3505.47,
+          "weight": 1,
+          "siDeg": 359,
+          "decan": 36,
+          "decanLabel": "Pisces D3",
+          "zodiacLabel": "29° PISCES",
+          "unitVec": [
+            1,
+            0,
+            1,
+            3
+          ],
+          "weightedVec": [
+            1,
+            0,
+            1,
+            3
+          ]
+        },
+        "usd1D": {
+          "label": "VAH_1D",
+          "level": 3766.8,
+          "weight": 2,
+          "siDeg": 13,
+          "decan": 2,
+          "decanLabel": "Aries D2",
+          "zodiacLabel": "13° ARIES",
+          "unitVec": [
+            4,
+            0,
+            0,
+            1
+          ],
+          "weightedVec": [
+            8,
+            0,
+            0,
+            2
+          ]
+        },
+        "usd20D": {
+          "label": "TPO_VAH_20D",
+          "level": 3880.09,
+          "weight": 1,
+          "siDeg": 197,
+          "decan": 20,
+          "decanLabel": "Libra D2",
+          "zodiacLabel": "17° LIBRA",
+          "unitVec": [
+            1,
+            1,
+            3,
+            0
+          ],
+          "weightedVec": [
+            1,
+            1,
+            3,
+            0
+          ]
+        }
+      },
+      "xauTeam": {
+        "vec": [
+          12,
+          8,
+          10,
+          11
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "bitCode": "1001",
+        "dots": "• / •• / •• / •",
+        "figureEn": "Carcer",
+        "figureFa": "عقله (Carcer)",
+        "score": -2
+      },
+      "usdTeam": {
+        "vec": [
+          12,
+          9,
+          10,
+          10
+        ],
+        "sum4": 41,
+        "avg": 10.25,
+        "cmpBits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "bitCode": "1000",
+        "dots": "• / •• / •• / ••",
+        "figureEn": "Laetitia",
+        "figureFa": "حمره/فرح (Laetitia)",
+        "score": 3
+      },
+      "scoreDiff": -5,
+      "ramlDir": "USD",
+      "winnerAction": "SHORT XAU",
+      "confluence": "OPPOSE",
+      "badgeFa": "⚠️ تضاد حراج بازار TPO (2×1D+20D)",
+      "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا عقله (Carcer) (-2) در برابر دلار حمره/فرح (Laetitia) (+3) → ⚠️ تضاد حراج بازار TPO (2×1D+20D)"
+    },
+    "sniperDemotedCToB": false,
     "sniperDemotedBToA": false,
     "sniperDemotionCode": "",
     "sniperDemotionReasonFa": "",
@@ -15037,6 +18088,345 @@
           "badgeFa": "⚖️ مساوی / بدون رأی"
         }
       },
+      "raml_sd_2v2_confluence": "OPPOSE",
+      "raml_sd_2v2_dir": "USD",
+      "raml_sd_2v2": {
+        "mode": "SD_2V2_LIVE",
+        "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+        "fHelper": 24,
+        "entryOpen": 3758.8,
+        "atr14": 110.3,
+        "xauPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "usdPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "zones": {
+          "freshDemand": {
+            "date": "2026-12-02",
+            "age": 1,
+            "proximal": 3656.25,
+            "distal": 3594.8,
+            "impulse_atr": 1.14,
+            "virgin": true,
+            "touches": 0,
+            "strength": 1.64,
+            "source": "OB_DEMAND",
+            "siDeg": 167,
+            "decan": 17,
+            "decanLabel": "Virgo D2",
+            "zodiacLabel": "17° VIRGO",
+            "vec": [
+              3,
+              1,
+              0,
+              1
+            ]
+          },
+          "majorDemand": {
+            "date": "2026-11-25",
+            "age": 6,
+            "proximal": 3492.52,
+            "distal": 3425.2,
+            "impulse_atr": 1.16,
+            "virgin": true,
+            "touches": 0,
+            "strength": 1.665,
+            "source": "OB_DEMAND",
+            "siDeg": 359,
+            "decan": 36,
+            "decanLabel": "Pisces D3",
+            "zodiacLabel": "29° PISCES",
+            "vec": [
+              1,
+              0,
+              1,
+              3
+            ]
+          },
+          "freshSupply": {
+            "date": "2026-11-18",
+            "age": 11,
+            "proximal": 3804.4,
+            "distal": 3859.3,
+            "impulse_atr": 3.71,
+            "virgin": true,
+            "touches": 0,
+            "strength": 4.642,
+            "source": "OB_SUPPLY",
+            "siDeg": 74,
+            "decan": 8,
+            "decanLabel": "Gemini D2",
+            "zodiacLabel": "14° GEMINI",
+            "vec": [
+              0,
+              3,
+              1,
+              1
+            ]
+          },
+          "majorSupply": {
+            "date": "2026-11-17",
+            "age": 12,
+            "proximal": 3859.5,
+            "distal": 3894.0,
+            "impulse_atr": 3.98,
+            "virgin": true,
+            "touches": 0,
+            "strength": 4.978,
+            "source": "OB_SUPPLY",
+            "siDeg": 164,
+            "decan": 17,
+            "decanLabel": "Virgo D2",
+            "zodiacLabel": "14° VIRGO",
+            "vec": [
+              0,
+              1,
+              3,
+              1
+            ]
+          }
+        },
+        "xauTeam": {
+          "vec": [
+            7,
+            9,
+            8,
+            12
+          ],
+          "sum4": 36,
+          "avg": 9.0,
+          "cmpBits": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            12,
+            11,
+            10
+          ],
+          "sum4": 36,
+          "avg": 9.0,
+          "cmpBits": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "bitCode": "0111",
+          "dots": "•• / • / • / •",
+          "figureEn": "Caput Draconis",
+          "figureFa": "رأس (Caput Draconis)",
+          "score": 2
+        },
+        "scoreDiff": -5,
+        "ramlDir": "USD",
+        "winnerAction": "SHORT XAU",
+        "confluence": "OPPOSE",
+        "badgeFa": "⚠️ تضاد زون عرضه و تقاضای ۲×۲",
+        "summaryFa": "رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا انکیس (Tristitia) (-3) در برابر دلار رأس (Caput Draconis) (+2) → ⚠️ تضاد زون عرضه و تقاضای ۲×۲"
+      },
+      "raml_tpo_2v2_confluence": "OPPOSE",
+      "raml_tpo_2v2_dir": "USD",
+      "raml_tpo_2v2": {
+        "mode": "TPO_2V2_LIVE",
+        "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+        "fHelper": 24,
+        "entryOpen": 3758.8,
+        "atr14": 110.3,
+        "prevDate": "2026-12-03",
+        "xauPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "usdPoleVec": [
+          3,
+          8,
+          7,
+          8
+        ],
+        "levels": {
+          "vp1D": {
+            "val": 3697.14,
+            "poc": 3723.11,
+            "vah": 3766.8
+          },
+          "vp5D": {
+            "val": 3605.13,
+            "poc": 3640.54,
+            "vah": 3698.6
+          },
+          "vp20D": {
+            "val": 3505.47,
+            "poc": 3619.2,
+            "vah": 3870.05
+          },
+          "tpo5D": {
+            "val": 3613.63,
+            "poc": 3670.28,
+            "vah": 3692.94
+          },
+          "tpo20D": {
+            "val": 3505.47,
+            "poc": 3619.2,
+            "vah": 3880.09
+          }
+        },
+        "players": {
+          "xau1D": {
+            "label": "VAL_1D",
+            "level": 3697.14,
+            "weight": 2,
+            "siDeg": 100,
+            "decan": 11,
+            "decanLabel": "Cancer D2",
+            "zodiacLabel": "10° CANCER",
+            "unitVec": [
+              4,
+              0,
+              1,
+              0
+            ],
+            "weightedVec": [
+              8,
+              0,
+              2,
+              0
+            ]
+          },
+          "xau20D": {
+            "label": "TPO_VAL_20D",
+            "level": 3505.47,
+            "weight": 1,
+            "siDeg": 359,
+            "decan": 36,
+            "decanLabel": "Pisces D3",
+            "zodiacLabel": "29° PISCES",
+            "unitVec": [
+              1,
+              0,
+              1,
+              3
+            ],
+            "weightedVec": [
+              1,
+              0,
+              1,
+              3
+            ]
+          },
+          "usd1D": {
+            "label": "VAH_1D",
+            "level": 3766.8,
+            "weight": 2,
+            "siDeg": 13,
+            "decan": 2,
+            "decanLabel": "Aries D2",
+            "zodiacLabel": "13° ARIES",
+            "unitVec": [
+              4,
+              0,
+              0,
+              1
+            ],
+            "weightedVec": [
+              8,
+              0,
+              0,
+              2
+            ]
+          },
+          "usd20D": {
+            "label": "TPO_VAH_20D",
+            "level": 3880.09,
+            "weight": 1,
+            "siDeg": 197,
+            "decan": 20,
+            "decanLabel": "Libra D2",
+            "zodiacLabel": "17° LIBRA",
+            "unitVec": [
+              1,
+              1,
+              3,
+              0
+            ],
+            "weightedVec": [
+              1,
+              1,
+              3,
+              0
+            ]
+          }
+        },
+        "xauTeam": {
+          "vec": [
+            12,
+            8,
+            10,
+            11
+          ],
+          "sum4": 41,
+          "avg": 10.25,
+          "cmpBits": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "bitCode": "1001",
+          "dots": "• / •• / •• / •",
+          "figureEn": "Carcer",
+          "figureFa": "عقله (Carcer)",
+          "score": -2
+        },
+        "usdTeam": {
+          "vec": [
+            12,
+            9,
+            10,
+            10
+          ],
+          "sum4": 41,
+          "avg": 10.25,
+          "cmpBits": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "bitCode": "1000",
+          "dots": "• / •• / •• / ••",
+          "figureEn": "Laetitia",
+          "figureFa": "حمره/فرح (Laetitia)",
+          "score": 3
+        },
+        "scoreDiff": -5,
+        "ramlDir": "USD",
+        "winnerAction": "SHORT XAU",
+        "confluence": "OPPOSE",
+        "badgeFa": "⚠️ تضاد حراج بازار TPO (2×1D+20D)",
+        "summaryFa": "رمل حراج بازار TPO (2×1D+1×20D): طلا عقله (Carcer) (-2) در برابر دلار حمره/فرح (Laetitia) (+3) → ⚠️ تضاد حراج بازار TPO (2×1D+20D)"
+      },
+      "sniper_demoted_c_to_b": false,
       "sniper_demoted_b_to_a": false,
       "sniper_demotion_code": "",
       "sniper_demotion_reason_fa": "",

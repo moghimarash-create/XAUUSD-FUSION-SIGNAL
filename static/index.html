@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار هوشمند طلا — XAUUSD-FUSION-SIGNAL v5.3.1</title>
+  <title>رادار هوشمند طلا — XAUUSD-FUSION-SIGNAL v5.3.2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -20,10 +20,10 @@
         <div class="brand-copy">
           <div class="brand-title-row">
             <h1 class="brand-title">رادار هوشمند طلا — <span class="ltr-num">XAUUSD-FUSION-SIGNAL</span></h1>
-            <span class="version-pill ltr-num" id="hdr-version">v5.3.1</span>
+            <span class="version-pill ltr-num" id="hdr-version">v5.3.2</span>
           </div>
           <p class="brand-subtitle">
-            آرشیو ۴,۷۰۵ ردیفه شیت طلا • انتخابگر هوشمند ۳ روشه (<span class="ltr-num">LOCK3 / GEO / STEP</span>) • جدول جمع المنت و رمل <span class="ltr-num">S2R2 + VBA</span> (<span class="ltr-num">v5.3.1</span>)
+            آرشیو ۴,۷۰۵ ردیفه شیت طلا • انتخابگر ۳ روشه (<span class="ltr-num">LOCK3 / GEO / STEP</span>) • معماری دوگانه متعامد <span class="ltr-num">S2R2 + 2v2 S&amp;D + TPO/VP</span> (<span class="ltr-num">v5.3.2</span>)
           </p>
         </div>
       </div>
@@ -190,6 +190,9 @@
             </div>
             <div class="polarity-flip-pill hidden" id="hero-raml-s2r2">
               🎯 هم‌فازی رمل کانال S2R2
+            </div>
+            <div class="polarity-flip-pill hidden" id="hero-sniper-v532">
+              🎯 گیت‌های متعامد v5.3.2 (عرضه/تقاضا ۲×۲ + TPO/VP)
             </div>
 
             <div class="prob-meter-wrap">
@@ -412,6 +415,101 @@
                 </table>
               </div>
               <div class="raml-verdict-bar" id="verdict-raml-vba">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW v5.3.2 DEDICATED COLLAPSIBLE BOX: ORTHOGONAL DUAL-GATE 2v2 SUPPLY/DEMAND + TPO/VOLUME PROFILE -->
+    <section class="panel vba-raml-panel v532-dual-gate-panel collapsible-box" data-collapse-id="box-v532-sd-tpo" id="section-v532-sd-tpo">
+      <div class="panel-header collapsible-header" data-collapse-trigger="box-v532-sd-tpo">
+        <div>
+          <span class="section-eyebrow">بخش ویژه v5.3.2 • معماری مکمل دوگانه متعامد (Strictly &lt; T₀ • صفر حذف معامله)</span>
+          <h2 class="panel-title">ماتریس ۴ المنتی و رمل زون‌های عرضه و تقاضای ۲×۲ (<span class="ltr-num">Fresh + Major</span>) و حراج بازار (<span class="ltr-num">TPO / VP: 1D • 5D • 20D</span>)</h2>
+        </div>
+        <div class="panel-header-end">
+          <div class="raml-box-top-pills" id="sd-tpo-top-pills"></div>
+          <button type="button" class="collapse-toggle-btn" data-collapse-trigger="box-v532-sd-tpo" aria-expanded="true" title="باز / بسته کردن باکس عرضه و تقاضا و حراج بازار">
+            <span class="collapse-lbl">جمع کردن</span>
+            <span class="collapse-chevron">▾</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="collapsible-body">
+        <div class="raml-dual-tables-grid">
+          <!-- GATE 1 SUB-BOX: 2v2 Unmitigated Supply & Demand (`Fresh + Major + Pole` • Tier C -> B) -->
+          <div class="raml-excel-card core-s2r2 collapsible-box" data-collapse-id="subbox-raml-sd-2v2">
+            <div class="raml-excel-head collapsible-header" data-collapse-trigger="subbox-raml-sd-2v2">
+              <div>
+                <span class="raml-table-tag gold">گیت اول اسنایپر v5.3.2 (👑 Tier C → ⭐ Tier B در رژیم شکست)</span>
+                <h3>جدول ۴ المنتی ۲ بازیکن عرضه و تقاضا (<span class="ltr-num">SD_L1: Fresh + Major + Pole • V2_AVG</span>)</h3>
+              </div>
+              <div class="panel-header-end">
+                <span class="raml-meta-chip ltr-num" id="sd-2v2-chip">--</span>
+                <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-raml-sd-2v2" aria-expanded="true">
+                  <span class="collapse-chevron">▾</span>
+                </button>
+              </div>
+            </div>
+            <div class="collapsible-body">
+              <div class="v532-levels-strip" id="sd-zones-strip"></div>
+              <div class="table-scroll">
+                <table class="excel-raml-table" id="table-raml-sd-2v2">
+                  <thead>
+                    <tr>
+                      <th>ردیف / بازیکن زون عرضه و تقاضا</th>
+                      <th class="el-fire">🔥 آتش (<span class="ltr-num">FIRE</span>)</th>
+                      <th class="el-air">💨 هوا (<span class="ltr-num">AIR</span>)</th>
+                      <th class="el-water">💧 آب (<span class="ltr-num">WATER</span>)</th>
+                      <th class="el-earth">🌍 خاک (<span class="ltr-num">EARTH</span>)</th>
+                      <th>جمع / میانگین (<span class="ltr-num">n &gt; avg</span>)</th>
+                      <th>کد ۴ بیتی و نقاط رمل</th>
+                      <th>شکل رمل و امتیاز <span class="ltr-num">GeoData</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-raml-sd-2v2"></tbody>
+                </table>
+              </div>
+              <div class="raml-verdict-bar" id="verdict-raml-sd-2v2">--</div>
+            </div>
+          </div>
+
+          <!-- GATE 2 SUB-BOX: 2v2 TPO / Session Volume Profile (`2×1D + 1×20D + Pole` • Tier B -> A) -->
+          <div class="raml-excel-card vba-direct collapsible-box" data-collapse-id="subbox-raml-tpo-2v2">
+            <div class="raml-excel-head collapsible-header" data-collapse-trigger="subbox-raml-tpo-2v2">
+              <div>
+                <span class="raml-table-tag emerald">گیت دوم اسنایپر v5.3.2 (⭐ Tier B → 🟢 Tier A در تساوی S2R2 == TIE)</span>
+                <h3>جدول ۴ المنتی حراج بازار (<span class="ltr-num">TPO / VP: 2×1D + 1×20D + Pole • V2_AVG</span>)</h3>
+              </div>
+              <div class="panel-header-end">
+                <span class="raml-meta-chip ltr-num" id="tpo-2v2-chip">--</span>
+                <button type="button" class="collapse-toggle-btn mini" data-collapse-trigger="subbox-raml-tpo-2v2" aria-expanded="true">
+                  <span class="collapse-chevron">▾</span>
+                </button>
+              </div>
+            </div>
+            <div class="collapsible-body">
+              <div class="v532-levels-strip tpo-grid-3" id="tpo-levels-strip"></div>
+              <div class="table-scroll">
+                <table class="excel-raml-table" id="table-raml-tpo-2v2">
+                  <thead>
+                    <tr>
+                      <th>ردیف / سطح وزنی حراج بازار (<span class="ltr-num">VAL / VAH</span>)</th>
+                      <th class="el-fire">🔥 آتش (<span class="ltr-num">FIRE</span>)</th>
+                      <th class="el-air">💨 هوا (<span class="ltr-num">AIR</span>)</th>
+                      <th class="el-water">💧 آب (<span class="ltr-num">WATER</span>)</th>
+                      <th class="el-earth">🌍 خاک (<span class="ltr-num">EARTH</span>)</th>
+                      <th>جمع / میانگین (<span class="ltr-num">n &gt; avg</span>)</th>
+                      <th>کد ۴ بیتی و نقاط رمل</th>
+                      <th>شکل رمل و امتیاز <span class="ltr-num">GeoData</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-raml-tpo-2v2"></tbody>
+                </table>
+              </div>
+              <div class="raml-verdict-bar" id="verdict-raml-tpo-2v2">--</div>
             </div>
           </div>
         </div>
@@ -825,7 +923,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>سامانه <strong class="ltr-num">XAUUSD-FUSION-SIGNAL v5.3.1</strong> • آرشیو شیت ۱۲ ستونی + انتخابگر هوشمند <span class="ltr-num">LOCK3/GEO/STEP</span> + جدول جمع المنت و رمل <span class="ltr-num">S2R2 + VBA</span></span>
+      <span>سامانه <strong class="ltr-num">XAUUSD-FUSION-SIGNAL v5.3.2</strong> • آرشیو شیت ۱۲ ستونی + انتخابگر هوشمند <span class="ltr-num">LOCK3/GEO/STEP</span> + گیت‌های متعامد <span class="ltr-num">S2R2 + 2v2 S&amp;D + TPO/VP</span></span>
       <span class="ltr-num">DEG1=107° CANCER • DEG2=147° LEO • HOME=77° GEMINI • AWAY=70° GEMINI</span>
     </div>
   </footer>

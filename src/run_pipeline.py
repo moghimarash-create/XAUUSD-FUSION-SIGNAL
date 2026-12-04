@@ -43,6 +43,7 @@ from src.xauusd_config import (
     DEG1_GOLD,
     DEG2_XAUUSD,
     HOME_XAU_DEG,
+    extract_causal_sd_and_vp_from_tail_window,
     zodiac_from_deg,
 )
 from src.xauusd_gold_cba_engine import (
@@ -56,7 +57,7 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 SHARDS_DIR = os.path.join(ROOT_DIR, "shards")
 
-PIPELINE_VERSION = "5.3.1"
+PIPELINE_VERSION = "5.3.2"
 LOCKED_ANCHOR_KEY = "ANCHOR_DUAL_POLE_1800"
 LOCKED_ROUNDING_MODE = "round"
 
@@ -172,6 +173,11 @@ def _build_compact_history_row(r: dict[str, Any]) -> dict[str, Any]:
             "confluence": r.get("raml_s2r2_confluence", "TIE"),
             "confluenceBadgeFa": (r.get("raml_s2r2") or {}).get("confluenceBadgeFa", ""),
         },
+        "ramlSdConfluence": r.get("raml_sd_2v2_confluence", "TIE"),
+        "ramlSdDir": r.get("raml_sd_2v2_dir", "TIE"),
+        "ramlTpoConfluence": r.get("raml_tpo_2v2_confluence", "TIE"),
+        "ramlTpoDir": r.get("raml_tpo_2v2_dir", "TIE"),
+        "sniperDemotedCToB": bool(r.get("sniper_demoted_c_to_b", False)),
         "sniperDemotedBToA": bool(r.get("sniper_demoted_b_to_a", False)),
         "sniperDemotionCode": r.get("sniper_demotion_code", ""),
         "sniperDemotionReasonFa": r.get("sniper_demotion_reason_fa", ""),
@@ -548,6 +554,13 @@ def build_live_signal_card(
         "ramlS2R2Dir": cba.get("raml_s2r2_dir", "TIE"),
         "ramlS2R2Deg": cba.get("raml_s2r2_deg"),
         "ramlS2R2": cba.get("raml_s2r2", {}),
+        "ramlSdConfluence": cba.get("raml_sd_2v2_confluence", "TIE"),
+        "ramlSdDir": cba.get("raml_sd_2v2_dir", "TIE"),
+        "ramlSd2v2": cba.get("raml_sd_2v2", {}),
+        "ramlTpoConfluence": cba.get("raml_tpo_2v2_confluence", "TIE"),
+        "ramlTpoDir": cba.get("raml_tpo_2v2_dir", "TIE"),
+        "ramlTpo2v2": cba.get("raml_tpo_2v2", {}),
+        "sniperDemotedCToB": bool(cba.get("sniper_demoted_c_to_b", False)),
         "sniperDemotedBToA": bool(cba.get("sniper_demoted_b_to_a", False)),
         "sniperDemotionCode": cba.get("sniper_demotion_code", ""),
         "sniperDemotionReasonFa": cba.get("sniper_demotion_reason_fa", ""),
@@ -772,6 +785,22 @@ def _build_projected_session_rec(
             "open_gap_atr": 0.0,
         }
     )
+    prior_185 = latest_rec.get("_prior_bars_185")
+    if prior_185:
+        tail_completed = list(prior_185)[-184:] + [
+            (
+                str(latest_rec["date"]),
+                float(latest_rec["today_open"]),
+                float(prev_h),
+                float(prev_l),
+                float(prev_c),
+                float(latest_rec.get("volume", 1.0)),
+                float(latest_rec.get("_completed_atr_i", atr)),
+            )
+        ]
+        sd_fut, vp_fut = extract_causal_sd_and_vp_from_tail_window(tail_completed, roll_open)
+        nxt["sd_zones"] = sd_fut
+        nxt["vp_tpo"] = vp_fut
     return nxt
 
 
@@ -1235,10 +1264,16 @@ def run_full_pipeline(force_refresh_market: bool = False) -> dict[str, Any]:
         with open(v521_path, encoding="utf-8") as f:
             v521_splits = json.load(f).get("splits")
 
+    v531_splits = None
+    v531_path = os.path.join(DATA_DIR, "v531_backtest_summary.json")
+    if os.path.exists(v531_path):
+        with open(v531_path, encoding="utf-8") as f:
+            v531_splits = json.load(f).get("splits")
+
     summary_export = {
         "service": "XAUUSD-FUSION-SIGNAL",
         "version": PIPELINE_VERSION,
-        "versionTag": "v5.3.1",
+        "versionTag": "v5.3.2",
         "lastUpdatedUtc": now_iso,
         "latestBarDate": latest_rec["date"],
         "locked_anchor": winner_run["anchor_key"],
@@ -1279,7 +1314,9 @@ def run_full_pipeline(force_refresh_market: bool = False) -> dict[str, Any]:
             "v50": v50_splits,
             "v51": v51_splits,
             "v521": v521_splits,
-            "v530": winner_run["splits"],
+            "v530": v531_splits or winner_run["splits"],
+            "v531": v531_splits,
+            "v532": winner_run["splits"],
         },
     }
     with open(os.path.join(DATA_DIR, "xauusd_backtest_summary.json"), "w", encoding="utf-8") as f:

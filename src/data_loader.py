@@ -22,7 +22,11 @@ import numpy as np
 import pandas as pd
 import requests
 
-from src.xauusd_config import split_label
+from src.xauusd_config import (
+    extract_causal_sd_zones_at_index,
+    extract_causal_vp_tpo_at_index,
+    split_label,
+)
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -422,74 +426,104 @@ def build_zero_leakage_daily_records(df_daily: pd.DataFrame, df_sess: pd.DataFra
 
         sess = sess_map.get(d_iso, {})
 
+        # v5.3.2 Strictly Causal (< T_0) 2v2 Supply/Demand Zones & 1D/5D/20D TPO/Volume Profile:
+        if d_iso >= "2012-01-01":
+            sd_zones = extract_causal_sd_zones_at_index(
+                dates, opens, highs, lows, closes, atr_comp, is_sw_lo_r2, is_sw_hi_r2, i, today_open
+            )
+            vp_tpo = extract_causal_vp_tpo_at_index(dates, opens, highs, lows, closes, volumes, i)
+        else:
+            sd_zones = None
+            vp_tpo = None
+
+        prior_bars_185 = None
+        if i == n - 1:
+            t_start = max(0, i - 184)
+            prior_bars_185 = [
+                (
+                    str(dates[k]),
+                    float(opens[k]),
+                    float(highs[k]),
+                    float(lows[k]),
+                    float(closes[k]),
+                    float(volumes[k]),
+                    float(atr_comp[k]),
+                )
+                for k in range(t_start, i)
+            ]
+
         # Target outcome (STRICTLY NEVER READ BY ANY FEATURE ENGINE!)
         candle_move = today_close - today_open
         actual_dir = "XAU" if candle_move > 0 else ("USD" if candle_move < 0 else "FLAT")
         is_noise_flat = abs(candle_move) <= max(1.00, 0.15 * atr14)
 
-        records.append(
-            {
-                "idx": i,
-                "date": d_iso,
-                "weekday": weekday,
-                "weekday_up": weekday.upper(),
-                "split": splits[i],
-                # Known at T_0:
-                "today_open": today_open,
-                "prev_open": prev_open,
-                "pdh": pdh,
-                "pdl": pdl,
-                "prev_close": pdc,
-                "prev2_high": float(highs[i - 2]),
-                "prev2_low": float(lows[i - 2]),
-                "atr14": atr14,
-                "ema10": ema10,
-                "ema20": ema20,
-                "ema50": ema50,
-                "sma100": sma100,
-                "ema20_slope": ema20_slope,
-                "rolling_20d_ret": rolling_20d_ret,
-                "macro_trend_regime": macro_trend_regime,
-                "pwl": pwl,
-                "pwh": pwh,
-                "low_10d": low_10d,
-                "high_10d": high_10d,
-                "low_20d": low_20d,
-                "high_20d": high_20d,
-                "low_60d": low_60d,
-                "high_60d": high_60d,
-                "prev_month_low": float(pm_low),
-                "prev_month_high": float(pm_high),
-                "swing_lows": sw_lows,
-                "swing_highs": sw_highs,
-                "dxy_open": dxy_open,
-                "dxy_prev_close": dxy_prev_close,
-                "dxy_prev_ret": (dxy_prev_close - dxy_prev2_close) / max(1.0, dxy_prev2_close),
-                "dxy_ret_5d": (dxy_prev_close - dxy_prev6_close) / max(1.0, dxy_prev6_close),
-                "dxy_ema20": dxy_ema20,
-                "prev_ibs": prev_ibs,
-                "prev_ret_1": prev_ret_1,
-                "prev_ret_3": prev_ret_3,
-                "prev_ret_5": prev_ret_5,
-                "open_gap_atr": open_gap_atr,
-                # Verified intraday session opens (2025-2026) when available:
-                "open_1800_ny": sess.get("open_1800_ny", np.nan),
-                "open_0800_london": sess.get("open_0800_london", np.nan),
-                "open_0820_ny": sess.get("open_0820_ny", np.nan),
-                "close_1700_ny": sess.get("close_1700_ny", np.nan),
-                "ts_1800_ny": sess.get("ts_1800_ny", ""),
-                "ts_0800_london": sess.get("ts_0800_london", ""),
-                "ts_0820_ny": sess.get("ts_0820_ny", ""),
-                # Post-close ground truth (strictly isolated for evaluation & past-only twin archive):
-                "_target_high": today_high,
-                "_target_low": today_low,
-                "_target_close": today_close,
-                "_target_move": candle_move,
-                "_target_dir": actual_dir,
-                "_is_noise_flat": bool(is_noise_flat),
-                "volume": float(volumes[i]),
-            }
-        )
+        rec_dict: dict[str, Any] = {
+            "idx": i,
+            "date": d_iso,
+            "weekday": weekday,
+            "weekday_up": weekday.upper(),
+            "split": splits[i],
+            # Known at T_0:
+            "today_open": today_open,
+            "prev_open": prev_open,
+            "pdh": pdh,
+            "pdl": pdl,
+            "prev_close": pdc,
+            "prev2_high": float(highs[i - 2]),
+            "prev2_low": float(lows[i - 2]),
+            "atr14": atr14,
+            "ema10": ema10,
+            "ema20": ema20,
+            "ema50": ema50,
+            "sma100": sma100,
+            "ema20_slope": ema20_slope,
+            "rolling_20d_ret": rolling_20d_ret,
+            "macro_trend_regime": macro_trend_regime,
+            "pwl": pwl,
+            "pwh": pwh,
+            "low_10d": low_10d,
+            "high_10d": high_10d,
+            "low_20d": low_20d,
+            "high_20d": high_20d,
+            "low_60d": low_60d,
+            "high_60d": high_60d,
+            "prev_month_low": float(pm_low),
+            "prev_month_high": float(pm_high),
+            "swing_lows": sw_lows,
+            "swing_highs": sw_highs,
+            "sd_zones": sd_zones,
+            "vp_tpo": vp_tpo,
+            "dxy_open": dxy_open,
+            "dxy_prev_close": dxy_prev_close,
+            "dxy_prev_ret": (dxy_prev_close - dxy_prev2_close) / max(1.0, dxy_prev2_close),
+            "dxy_ret_5d": (dxy_prev_close - dxy_prev6_close) / max(1.0, dxy_prev6_close),
+            "dxy_ema20": dxy_ema20,
+            "prev_ibs": prev_ibs,
+            "prev_ret_1": prev_ret_1,
+            "prev_ret_3": prev_ret_3,
+            "prev_ret_5": prev_ret_5,
+            "open_gap_atr": open_gap_atr,
+            # Verified intraday session opens (2025-2026) when available:
+            "open_1800_ny": sess.get("open_1800_ny", np.nan),
+            "open_0800_london": sess.get("open_0800_london", np.nan),
+            "open_0820_ny": sess.get("open_0820_ny", np.nan),
+            "close_1700_ny": sess.get("close_1700_ny", np.nan),
+            "ts_1800_ny": sess.get("ts_1800_ny", ""),
+            "ts_0800_london": sess.get("ts_0800_london", ""),
+            "ts_0820_ny": sess.get("ts_0820_ny", ""),
+            # Post-close ground truth (strictly isolated for evaluation & past-only twin archive):
+            "_target_high": today_high,
+            "_target_low": today_low,
+            "_target_close": today_close,
+            "_target_move": candle_move,
+            "_target_dir": actual_dir,
+            "_is_noise_flat": bool(is_noise_flat),
+            "volume": float(volumes[i]),
+        }
+        if prior_bars_185 is not None:
+            rec_dict["_prior_bars_185"] = prior_bars_185
+            rec_dict["_completed_atr_i"] = float(atr_comp[i])
+        records.append(rec_dict)
 
     assert leakage_violations == 0, f"Detected {leakage_violations} date ordering violations!"
     return records

@@ -359,14 +359,14 @@ def evaluate_price_free_future_session(
             else:
                 live_checks.append("تأیید Tier B در 18:00 ET: راستر ۸×۸ هم‌سو (zb >= +0.10) یا هم‌جهت روند کلان")
             live_checks.append(
-                "اسنایپر S2R2-Raml در 18:00 ET: محاسبه deg_s2r2 روی کانال زنده [S2,R2] (در صورت تضاد OPPOSE، تنزل Tier B→A و ضریب حجم 0.65x؛ در صورت هم‌فازی AGREE، ضریب حجم 1.30x)"
+                "اسنایپر گیت ۲ در 18:00 ET: در صورت تضاد S2R2 یا (تساوی S2R2 و تضاد TPO 2×1D+20D)، تنزل Tier B→A (0.52x)؛ در هم‌فازی S2R2 ضریب 1.30x"
             )
         elif margin == 1:
             live_checks.append("حاشیه ۱ رأی: نیازمند تأیید مرکب راستر ۸×۸ (comp_ab >= +0.18) و عدم فشردگی S/R (V5)")
 
         if pf_is_c:
             live_checks.append(
-                "ضریب حجم S2R2-Raml در 18:00 ET: روی کانال زنده [S2,R2] ضریب 1.30x (هم‌فاز) / 1.00x (مساوی) / 0.65x (تضاد) اعمال می‌شود"
+                "اسنایپر گیت ۱ در 18:00 ET: در صورت تضاد هم‌زمان S2R2 و زون عرضه/تقاضای ۲×۲ (Fresh+Major)، تنزل Tier C→B (0.65x)"
             )
 
         if not (all3_strong or deep_rev):
@@ -439,7 +439,7 @@ def generate_signal_calendar_range(
     archive_full: HistoricalTwinArchive,
     latest_rec: dict[str, Any],
     frozen_cfg: FrozenGoldCbaConfig,
-    version: str = "5.3.1",
+    version: str = "5.3.2",
 ) -> dict[str, Any]:
     """
     Generate the complete weekday signal calendar from `start_date_iso` through `end_date_iso`,
@@ -513,12 +513,15 @@ def generate_signal_calendar_range(
                     "kellyMultiplier": by_dt_card["kellyMultiplier"],
                     "ramlS2R2Confluence": by_dt_card.get("ramlS2R2Confluence", "TIE"),
                     "ramlS2R2Deg": by_dt_card.get("ramlS2R2Deg"),
+                    "ramlSdConfluence": by_dt_card.get("ramlSdConfluence", "TIE"),
+                    "ramlTpoConfluence": by_dt_card.get("ramlTpoConfluence", "TIE"),
                     "ramlXauFigureFa": rs2.get("xauTeam", {}).get("figureFa", ""),
                     "ramlXauScore": rs2.get("xauTeam", {}).get("score", 0),
                     "ramlUsdFigureFa": rs2.get("usdTeam", {}).get("figureFa", ""),
                     "ramlUsdScore": rs2.get("usdTeam", {}).get("score", 0),
                     "purePoleConfluence": pp_prev.get("confluence", "TIE"),
                     "purePoleSuggestedMult": pp_prev.get("confluenceMultiplier", 1.0),
+                    "sniperDemotedCToB": bool(by_dt_card.get("sniperDemotedCToB", False)),
                     "sniperDemotedBToA": bool(by_dt_card.get("sniperDemotedBToA", False)),
                     "sniperDemotionCode": by_dt_card.get("sniperDemotionCode", ""),
                     "ramlSummaryFa": rs2.get("summaryFa", ""),
@@ -543,7 +546,7 @@ def generate_signal_calendar_range(
                     "eleP": s12["ELEP_FAWE"],
                     "priceFreeVetoes": [v for v in by_dt_card["vetoReasons"] if v in ("V1_TIE_5050_NOISE", "V2_TRAP_100", "V4_DECAN_00_CONFLICT")],
                     "livePriceVetoes": [v for v in by_dt_card["vetoReasons"] if v not in ("V1_TIE_5050_NOISE", "V2_TRAP_100", "V4_DECAN_00_CONFLICT")],
-                    "livePriceStatusFa": "✓ سشن منقضی‌شده — قیمت واقعی، کانال [S2,R2] و لایه اسنایپر S2R2-Raml قطعی ثبت شد",
+                    "livePriceStatusFa": "✓ سشن منقضی‌شده — قیمت واقعی، کانال [S2,R2] و گیت‌های دوگانه SD + TPO قطعی ثبت شد",
                     "spotProjectedTier": by_dt_card["tier"],
                     "spotProjectedAction": by_dt_card["direction"],
                     "hasTier1Event": bool(mev.get("hasTier1Event", False)),
@@ -636,16 +639,19 @@ def generate_signal_calendar_range(
                     "kellyMultiplier": eff_kelly,
                     "ramlS2R2Confluence": "PENDING_1800_OPEN",
                     "ramlS2R2Deg": None,
+                    "ramlSdConfluence": "PENDING_1800_OPEN",
+                    "ramlTpoConfluence": "PENDING_1800_OPEN",
                     "ramlXauFigureFa": pp_raml["xauTeam"]["figureFa"],
                     "ramlXauScore": pp_raml["xauTeam"]["score"],
                     "ramlUsdFigureFa": pp_raml["usdTeam"]["figureFa"],
                     "ramlUsdScore": pp_raml["usdTeam"]["score"],
                     "purePoleConfluence": pp_raml["confluence"],
                     "purePoleSuggestedMult": pp_raml["confluenceMultiplier"],
+                    "sniperDemotedCToB": False,
                     "sniperDemotedBToA": False,
                     "sniperDemotionCode": "",
                     "ramlSummaryFa": (
-                        f"{pp_raml['summaryFa']} • در لحظه بازگشایی 18:00 ET لایه S2R2-Raml زنده روی کانال [S2,R2] اعمال می‌شود"
+                        f"{pp_raml['summaryFa']} • در لحظه بازگشایی 18:00 ET لایه‌های S2R2 + SD 2v2 + TPO 2v2 اعمال می‌شوند"
                     ),
                     "polarityFlipped": bool(pf["pf_polarity_flipped"]),
                     "polarityFlipCode": pf["pf_polarity_flip_code"],
@@ -676,6 +682,8 @@ def generate_signal_calendar_range(
                     "spotProjectedTier": spot_card["tier"],
                     "spotProjectedAction": spot_card["direction"],
                     "spotProjectedRamlConfluence": spot_card.get("ramlS2R2Confluence", "TIE"),
+                    "spotProjectedSdConfluence": spot_card.get("ramlSdConfluence", "TIE"),
+                    "spotProjectedTpoConfluence": spot_card.get("ramlTpoConfluence", "TIE"),
                     "hasTier1Event": bool(mev.get("hasTier1Event", False)),
                     "eventCode": mev.get("eventCode", "NONE"),
                     "eventNameFa": mev.get("eventNameFa", ""),
@@ -725,7 +733,7 @@ def generate_signal_calendar_range(
         shield_cnt = sum(1 for r in tradable if r["ramlShieldBlockedM2"])
         pp_agree_cnt = sum(1 for r in active_a if r.get("purePoleConfluence") == "AGREE")
         pp_oppose_cnt = sum(1 for r in active_a if r.get("purePoleConfluence") == "OPPOSE")
-        demoted_cnt = sum(1 for r in active_a if r.get("sniperDemotedBToA"))
+        demoted_cnt = sum(1 for r in active_a if r.get("sniperDemotedBToA") or r.get("sniperDemotedCToB"))
         settled_act = [r for r in active_a if r["isSettled"] and r["actualDir"] in ("XAU", "USD")]
         settled_dw = sum(1 for r in settled_act if r["dailyTargetWin"])
         settled_ew = sum(1 for r in settled_act if r["execWin"])
@@ -774,10 +782,10 @@ def generate_signal_calendar_range(
         "referenceSpotUsd": ref_spot,
         "referenceAtr14Usd": round(ref_atr14, 2),
         "ramlMethodologyNoteFa": (
-            "در سشن‌های تسویه‌شده (<= آخرین کندل بسته)، درجه نسبی deg_s2r2 روی کانال واقعی [S2, R2] در 18:00 ET محاسبه شده "
-            "و قانون اسنایپر Tier B→A (B_DEMOTED_TO_A_RAML_OPPOSE) و ضریب حجم Quarter-Kelly (1.30x هم‌فاز / 1.00x مساوی / 0.65x تضاد) قطعی است. "
-            "برای روزهای آینده که هنوز Open و کانال [S2, R2] لحظه‌ای شکل نگرفته، پیش‌نمایش ۱۰۰٪ مستقل از قیمت قطب خالص "
-            "(N0_PURE_POLE :: V82_V3_QUALITY) گزارش شده و در رأس ساعت 18:00 ET لایه S2R2 زنده روی کانال واقعی اعمال می‌گردد."
+            "در سشن‌های تسویه‌شده (<= آخرین کندل بسته)، معماری مکمل متعامد v5.3.2 شامل رمل کانال [S2, R2]، "
+            "گیت اول اسنایپر شکست Tier C→B (C_DEMOTED_TO_B_SD_DUAL_OPPOSE با SD_L1) و گیت دوم اسنایپر تعادل Tier B→A "
+            "(B_DEMOTED_TO_A_TPO_TIE_OPPOSE با TPO 2×1D+20D) در رأس 18:00 ET اعمال شده است. "
+            "برای روزهای آینده پیش از بازگشایی 18:00 ET، پیش‌نمایش ۱۰۰٪ مستقل از قیمت قطب خالص گزارش می‌شود."
         ),
         "rangeStart": start_date_iso,
         "rangeEnd": end_date_iso,
@@ -803,9 +811,13 @@ def generate_signal_calendar_range(
         "winProbPct",
         "kellyMultiplier",
         "ramlS2R2Confluence",
+        "ramlSdConfluence",
+        "ramlTpoConfluence",
         "purePoleConfluence",
         "ramlSuggestedMult",
+        "sniperDemotedCToB",
         "sniperDemotedBToA",
+        "sniperDemotionCode",
         "ramlXauFigureFa",
         "ramlXauScore",
         "ramlUsdFigureFa",

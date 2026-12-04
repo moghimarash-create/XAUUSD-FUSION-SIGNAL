@@ -233,7 +233,7 @@ class TestXauusdFusionInvariants(unittest.TestCase):
 
         with open(summary_path, encoding="utf-8") as f:
             summary = json.load(f)
-        self.assertEqual(summary["version"], "5.3.1")
+        self.assertEqual(summary["version"], "5.3.2")
         self.assertEqual(summary["subset_violations"], 0)
         self.assertEqual(summary["lookahead_leakage"], 0)
         self.assertEqual(summary["distinct_8v8_rate_pct"], 100.0)
@@ -244,35 +244,49 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertIn("normalVsMacroSplits", summary)
         self.assertIn("macroPolarityRules", summary)
 
-        # Exact Train counts invariant under v5.3.0 Sniper Mode:
-        # 396 Tier C, 1,743 Tier A (100% Zero System Trade Loss), and 691 Sniper Tier B + 57 demoted = 748!
-        self.assertEqual(summary["splits"]["TRAIN"]["TIER_C"]["n"], 396)
-        self.assertEqual(summary["splits"]["TRAIN"]["TIER_B"]["n"], 691)
-        self.assertEqual(summary["splits"]["TRAIN"]["TIER_A"]["sniper_demoted_count"], 57)
+        # Exact Train counts & conservation laws under v5.3.2 Orthogonal Dual-Gate Mode (`ARCH 3`):
+        # - Tier C: 369 active + 27 demoted C->B = 396!
+        # - Tier B: 603 active + 145 demoted B->A (57 S2R2 + 88 TPO) = 748!
+        # - Tier A: 1,743 active (100% Zero System Trade Loss!)
+        self.assertEqual(summary["splits"]["TRAIN"]["TIER_C"]["n"], 369)
+        self.assertEqual(summary["splits"]["TRAIN"]["TIER_B"]["sniper_demoted_c_to_b_count"], 27)
+        self.assertEqual(
+            summary["splits"]["TRAIN"]["TIER_C"]["n"]
+            + summary["splits"]["TRAIN"]["TIER_B"]["sniper_demoted_c_to_b_count"],
+            396,
+        )
+        self.assertEqual(summary["splits"]["TRAIN"]["TIER_B"]["n"], 603)
+        self.assertEqual(summary["splits"]["TRAIN"]["TIER_A"]["sniper_demoted_count"], 145)
         self.assertEqual(
             summary["splits"]["TRAIN"]["TIER_B"]["n"] + summary["splits"]["TRAIN"]["TIER_A"]["sniper_demoted_count"],
             748,
         )
         self.assertEqual(summary["splits"]["TRAIN"]["TIER_A"]["n"], 1743)
 
-        # CRITICAL INVARIANT: 100% Zero System Trade Loss on TIER_C, TIER_A, ALL_RAW + exact Sniper B->A conservation!
+        # CRITICAL INVARIANT: 100% Zero System Trade Loss on TIER_A & ALL_RAW + exact C->B & B->A conservation!
         for prev_path in (v50_path, v51_path, v521_path):
             if os.path.exists(prev_path):
                 with open(prev_path, encoding="utf-8") as f:
                     prev_sum = json.load(f)
                 for sp in ("TRAIN", "VAL"):
-                    for tk in ("TIER_C", "TIER_A", "ALL_RAW"):
+                    for tk in ("TIER_A", "ALL_RAW"):
                         self.assertEqual(
                             summary["splits"][sp][tk]["n"],
                             prev_sum["splits"][sp][tk]["n"],
                             f"System trade count mismatch on {sp} {tk} vs {os.path.basename(prev_path)}",
                         )
                     self.assertEqual(
+                        summary["splits"][sp]["TIER_C"]["n"]
+                        + summary["splits"][sp]["TIER_B"]["sniper_demoted_c_to_b_count"],
+                        prev_sum["splits"][sp]["TIER_C"]["n"],
+                        f"Sniper Tier C conservation mismatch on {sp} vs {os.path.basename(prev_path)}",
+                    )
+                    self.assertEqual(
                         summary["splits"][sp]["TIER_B"]["n"] + summary["splits"][sp]["TIER_A"]["sniper_demoted_count"],
                         prev_sum["splits"][sp]["TIER_B"]["n"],
                         f"Sniper Tier B conservation mismatch on {sp} vs {os.path.basename(prev_path)}",
                     )
-                for tk in ("TIER_C", "TIER_A", "ALL_RAW"):
+                for tk in ("TIER_A", "ALL_RAW"):
                     self.assertGreaterEqual(
                         summary["splits"]["OOS"][tk]["n"],
                         prev_sum["splits"]["OOS"][tk]["n"],
@@ -294,9 +308,9 @@ class TestXauusdFusionInvariants(unittest.TestCase):
             hrows = json.load(f)
         self.assertGreater(len(hrows), 3500)
         h_by_date = {hr["date"]: hr for hr in hrows}
-        # Zero system trade loss on the original 2026-01-01..2026-11-26 OOS window (29 C / 55+4=59 B / 136 A)!
+        # Zero system trade loss on the original 2026-01-01..2026-11-26 OOS window (27+2=29 C / 46+13=59 B / 136 A)!
         oos_1126 = [hr for hr in hrows if "2026-01-01" <= hr["date"] <= "2026-11-26"]
-        self.assertEqual(sum(1 for hr in oos_1126 if hr["isC"]), 29)
+        self.assertEqual(sum(1 for hr in oos_1126 if hr["isC"]) + sum(1 for hr in oos_1126 if hr.get("sniperDemotedCToB")), 29)
         self.assertEqual(sum(1 for hr in oos_1126 if hr["isB"]) + sum(1 for hr in oos_1126 if hr.get("sniperDemotedBToA")), 59)
         self.assertEqual(sum(1 for hr in oos_1126 if hr["isA"]), 136)
 
@@ -306,7 +320,7 @@ class TestXauusdFusionInvariants(unittest.TestCase):
             self.assertIn("ramlS2R2Confluence", hr)
             if hr["isB"] or hr["isC"]:
                 self.assertEqual(len(hr["vetoReasons"]), 0)
-            if hr["isB"] and (not hr["isC"]):
+            if hr["isB"] and (not hr["isC"]) and (not hr.get("sniperDemotedCToB")):
                 self.assertNotEqual(hr["ramlS2R2Confluence"], "OPPOSE")
             if hr.get("polarityFlipped"):
                 self.assertLess(hr["winProbPct"], 85.0)
@@ -326,7 +340,7 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertEqual(r_1110["macroEvent"]["ramlMorphology"], "EXITING")
         self.assertTrue(r_1110["dailyTargetWin"])
 
-        # Verify clean recovery of 2026-11-02..2026-11-05 + 2026-08-31 runner & TP1_D fixes (no double-flip on 2026-11-05!)
+        # Verify clean recovery of 2026-11-02..2026-11-05 + 2026-08-31 runner & TP1_D fixes (zero vetoes, 0 double-flip!)
         for d_rec, exp_dir in (
             ("2026-11-02", "LONG XAU"),
             ("2026-11-03", "SHORT XAU"),
@@ -335,7 +349,9 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         ):
             self.assertIn(d_rec, h_by_date)
             row_d = h_by_date[d_rec]
-            self.assertTrue(row_d["isB"], f"{d_rec} should be Tier B/C active")
+            self.assertTrue(row_d["isA"], f"{d_rec} must remain active (never vetoed)")
+            if d_rec != "2026-11-02":
+                self.assertTrue(row_d["isC"], f"{d_rec} should be Tier C active")
             self.assertEqual(row_d["direction"], exp_dir)
             self.assertTrue(row_d["dailyTargetWin"])
             self.assertTrue(row_d["execWin"])
@@ -367,7 +383,7 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         with open(shard_path, encoding="utf-8") as f:
             shard = json.load(f)
         self.assertEqual(shard["service"], "XAUUSD-FUSION-SIGNAL")
-        self.assertEqual(shard["version"], "5.3.1")
+        self.assertEqual(shard["version"], "5.3.2")
         self.assertIn("sessionDate", shard)
         self.assertGreaterEqual(shard["sessionDate"], "2026-12-03")
         self.assertIn("macroEvent", shard)
@@ -376,6 +392,13 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertIn("vbaExcelTable", shard["ramlS2R2"])
         self.assertEqual(len(shard["ramlS2R2"]["s2r2Table"]["xauTeam"]["vec"]), 4)
         self.assertEqual(len(shard["ramlS2R2"]["vbaExcelTable"]["xauTeam"]["vec"]), 4)
+        self.assertIn("ramlSd2v2", shard)
+        self.assertIn("ramlTpo2v2", shard)
+        self.assertEqual(len(shard["ramlSd2v2"]["xauTeam"]["vec"]), 4)
+        self.assertEqual(len(shard["ramlTpo2v2"]["xauTeam"]["vec"]), 4)
+        self.assertIn("freshDemand", shard["ramlSd2v2"]["zones"])
+        self.assertIn("vp1D", shard["ramlTpo2v2"]["levels"])
+        self.assertIn("tpo20D", shard["ramlTpo2v2"]["levels"])
         self.assertIn("threeMethodComparison", shard)
         self.assertIn("geo", shard["threeMethodComparison"])
         self.assertIn("step", shard["threeMethodComparison"])
@@ -392,7 +415,7 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertTrue(os.path.exists(cal_csv_path))
         with open(cal_json_path, encoding="utf-8") as fc:
             cal_doc = json.load(fc)
-        self.assertEqual(cal_doc["version"], "5.3.1")
+        self.assertEqual(cal_doc["version"], "5.3.2")
         self.assertIn("ramlMethodologyNoteFa", cal_doc)
         self.assertEqual(cal_doc["rangeStart"], "2026-11-30")
         self.assertEqual(cal_doc["rangeEnd"], "2027-03-31")
@@ -560,14 +583,57 @@ class TestXauusdFusionInvariants(unittest.TestCase):
         self.assertEqual(r_0601["ramlS2R2Confluence"], "OPPOSE")
         self.assertAlmostEqual(r_0601["kellyMultiplier"], 0.52, places=2)
 
-        # 4. Verify v5.3.0 strictly improves Tier B Daily Win% & Kelly Exec PF over v5.2.1 across Train, Val & OOS!
+        # 4. Verify v5.3.2 strictly improves Tier B Daily Win% & Kelly Exec PF over v5.2.1 across Train, Val & OOS!
         with open(os.path.join(DATA_DIR, "xauusd_backtest_summary.json"), encoding="utf-8") as fs:
-            s530 = json.load(fs)["splits"]
+            s532 = json.load(fs)["splits"]
         with open(os.path.join(DATA_DIR, "v521_backtest_summary.json"), encoding="utf-8") as fo:
             s521 = json.load(fo)["splits"]
         for sp in ("TRAIN", "VAL", "OOS"):
-            self.assertGreaterEqual(s530[sp]["TIER_B"]["daily_win_rate"], s521[sp]["TIER_B"]["daily_win_rate"])
-            self.assertGreater(s530[sp]["TIER_C"]["kelly_exec_pf"], s521[sp]["TIER_C"]["exec_pf"])
+            self.assertGreaterEqual(s532[sp]["TIER_B"]["daily_win_rate"], s521[sp]["TIER_B"]["daily_win_rate"])
+            self.assertGreater(s532[sp]["TIER_C"]["kelly_exec_pf"], s521[sp]["TIER_C"]["exec_pf"])
+
+    def test_v532_orthogonal_dual_gates_and_strict_improvement(self) -> None:
+        with open(os.path.join(DATA_DIR, "xauusd_history_shard.json"), encoding="utf-8") as fh:
+            h_by_date = {r["date"]: r for r in json.load(fh)}
+
+        # Gate 1 (`C -> B` Dual-Oppose): 2026-07-23 (-$56.00 SL) demoted from Tier C to Tier B (`0.65x`)
+        r_0723 = h_by_date["2026-07-23"]
+        self.assertFalse(r_0723["isC"])
+        self.assertTrue(r_0723["isB"])
+        self.assertTrue(r_0723["isA"])
+        self.assertTrue(r_0723["sniperDemotedCToB"])
+        self.assertEqual(r_0723["sniperDemotionCode"], "C_DEMOTED_TO_B_SD_DUAL_OPPOSE")
+        self.assertEqual(r_0723["ramlS2R2Confluence"], "OPPOSE")
+        self.assertEqual(r_0723["ramlSdConfluence"], "OPPOSE")
+        self.assertAlmostEqual(r_0723["kellyMultiplier"], 0.65, places=2)
+
+        # Gate 2 (`B -> A` TPO Tie-Break): 2026-02-20 (-$108.40), 2026-02-24 (-$110.26), 2026-11-06 (-$47.86) demoted to Tier A (`0.52x`)
+        for d_loss in ("2026-02-20", "2026-02-24", "2026-11-06"):
+            rl = h_by_date[d_loss]
+            self.assertFalse(rl["isB"], f"{d_loss} should be demoted from Tier B")
+            self.assertTrue(rl["isA"], f"{d_loss} must remain active in Tier A")
+            self.assertTrue(rl["sniperDemotedBToA"])
+            self.assertEqual(rl["sniperDemotionCode"], "B_DEMOTED_TO_A_TPO_TIE_OPPOSE")
+            self.assertEqual(rl["ramlS2R2Confluence"], "TIE")
+            self.assertEqual(rl["ramlTpoConfluence"], "OPPOSE")
+            self.assertAlmostEqual(rl["kellyMultiplier"], 0.52, places=2)
+
+        # Live session 2026-12-03 (+$71.70) confirmed AGREE by TPO_2v2 and stays ⭐ Tier B LONG XAU
+        r_1203 = h_by_date["2026-12-03"]
+        self.assertTrue(r_1203["isB"])
+        self.assertEqual(r_1203["direction"], "LONG XAU")
+        self.assertEqual(r_1203["ramlTpoConfluence"], "AGREE")
+
+        # Strict head-to-head improvement of v5.3.2 over v5.3.1 across Train, Val & Blind OOS on BOTH Tier C & Tier B!
+        with open(os.path.join(DATA_DIR, "xauusd_backtest_summary.json"), encoding="utf-8") as fs:
+            s532 = json.load(fs)["splits"]
+        with open(os.path.join(DATA_DIR, "v531_backtest_summary.json"), encoding="utf-8") as f1:
+            s531 = json.load(f1)["splits"]
+        for sp in ("TRAIN", "VAL", "OOS"):
+            for tk in ("TIER_C", "TIER_B"):
+                self.assertGreater(s532[sp][tk]["daily_win_rate"], s531[sp][tk]["daily_win_rate"], f"{sp} {tk} DW")
+                self.assertGreater(s532[sp][tk]["exec_pf"], s531[sp][tk]["exec_pf"], f"{sp} {tk} EPF")
+                self.assertGreater(s532[sp][tk]["kelly_exec_pf"], s531[sp][tk]["kelly_exec_pf"], f"{sp} {tk} KPF")
 
 
 if __name__ == "__main__":

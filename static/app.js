@@ -326,11 +326,33 @@
       const rs2 = card.ramlS2R2 || {};
       if (rs2 && rs2.summaryFa) {
         ramlEl.classList.remove("hidden");
-        ramlEl.textContent = card.sniperDemotedBToA
-          ? `${card.sniperDemotionReasonFa} • ${rs2.summaryFa}`
-          : `🎲 ${rs2.summaryFa}`;
+        ramlEl.textContent =
+          card.sniperDemotionCode === "B_DEMOTED_TO_A_RAML_OPPOSE"
+            ? `${card.sniperDemotionReasonFa} • ${rs2.summaryFa}`
+            : `🎲 ${rs2.summaryFa}`;
       } else {
         ramlEl.classList.add("hidden");
+      }
+    }
+
+    const v532El = $("hero-sniper-v532");
+    if (v532El) {
+      const rsd = card.ramlSd2v2 || {};
+      const rtpo = card.ramlTpo2v2 || {};
+      if (card.sniperDemotedCToB || card.sniperDemotionCode === "B_DEMOTED_TO_A_TPO_TIE_OPPOSE") {
+        v532El.classList.remove("hidden");
+        v532El.textContent = card.sniperDemotionReasonFa;
+      } else if (rsd.mode === "SD_2V2_LIVE" || rtpo.mode === "TPO_2V2_LIVE") {
+        v532El.classList.remove("hidden");
+        const sdTag = rsd.xauTeam
+          ? `عرضه/تقاضا ۲×۲: ${rsd.winnerAction} (${rsd.confluence})`
+          : `عرضه/تقاضا: ${card.ramlSdConfluence || "TIE"}`;
+        const tpoTag = rtpo.xauTeam
+          ? `حراج TPO ۲×۱D+۲۰D: ${rtpo.winnerAction} (${rtpo.confluence})`
+          : `حراج TPO: ${card.ramlTpoConfluence || "TIE"}`;
+        v532El.textContent = `🎯 گیت‌های متعامد v5.3.2 • ${sdTag} | ${tpoTag}`;
+      } else {
+        v532El.classList.add("hidden");
       }
     }
 
@@ -784,9 +806,10 @@
       `;
 
       if (verdict1) {
-        const sniperNote = card.sniperDemotedBToA
-          ? `<span class="macro-pill flip">🎯 اسنایپر فعال: تنزل Tier B → Tier A (B_DEMOTED_TO_A_RAML_OPPOSE)</span>`
-          : `<span class="macro-pill ${t1.confluence === "AGREE" ? "bias-xau" : t1.confluence === "OPPOSE" ? "bias-usd" : "calm"}">${t1.confluenceBadgeFa || t1.confluence}</span>`;
+        const sniperNote =
+          card.sniperDemotionCode === "B_DEMOTED_TO_A_RAML_OPPOSE"
+            ? `<span class="macro-pill flip">🎯 اسنایپر فعال: تنزل Tier B → Tier A (B_DEMOTED_TO_A_RAML_OPPOSE)</span>`
+            : `<span class="macro-pill ${t1.confluence === "AGREE" ? "bias-xau" : t1.confluence === "OPPOSE" ? "bias-usd" : "calm"}">${t1.confluenceBadgeFa || t1.confluence}</span>`;
         verdict1.innerHTML = `
           <div>حکم مقایسه رمل کانال <span class="ltr-num">[S2, R2]</span>: ${fmtWinnerHtml(t1.winnerAction)} <span class="ltr-num">(XAU ${xt.score >= 0 ? "+" : ""}${xt.score} vs USD ${ut.score >= 0 ? "+" : ""}${ut.score})</span></div>
           <div>وضعیت هم‌فازی با سیگنال اصلی (${card.direction}): ${sniperNote}</div>
@@ -882,6 +905,358 @@
     }
   }
 
+  function renderSdAndTpoDualBox(card) {
+    if (!card) return;
+    const sd = card.ramlSd2v2 || {};
+    const tpo = card.ramlTpo2v2 || {};
+
+    const sumArr = (a) => (a || [0, 0, 0, 0]).reduce((acc, v) => acc + Number(v || 0), 0);
+    const cellAvgCls = (val, avgVal) => (Number(val) > Number(avgVal) ? "excel-num-cell above-avg" : "excel-num-cell");
+    const fmtScoreBadge = (sc) => {
+      const n = Number(sc || 0);
+      const cls = n > 0 ? "pos" : n < 0 ? "neg" : "zero";
+      const sgn = n > 0 ? "+" : "";
+      return `<span class="geo-score-badge ${cls}">${sgn}${n}</span>`;
+    };
+    const fmtWinnerHtml = (act) => {
+      if (act === "LONG XAU") return `<strong class="pos-res ltr-num">▲ LONG XAU</strong>`;
+      if (act === "SHORT XAU") return `<strong class="neg-res ltr-num">▼ SHORT XAU</strong>`;
+      return `<strong class="ltr-num" style="color:var(--text-secondary)">⚖️ TIE (مساوی)</strong>`;
+    };
+
+    const topPills = $("sd-tpo-top-pills");
+    if (topPills) {
+      const sdCls = card.sniperDemotedCToB
+        ? "flip"
+        : sd.confluence === "AGREE"
+        ? "bias-xau"
+        : sd.confluence === "OPPOSE"
+        ? "bias-usd"
+        : "calm";
+      const tpoCls =
+        card.sniperDemotionCode === "B_DEMOTED_TO_A_TPO_TIE_OPPOSE"
+          ? "flip"
+          : tpo.confluence === "AGREE"
+          ? "bias-xau"
+          : tpo.confluence === "OPPOSE"
+          ? "bias-usd"
+          : "calm";
+      const sdP = sd.winnerAction
+        ? `<span class="macro-pill ${sdCls}">گیت ۱ (S&amp;D 2v2): ${sd.winnerAction} (${sd.confluence}${card.sniperDemotedCToB ? " • C→B 0.65x" : ""})</span>`
+        : "";
+      const tpoP = tpo.winnerAction
+        ? `<span class="macro-pill ${tpoCls}">گیت ۲ (TPO 2×1D+20D): ${tpo.winnerAction} (${tpo.confluence}${card.sniperDemotionCode === "B_DEMOTED_TO_A_TPO_TIE_OPPOSE" ? " • B→A 0.52x" : ""})</span>`
+        : "";
+      topPills.innerHTML = `${sdP}${tpoP}`;
+    }
+
+    // 1. Gate 1: 2v2 Supply & Demand (`Fresh + Major + Pole`)
+    const sdStrip = $("sd-zones-strip");
+    const sdTbody = $("tbody-raml-sd-2v2");
+    const sdVerdict = $("verdict-raml-sd-2v2");
+    const sdChip = $("sd-2v2-chip");
+    const zs = sd.zones || null;
+
+    if (sdChip) {
+      sdChip.textContent = zs
+        ? `Open=${fmtUsd(sd.entryOpen)} • ATR=${fmtUsd(sd.atr14)} • کانال زون=[${fmtUsd(zs.freshDemand.proximal)}, ${fmtUsd(zs.freshSupply.proximal)}]`
+        : "در انتظار بازگشایی 18:00 ET";
+    }
+
+    if (sdStrip) {
+      if (zs) {
+        const zItems = [
+          ["demand", "🟢 تقاضای تازه طلا (Fresh Demand)", zs.freshDemand],
+          ["demand", "🟢 تقاضای ماژور طلا (Major Demand)", zs.majorDemand],
+          ["supply", "🔴 عرضه تازه دلار (Fresh Supply)", zs.freshSupply],
+          ["supply", "🔴 عرضه ماژور دلار (Major Supply)", zs.majorSupply],
+        ];
+        sdStrip.innerHTML = zItems
+          .map(
+            ([kind, title, z]) => `
+              <div class="v532-zone-card ${kind}">
+                <div class="v532-zc-top">
+                  <span>${title}</span>
+                  <span class="ltr-num">${z.virgin ? "✨ Virgin" : "✓ Intact"}</span>
+                </div>
+                <div class="v532-zc-price">Prox ${fmtUsd(z.proximal)} / Dist ${fmtUsd(z.distal)}</div>
+                <div class="v532-zc-meta">
+                  <span class="ltr-num">${z.date} (${z.impulse_atr} ATR)</span>
+                  <span class="ltr-num">deg=${z.siDeg}° (D${z.decan})</span>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+      } else {
+        sdStrip.innerHTML = "";
+      }
+    }
+
+    if (sdTbody && sd.xauTeam && sd.usdTeam) {
+      const xp = sd.xauPoleVec || [0, 0, 0, 0];
+      const up = sd.usdPoleVec || [0, 0, 0, 0];
+      const xt = sd.xauTeam;
+      const ut = sd.usdTeam;
+      const fd = (zs && zs.freshDemand) || { proximal: null, siDeg: "--", zodiacLabel: "--", vec: [0, 0, 0, 0] };
+      const md = (zs && zs.majorDemand) || { proximal: null, siDeg: "--", zodiacLabel: "--", vec: [0, 0, 0, 0] };
+      const fs = (zs && zs.freshSupply) || { proximal: null, siDeg: "--", zodiacLabel: "--", vec: [0, 0, 0, 0] };
+      const ms = (zs && zs.majorSupply) || { proximal: null, siDeg: "--", zodiacLabel: "--", vec: [0, 0, 0, 0] };
+
+      sdTbody.innerHTML = `
+        <tr class="comp-row">
+          <td>ردیف ۱: قطب پایه طلا (<span class="ltr-num">HOME XAU 77° + f=${sd.fHelper}</span>)</td>
+          <td class="excel-num-cell">${xp[0]}</td>
+          <td class="excel-num-cell">${xp[1]}</td>
+          <td class="excel-num-cell">${xp[2]}</td>
+          <td class="excel-num-cell">${xp[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(xp)}</td>
+          <td class="ltr-num">—</td>
+          <td>قطب ذاتی طلا</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۲: بازیکن ۱ طلا — تقاضای تازه (<span class="ltr-num">Fresh=${fmtUsd(fd.proximal)} • ${fd.siDeg}° ${fd.zodiacLabel}</span>)</td>
+          <td class="excel-num-cell">${fd.vec[0]}</td>
+          <td class="excel-num-cell">${fd.vec[1]}</td>
+          <td class="excel-num-cell">${fd.vec[2]}</td>
+          <td class="excel-num-cell">${fd.vec[3]}</td>
+          <td class="ltr-num">1x • Σ = ${sumArr(fd.vec)}</td>
+          <td class="ltr-num">—</td>
+          <td>تقاضای تاکتیکی</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۳: بازیکن ۲ طلا — تقاضای ماژور (<span class="ltr-num">Major=${fmtUsd(md.proximal)} • ${md.siDeg}° ${md.zodiacLabel}</span>)</td>
+          <td class="excel-num-cell">${md.vec[0]}</td>
+          <td class="excel-num-cell">${md.vec[1]}</td>
+          <td class="excel-num-cell">${md.vec[2]}</td>
+          <td class="excel-num-cell">${md.vec[3]}</td>
+          <td class="ltr-num">1x • Σ = ${sumArr(md.vec)}</td>
+          <td class="ltr-num">—</td>
+          <td>تقاضای ساختاری</td>
+        </tr>
+        <tr class="sum-xau-row">
+          <td>🟢 ردیف ۴: <strong>تیم طلا = قطب 77° + تقاضای تازه + ماژور</strong></td>
+          <td class="${cellAvgCls(xt.vec[0], xt.avg)}">${xt.vec[0]}</td>
+          <td class="${cellAvgCls(xt.vec[1], xt.avg)}">${xt.vec[1]}</td>
+          <td class="${cellAvgCls(xt.vec[2], xt.avg)}">${xt.vec[2]}</td>
+          <td class="${cellAvgCls(xt.vec[3], xt.avg)}">${xt.vec[3]}</td>
+          <td class="ltr-num">Σ=${xt.sum4 ?? sumArr(xt.vec)} • avg=${Number(xt.avg || 0).toFixed(2)} → (${(xt.cmpBits || []).join(",")})</td>
+          <td><span class="raml-bit-pill">${xt.bitCode} • ${xt.dots}</span></td>
+          <td>${fmtScoreBadge(xt.score)} <strong>${xt.figureFa}</strong></td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۵: قطب پایه دلار (<span class="ltr-num">AWAY USD 70° + f=${sd.fHelper}</span>)</td>
+          <td class="excel-num-cell">${up[0]}</td>
+          <td class="excel-num-cell">${up[1]}</td>
+          <td class="excel-num-cell">${up[2]}</td>
+          <td class="excel-num-cell">${up[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(up)}</td>
+          <td class="ltr-num">—</td>
+          <td>قطب ذاتی دلار</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۶: بازیکن ۱ دلار — عرضه تازه (<span class="ltr-num">Fresh=${fmtUsd(fs.proximal)} • ${fs.siDeg}° ${fs.zodiacLabel}</span>)</td>
+          <td class="excel-num-cell">${fs.vec[0]}</td>
+          <td class="excel-num-cell">${fs.vec[1]}</td>
+          <td class="excel-num-cell">${fs.vec[2]}</td>
+          <td class="excel-num-cell">${fs.vec[3]}</td>
+          <td class="ltr-num">1x • Σ = ${sumArr(fs.vec)}</td>
+          <td class="ltr-num">—</td>
+          <td>عرضه تاکتیکی</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۷: بازیکن ۲ دلار — عرضه ماژور (<span class="ltr-num">Major=${fmtUsd(ms.proximal)} • ${ms.siDeg}° ${ms.zodiacLabel}</span>)</td>
+          <td class="excel-num-cell">${ms.vec[0]}</td>
+          <td class="excel-num-cell">${ms.vec[1]}</td>
+          <td class="excel-num-cell">${ms.vec[2]}</td>
+          <td class="excel-num-cell">${ms.vec[3]}</td>
+          <td class="ltr-num">1x • Σ = ${sumArr(ms.vec)}</td>
+          <td class="ltr-num">—</td>
+          <td>عرضه ساختاری</td>
+        </tr>
+        <tr class="sum-usd-row">
+          <td>🔴 ردیف ۸: <strong>تیم دلار = قطب 70° + عرضه تازه + ماژور</strong></td>
+          <td class="${cellAvgCls(ut.vec[0], ut.avg)}">${ut.vec[0]}</td>
+          <td class="${cellAvgCls(ut.vec[1], ut.avg)}">${ut.vec[1]}</td>
+          <td class="${cellAvgCls(ut.vec[2], ut.avg)}">${ut.vec[2]}</td>
+          <td class="${cellAvgCls(ut.vec[3], ut.avg)}">${ut.vec[3]}</td>
+          <td class="ltr-num">Σ=${ut.sum4 ?? sumArr(ut.vec)} • avg=${Number(ut.avg || 0).toFixed(2)} → (${(ut.cmpBits || []).join(",")})</td>
+          <td><span class="raml-bit-pill">${ut.bitCode} • ${ut.dots}</span></td>
+          <td>${fmtScoreBadge(ut.score)} <strong>${ut.figureFa}</strong></td>
+        </tr>
+      `;
+
+      if (sdVerdict) {
+        const g1Note = card.sniperDemotedCToB
+          ? `<span class="macro-pill flip">🎯 گیت ۱ فعال: تنزل 👑 Tier C → ⭐ Tier B (C_DEMOTED_TO_B_SD_DUAL_OPPOSE • 0.65x)</span>`
+          : `<span class="macro-pill ${sd.confluence === "AGREE" ? "bias-xau" : sd.confluence === "OPPOSE" ? "bias-usd" : "calm"}">${sd.badgeFa || sd.confluence} (گیت Tier C→B ایمن)</span>`;
+        sdVerdict.innerHTML = `
+          <div>برنده رمل ۲×۲ عرضه و تقاضا (<span class="ltr-num">Fresh + Major</span>): ${fmtWinnerHtml(sd.winnerAction)} <span class="ltr-num">(XAU ${xt.score >= 0 ? "+" : ""}${xt.score} vs USD ${ut.score >= 0 ? "+" : ""}${ut.score})</span></div>
+          <div>وضعیت گیت اول اسنایپر شکست: ${g1Note}</div>
+        `;
+      }
+    }
+
+    // 2. Gate 2: 2v2 TPO / Volume Profile (`2 × 1D_VA + 1 × 20D_TPO_VA + Pole`)
+    const tpoStrip = $("tpo-levels-strip");
+    const tpoTbody = $("tbody-raml-tpo-2v2");
+    const tpoVerdict = $("verdict-raml-tpo-2v2");
+    const tpoChip = $("tpo-2v2-chip");
+    const lv = tpo.levels || null;
+    const pl = tpo.players || null;
+
+    if (tpoChip) {
+      tpoChip.textContent = lv
+        ? `سشن مرجع < T₀: ${tpo.prevDate || "--"} • 1D VA=[${fmtUsd(lv.vp1D.val)}, ${fmtUsd(lv.vp1D.vah)}]`
+        : "در انتظار بازگشایی 18:00 ET";
+    }
+
+    if (tpoStrip) {
+      if (lv) {
+        tpoStrip.innerHTML = `
+          <div class="v532-zone-card auction">
+            <div class="v532-zc-top">
+              <span>📊 پروفایل روز قبل (1D Session VP/TPO)</span>
+              <span class="ltr-num">وزن تاکتیکی 2x</span>
+            </div>
+            <div class="v532-zc-price">VAL ${fmtUsd(lv.vp1D.val)} • POC ${fmtUsd(lv.vp1D.poc)} • VAH ${fmtUsd(lv.vp1D.vah)}</div>
+            <div class="v532-zc-meta">
+              <span>مرز تقاضا/عرضه ۱ روزه</span>
+              <span class="ltr-num">70% Value Area</span>
+            </div>
+          </div>
+          <div class="v532-zone-card auction">
+            <div class="v532-zc-top">
+              <span>📊 پروفایل تجمعی ۵ روزه (5D Composite)</span>
+              <span class="ltr-num">VP / TPO</span>
+            </div>
+            <div class="v532-zc-price">VAL ${fmtUsd(lv.vp5D.val)} • POC ${fmtUsd(lv.vp5D.poc)} • VAH ${fmtUsd(lv.vp5D.vah)}</div>
+            <div class="v532-zc-meta">
+              <span class="ltr-num">TPO 5D: ${fmtUsd(lv.tpo5D.val)} / ${fmtUsd(lv.tpo5D.poc)} / ${fmtUsd(lv.tpo5D.vah)}</span>
+            </div>
+          </div>
+          <div class="v532-zone-card auction">
+            <div class="v532-zc-top">
+              <span>📊 پروفایل تجمعی ۲۰ روزه (20D Composite)</span>
+              <span class="ltr-num">وزن ساختاری 1x</span>
+            </div>
+            <div class="v532-zc-price">TPO: ${fmtUsd(lv.tpo20D.val)} • ${fmtUsd(lv.tpo20D.poc)} • ${fmtUsd(lv.tpo20D.vah)}</div>
+            <div class="v532-zc-meta">
+              <span class="ltr-num">VP 20D: ${fmtUsd(lv.vp20D.val)} / ${fmtUsd(lv.vp20D.poc)} / ${fmtUsd(lv.vp20D.vah)}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        tpoStrip.innerHTML = "";
+      }
+    }
+
+    if (tpoTbody && tpo.xauTeam && tpo.usdTeam) {
+      const xp = tpo.xauPoleVec || [0, 0, 0, 0];
+      const up = tpo.usdPoleVec || [0, 0, 0, 0];
+      const xt = tpo.xauTeam;
+      const ut = tpo.usdTeam;
+      const px1 = (pl && pl.xau1D) || { level: null, siDeg: "--", zodiacLabel: "--", weightedVec: [0, 0, 0, 0] };
+      const px20 = (pl && pl.xau20D) || { level: null, siDeg: "--", zodiacLabel: "--", weightedVec: [0, 0, 0, 0] };
+      const pu1 = (pl && pl.usd1D) || { level: null, siDeg: "--", zodiacLabel: "--", weightedVec: [0, 0, 0, 0] };
+      const pu20 = (pl && pl.usd20D) || { level: null, siDeg: "--", zodiacLabel: "--", weightedVec: [0, 0, 0, 0] };
+
+      tpoTbody.innerHTML = `
+        <tr class="comp-row">
+          <td>ردیف ۱: قطب پایه طلا (<span class="ltr-num">HOME XAU 77° + f=${tpo.fHelper}</span>)</td>
+          <td class="excel-num-cell">${xp[0]}</td>
+          <td class="excel-num-cell">${xp[1]}</td>
+          <td class="excel-num-cell">${xp[2]}</td>
+          <td class="excel-num-cell">${xp[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(xp)}</td>
+          <td class="ltr-num">—</td>
+          <td>قطب ذاتی طلا</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۲: بازیکن ۱ طلا (<span class="ltr-num">2 × VAL_1D = ${fmtUsd(px1.level)} • ${px1.siDeg}° ${px1.zodiacLabel}</span>)</td>
+          <td class="excel-num-cell">${px1.weightedVec[0]}</td>
+          <td class="excel-num-cell">${px1.weightedVec[1]}</td>
+          <td class="excel-num-cell">${px1.weightedVec[2]}</td>
+          <td class="excel-num-cell">${px1.weightedVec[3]}</td>
+          <td class="ltr-num">ضریب 2x • Σ = ${sumArr(px1.weightedVec)}</td>
+          <td class="ltr-num">—</td>
+          <td>مرز پایین ارزش ۱ روزه</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۳: بازیکن ۲ طلا (<span class="ltr-num">1 × TPO_VAL_20D = ${fmtUsd(px20.level)} • ${px20.siDeg}° ${px20.zodiacLabel}</span>)</td>
+          <td class="excel-num-cell">${px20.weightedVec[0]}</td>
+          <td class="excel-num-cell">${px20.weightedVec[1]}</td>
+          <td class="excel-num-cell">${px20.weightedVec[2]}</td>
+          <td class="excel-num-cell">${px20.weightedVec[3]}</td>
+          <td class="ltr-num">ضریب 1x • Σ = ${sumArr(px20.weightedVec)}</td>
+          <td class="ltr-num">—</td>
+          <td>مرز پایین ارزش ۲۰ روزه</td>
+        </tr>
+        <tr class="sum-xau-row">
+          <td>🟢 ردیف ۴: <strong>تیم طلا = قطب 77° + 2×VAL_1D + 1×VAL_20D</strong></td>
+          <td class="${cellAvgCls(xt.vec[0], xt.avg)}">${xt.vec[0]}</td>
+          <td class="${cellAvgCls(xt.vec[1], xt.avg)}">${xt.vec[1]}</td>
+          <td class="${cellAvgCls(xt.vec[2], xt.avg)}">${xt.vec[2]}</td>
+          <td class="${cellAvgCls(xt.vec[3], xt.avg)}">${xt.vec[3]}</td>
+          <td class="ltr-num">Σ=${xt.sum4 ?? sumArr(xt.vec)} • avg=${Number(xt.avg || 0).toFixed(2)} → (${(xt.cmpBits || []).join(",")})</td>
+          <td><span class="raml-bit-pill">${xt.bitCode} • ${xt.dots}</span></td>
+          <td>${fmtScoreBadge(xt.score)} <strong>${xt.figureFa}</strong></td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۵: قطب پایه دلار (<span class="ltr-num">AWAY USD 70° + f=${tpo.fHelper}</span>)</td>
+          <td class="excel-num-cell">${up[0]}</td>
+          <td class="excel-num-cell">${up[1]}</td>
+          <td class="excel-num-cell">${up[2]}</td>
+          <td class="excel-num-cell">${up[3]}</td>
+          <td class="ltr-num">Σ = ${sumArr(up)}</td>
+          <td class="ltr-num">—</td>
+          <td>قطب ذاتی دلار</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۶: بازیکن ۱ دلار (<span class="ltr-num">2 × VAH_1D = ${fmtUsd(pu1.level)} • ${pu1.siDeg}° ${pu1.zodiacLabel}</span>)</td>
+          <td class="excel-num-cell">${pu1.weightedVec[0]}</td>
+          <td class="excel-num-cell">${pu1.weightedVec[1]}</td>
+          <td class="excel-num-cell">${pu1.weightedVec[2]}</td>
+          <td class="excel-num-cell">${pu1.weightedVec[3]}</td>
+          <td class="ltr-num">ضریب 2x • Σ = ${sumArr(pu1.weightedVec)}</td>
+          <td class="ltr-num">—</td>
+          <td>مرز بالای ارزش ۱ روزه</td>
+        </tr>
+        <tr class="comp-row">
+          <td>ردیف ۷: بازیکن ۲ دلار (<span class="ltr-num">1 × TPO_VAH_20D = ${fmtUsd(pu20.level)} • ${pu20.siDeg}° ${pu20.zodiacLabel}</span>)</td>
+          <td class="excel-num-cell">${pu20.weightedVec[0]}</td>
+          <td class="excel-num-cell">${pu20.weightedVec[1]}</td>
+          <td class="excel-num-cell">${pu20.weightedVec[2]}</td>
+          <td class="excel-num-cell">${pu20.weightedVec[3]}</td>
+          <td class="ltr-num">ضریب 1x • Σ = ${sumArr(pu20.weightedVec)}</td>
+          <td class="ltr-num">—</td>
+          <td>مرز بالای ارزش ۲۰ روزه</td>
+        </tr>
+        <tr class="sum-usd-row">
+          <td>🔴 ردیف ۸: <strong>تیم دلار = قطب 70° + 2×VAH_1D + 1×VAH_20D</strong></td>
+          <td class="${cellAvgCls(ut.vec[0], ut.avg)}">${ut.vec[0]}</td>
+          <td class="${cellAvgCls(ut.vec[1], ut.avg)}">${ut.vec[1]}</td>
+          <td class="${cellAvgCls(ut.vec[2], ut.avg)}">${ut.vec[2]}</td>
+          <td class="${cellAvgCls(ut.vec[3], ut.avg)}">${ut.vec[3]}</td>
+          <td class="ltr-num">Σ=${ut.sum4 ?? sumArr(ut.vec)} • avg=${Number(ut.avg || 0).toFixed(2)} → (${(ut.cmpBits || []).join(",")})</td>
+          <td><span class="raml-bit-pill">${ut.bitCode} • ${ut.dots}</span></td>
+          <td>${fmtScoreBadge(ut.score)} <strong>${ut.figureFa}</strong></td>
+        </tr>
+      `;
+
+      if (tpoVerdict) {
+        const g2Note =
+          card.sniperDemotionCode === "B_DEMOTED_TO_A_TPO_TIE_OPPOSE"
+            ? `<span class="macro-pill flip">🎯 گیت ۲ فعال: تنزل ⭐ Tier B → 🟢 Tier A در تساوی S2R2 (B_DEMOTED_TO_A_TPO_TIE_OPPOSE • 0.52x)</span>`
+            : `<span class="macro-pill ${tpo.confluence === "AGREE" ? "bias-xau" : tpo.confluence === "OPPOSE" ? "bias-usd" : "calm"}">${tpo.badgeFa || tpo.confluence} (گیت Tier B→A ایمن)</span>`;
+        tpoVerdict.innerHTML = `
+          <div>برنده رمل حراج بازار (<span class="ltr-num">2×1D + 1×20D TPO</span>): ${fmtWinnerHtml(tpo.winnerAction)} <span class="ltr-num">(XAU ${xt.score >= 0 ? "+" : ""}${xt.score} vs USD ${ut.score >= 0 ? "+" : ""}${ut.score})</span></div>
+          <div>وضعیت گیت دوم اسنایپر تعادل: ${g2Note}</div>
+        `;
+      }
+    }
+  }
+
   function applyFullSessionCard(card) {
     if (!card) return;
     state.activeCard = card;
@@ -890,6 +1265,7 @@
     }
     renderHeroAndCard(card);
     renderVbaRamlMatrixBox(card);
+    renderSdAndTpoDualBox(card);
     renderRosters(card);
     renderThreeMethodBar(card);
     renderTwinsExplorer(card);
@@ -984,8 +1360,12 @@
         const rSummary = (r.ramlS2R2 && r.ramlS2R2.summaryFa) || "";
         const ramlMini = !r.isA
           ? ""
+          : r.sniperDemotedCToB
+          ? ` <span class="mini-macro-tag flipped" title="${r.sniperDemotionReasonFa || rSummary}">🎯C→B (SD)</span>`
+          : r.sniperDemotionCode === "B_DEMOTED_TO_A_TPO_TIE_OPPOSE"
+          ? ` <span class="mini-macro-tag flipped" title="${r.sniperDemotionReasonFa || rSummary}">🎯B→A (TPO)</span>`
           : r.sniperDemotedBToA
-          ? ` <span class="mini-macro-tag flipped" title="${r.sniperDemotionReasonFa || rSummary}">🎯B→A</span>`
+          ? ` <span class="mini-macro-tag flipped" title="${r.sniperDemotionReasonFa || rSummary}">🎯B→A (S2R2)</span>`
           : rConf === "AGREE"
           ? ` <span class="mini-macro-tag" title="${rSummary}">🎯1.3x</span>`
           : rConf === "OPPOSE"
@@ -1117,13 +1497,16 @@
       }
     });
 
-    // Persistent Collapsible Boxes & Accordions (v5.3.1 localStorage)
-    const COLLAPSED_STORAGE_KEY = "xauusd_collapsed_boxes_v531";
-    const TWINS_DRAWER_STORAGE_KEY = "xauusd_twins_drawer_v531";
+    // Persistent Collapsible Boxes & Accordions (v5.3.2 localStorage with v5.3.1 migration)
+    const COLLAPSED_STORAGE_KEY = "xauusd_collapsed_boxes_v532";
+    const LEGACY_COLLAPSED_KEY = "xauusd_collapsed_boxes_v531";
+    const TWINS_DRAWER_STORAGE_KEY = "xauusd_twins_drawer_v532";
 
     const loadCollapsedSet = () => {
       try {
-        const raw = window.localStorage.getItem(COLLAPSED_STORAGE_KEY);
+        const raw =
+          window.localStorage.getItem(COLLAPSED_STORAGE_KEY) ||
+          window.localStorage.getItem(LEGACY_COLLAPSED_KEY);
         if (!raw) return new Set();
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? new Set(parsed.map(String)) : new Set();

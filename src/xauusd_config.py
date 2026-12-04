@@ -15,6 +15,8 @@ import math
 import re
 from typing import Any, Final
 
+import numpy as np
+
 # ---------------------------------------------------------------------------
 # 1. HARD ASTROLOGICAL & ENTITY LOCKS
 # ---------------------------------------------------------------------------
@@ -855,6 +857,705 @@ def evaluate_raml_s2r2_confluence(
             "confluence": gd_conf,
             "badgeFa": gd_badge_fa,
         },
+    }
+
+
+# ---------------------------------------------------------------------------
+# 5B. v5.3.2 ORTHOGONAL DUAL-GATE CAUSAL (< T_0) SUPPLY/DEMAND & TPO/VP RAML
+# ---------------------------------------------------------------------------
+def compute_scale_inv_atr2_degree(level_price: float, entry_open: float, atr14: float) -> int:
+    """
+    15-Year Scale-Invariant symmetric ATR distance degree (`0..359`):
+      `deg_si = int(min(abs(level - entry_open) / (2.0 * max(1e-6, atr14)), 0.9999) * 360.0)`
+    """
+    atr = max(1e-6, float(atr14))
+    return int(min(abs(float(level_price) - float(entry_open)) / (2.0 * atr), 0.9999) * 360.0)
+
+
+def _extract_va_70_from_hist(grid: np.ndarray, density: np.ndarray) -> tuple[float, float, float]:
+    """Standard CBOT / Steidlmayer 70% Value Area expansion around `POC` -> `(VAL, POC, VAH)`."""
+    tot = float(np.sum(density))
+    if tot <= 1e-12:
+        mid = float(0.5 * (grid[0] + grid[-1]))
+        return round(float(grid[0]), 2), round(mid, 2), round(float(grid[-1]), 2)
+
+    poc_idx = int(np.argmax(density))
+    poc = float(grid[poc_idx])
+    target = 0.70 * tot
+    cum = float(density[poc_idx])
+    lo_i = hi_i = poc_idx
+    n_b = len(grid)
+
+    while cum < target and (lo_i > 0 or hi_i < n_b - 1):
+        up_v = float(density[hi_i + 1]) if hi_i < n_b - 1 else -1.0
+        dn_v = float(density[lo_i - 1]) if lo_i > 0 else -1.0
+        if up_v >= dn_v:
+            hi_i += 1
+            cum += up_v
+        else:
+            lo_i -= 1
+            cum += dn_v
+
+    return round(float(grid[lo_i]), 2), round(poc, 2), round(float(grid[hi_i]), 2)
+
+
+def compute_single_or_composite_vp(
+    opens: np.ndarray,
+    highs: np.ndarray,
+    lows: np.ndarray,
+    closes: np.ndarray,
+    vols: np.ndarray,
+    use_volume_weights: bool = True,
+    n_bins: int = 160,
+) -> tuple[float, float, float]:
+    """
+    Vectorized CBOT 70% Value Area (`VAL, POC, VAH`) over `K` completed OHLCV bars (`Strictly < T_0`):
+      - 65% Gaussian acceptance core centered at `(0.35*O + 0.65*C)`
+      - 35% Triangular range exploration across `[L, H]` peaking at `(O+C)/2`
+    """
+    p_min = float(np.min(lows))
+    p_max = float(np.max(highs))
+    if p_max - p_min < 0.05:
+        return round(p_min, 2), round(p_min, 2), round(p_max, 2)
+
+    grid = np.linspace(p_min, p_max, n_bins)
+    g = grid[None, :]
+    o = opens[:, None]
+    h = highs[:, None]
+    l = lows[:, None]
+    c = closes[:, None]
+
+    rng = np.maximum(0.10, h - l)
+    in_rng = (g >= l - 1e-6) & (g <= h + 1e-6)
+
+    body_center = 0.35 * o + 0.65 * c
+    sigma = np.maximum(0.12 * rng, 0.55 * np.abs(c - o))
+    gauss_body = np.exp(-0.5 * ((g - body_center) / sigma) ** 2) * in_rng
+    g_sum = np.sum(gauss_body, axis=1, keepdims=True)
+    gauss_body = np.where(g_sum > 1e-12, gauss_body / np.maximum(g_sum, 1e-12), gauss_body)
+
+    mid_oc = 0.5 * (o + c)
+    left_span = np.maximum(0.05 * rng, mid_oc - l)
+    right_span = np.maximum(0.05 * rng, h - mid_oc)
+    tri = np.where(g <= mid_oc, 1.0 - (mid_oc - g) / left_span, 1.0 - (g - mid_oc) / right_span)
+    tri = np.maximum(0.0, tri) * in_rng
+    t_sum = np.sum(tri, axis=1, keepdims=True)
+    tri = np.where(t_sum > 1e-12, tri / np.maximum(t_sum, 1e-12), tri)
+
+    dens = 0.65 * gauss_body + 0.35 * tri
+    d_sum = np.sum(dens, axis=1, keepdims=True)
+    dens = np.where(d_sum > 1e-12, dens / np.maximum(d_sum, 1e-12), dens)
+
+    row_any = np.any(in_rng, axis=1)
+    if not np.all(row_any):
+        for k_idx in np.where(~row_any)[0]:
+            dens[k_idx, :] = 0.0
+            dens[k_idx, int(np.argmin(np.abs(grid - float(closes[k_idx]))))] = 1.0
+
+    if use_volume_weights:
+        med_v = float(np.median(vols[vols > 0])) if np.any(vols > 0) else 1.0
+        w = np.where(vols > 0, vols, med_v)
+    else:
+        w = np.ones(len(opens), dtype=np.float64)
+
+    tot_dens = np.dot(w, dens)
+    return _extract_va_70_from_hist(grid, tot_dens)
+
+
+def extract_causal_vp_tpo_at_index(
+    dates: list[str],
+    opens: np.ndarray,
+    highs: np.ndarray,
+    lows: np.ndarray,
+    closes: np.ndarray,
+    volumes: np.ndarray,
+    i: int,
+) -> dict[str, Any]:
+    """
+    Extract strictly causal (`completed bars <= i - 1`, BEFORE `T_0`) `1D`, `5D`, and `20D`
+    Session Volume Profile (`VP`) and Market Profile (`TPO`) `(VAL, POC, VAH)` levels.
+    """
+    s5 = max(0, i - 5)
+    s20 = max(0, i - 20)
+    return {
+        "prev_date": str(dates[i - 1]),
+        "1D": compute_single_or_composite_vp(
+            opens[i - 1 : i], highs[i - 1 : i], lows[i - 1 : i], closes[i - 1 : i], volumes[i - 1 : i], True, 120
+        ),
+        "5D_VP": compute_single_or_composite_vp(
+            opens[s5:i], highs[s5:i], lows[s5:i], closes[s5:i], volumes[s5:i], True, 180
+        ),
+        "20D_VP": compute_single_or_composite_vp(
+            opens[s20:i], highs[s20:i], lows[s20:i], closes[s20:i], volumes[s20:i], True, 220
+        ),
+        "5D_TPO": compute_single_or_composite_vp(
+            opens[s5:i], highs[s5:i], lows[s5:i], closes[s5:i], volumes[s5:i], False, 180
+        ),
+        "20D_TPO": compute_single_or_composite_vp(
+            opens[s20:i], highs[s20:i], lows[s20:i], closes[s20:i], volumes[s20:i], False, 220
+        ),
+    }
+
+
+def extract_causal_sd_zones_at_index(
+    dates: list[str],
+    opens: np.ndarray,
+    highs: np.ndarray,
+    lows: np.ndarray,
+    closes: np.ndarray,
+    atr_comp: np.ndarray,
+    sw_lo_r2: np.ndarray,
+    sw_hi_r2: np.ndarray,
+    i: int,
+    today_open: float,
+) -> dict[str, Any]:
+    """
+    Extract strictly causal (`completed bars <= i - 1`, observed `today_open` at `T_0`) Unmitigated
+    `Fresh_Demand`, `Major_Demand` (`< Open`) and `Fresh_Supply`, `Major_Supply` (`> Open`) zones.
+    """
+    atr_now = max(1.0, float(atr_comp[i - 1]))
+    min_sep = 0.22 * atr_now
+    min_edge_gap = max(0.50, 0.03 * atr_now)
+    k_start = max(1, i - 180)
+
+    demand_zones: list[dict[str, Any]] = []
+    supply_zones: list[dict[str, Any]] = []
+
+    for k in range(i - 2, k_start - 1, -1):
+        atr_k = max(1.0, float(atr_comp[k]))
+        m_end = min(i - 1, k + 3)
+
+        max_c_after = float(np.max(closes[k + 1 : m_end + 1]))
+        max_h_after = float(np.max(highs[k + 1 : m_end + 1]))
+        body_lo_k = min(float(opens[k]), float(closes[k]))
+        body_hi_k = max(float(opens[k]), float(closes[k]))
+
+        bull_disp_atr = (max_c_after - body_lo_k) / atr_k
+        bull_burst_atr = (max_h_after - float(lows[k])) / atr_k
+        is_local_piv_lo = float(lows[k]) <= min(float(lows[k - 1]), float(lows[k + 1]))
+
+        if float(closes[k + 1]) > float(closes[k]) and (
+            bull_disp_atr >= 0.60 or (is_local_piv_lo and bull_burst_atr >= 0.85)
+        ):
+            distal = float(lows[k])
+            raw_prox = body_hi_k if float(closes[k]) <= float(opens[k]) else (0.5 * (float(opens[k]) + float(closes[k])))
+            width = float(np.clip(raw_prox - distal, 0.12 * atr_k, 0.60 * atr_k))
+            proximal = distal + width
+            if proximal <= today_open - min_edge_gap:
+                if k + 2 <= i - 1:
+                    sub_lows = lows[k + 2 : i]
+                    distal_intact = bool(np.min(sub_lows) >= distal)
+                    virgin = bool(np.min(sub_lows) >= proximal)
+                    touches = int(np.sum(sub_lows < proximal))
+                else:
+                    distal_intact, virgin, touches = True, True, 0
+
+                if distal_intact:
+                    age_bars = (i - 1) - k
+                    strength = (
+                        bull_disp_atr
+                        * (1.25 if virgin else max(0.65, 1.0 - 0.12 * touches))
+                        * (1.15 if is_local_piv_lo else 1.0)
+                    )
+                    demand_zones.append(
+                        {
+                            "date": str(dates[k]),
+                            "age": age_bars,
+                            "proximal": round(proximal, 2),
+                            "distal": round(distal, 2),
+                            "impulse_atr": round(bull_disp_atr, 2),
+                            "virgin": virgin,
+                            "touches": touches,
+                            "strength": round(strength, 3),
+                            "source": "OB_DEMAND",
+                        }
+                    )
+
+        min_c_after = float(np.min(closes[k + 1 : m_end + 1]))
+        min_l_after = float(np.min(lows[k + 1 : m_end + 1]))
+        bear_disp_atr = (body_hi_k - min_c_after) / atr_k
+        bear_burst_atr = (float(highs[k]) - min_l_after) / atr_k
+        is_local_piv_hi = float(highs[k]) >= max(float(highs[k - 1]), float(highs[k + 1]))
+
+        if float(closes[k + 1]) < float(closes[k]) and (
+            bear_disp_atr >= 0.60 or (is_local_piv_hi and bear_burst_atr >= 0.85)
+        ):
+            distal = float(highs[k])
+            raw_prox = body_lo_k if float(closes[k]) >= float(opens[k]) else (0.5 * (float(opens[k]) + float(closes[k])))
+            width = float(np.clip(distal - raw_prox, 0.12 * atr_k, 0.60 * atr_k))
+            proximal = distal - width
+            if proximal >= today_open + min_edge_gap:
+                if k + 2 <= i - 1:
+                    sub_highs = highs[k + 2 : i]
+                    distal_intact = bool(np.max(sub_highs) <= distal)
+                    virgin = bool(np.max(sub_highs) <= proximal)
+                    touches = int(np.sum(sub_highs > proximal))
+                else:
+                    distal_intact, virgin, touches = True, True, 0
+
+                if distal_intact:
+                    age_bars = (i - 1) - k
+                    strength = (
+                        bear_disp_atr
+                        * (1.25 if virgin else max(0.65, 1.0 - 0.12 * touches))
+                        * (1.15 if is_local_piv_hi else 1.0)
+                    )
+                    supply_zones.append(
+                        {
+                            "date": str(dates[k]),
+                            "age": age_bars,
+                            "proximal": round(proximal, 2),
+                            "distal": round(distal, 2),
+                            "impulse_atr": round(bear_disp_atr, 2),
+                            "virgin": virgin,
+                            "touches": touches,
+                            "strength": round(strength, 3),
+                            "source": "OB_SUPPLY",
+                        }
+                    )
+
+    virgin_dem_near = [
+        z for z in demand_zones if z["virgin"] and z["age"] <= 65 and (today_open - z["proximal"]) <= 3.5 * atr_now
+    ]
+    if virgin_dem_near:
+        fresh_dem = max(virgin_dem_near, key=lambda z: z["proximal"])
+    elif demand_zones:
+        fresh_dem = max(demand_zones, key=lambda z: z["proximal"])
+    else:
+        sw_cands = [
+            (str(dates[k]), float(lows[k]))
+            for k in range(i - 3, max(2, i - 90), -1)
+            if bool(sw_lo_r2[k]) and float(lows[k]) <= today_open - 0.15 * atr_now
+        ]
+        if sw_cands:
+            s_dt, s_lo = max(sw_cands, key=lambda x: x[1])
+            fresh_dem = {
+                "date": s_dt,
+                "age": 5,
+                "proximal": round(min(today_open - min_edge_gap, s_lo + 0.22 * atr_now), 2),
+                "distal": round(s_lo, 2),
+                "impulse_atr": 0.60,
+                "virgin": False,
+                "touches": 1,
+                "strength": 0.60,
+                "source": "SWING_FALLBACK",
+            }
+        else:
+            pdl_fb = min(float(lows[i - 1]), today_open - 0.35 * atr_now)
+            fresh_dem = {
+                "date": str(dates[i - 1]),
+                "age": 1,
+                "proximal": round(pdl_fb, 2),
+                "distal": round(pdl_fb - 0.30 * atr_now, 2),
+                "impulse_atr": 0.50,
+                "virgin": False,
+                "touches": 0,
+                "strength": 0.50,
+                "source": "PDL_FALLBACK",
+            }
+
+    maj_dem_pool = [
+        z for z in demand_zones if abs(z["proximal"] - fresh_dem["proximal"]) >= min_sep and 10 <= z["age"] <= 75
+    ]
+    if not maj_dem_pool:
+        maj_dem_pool = [z for z in demand_zones if abs(z["proximal"] - fresh_dem["proximal"]) >= min_sep]
+    if maj_dem_pool:
+        major_dem = max(maj_dem_pool, key=lambda z: z["strength"])
+    else:
+        lo_60_idx = int(np.argmin(lows[max(0, i - 60) : i])) + max(0, i - 60)
+        lo_60_v = float(lows[lo_60_idx])
+        if abs(lo_60_v - fresh_dem["proximal"]) < min_sep:
+            lo_60_v = fresh_dem["distal"] - 0.65 * atr_now
+        major_dem = {
+            "date": str(dates[lo_60_idx]),
+            "age": (i - 1) - lo_60_idx,
+            "proximal": round(min(today_open - min_edge_gap, lo_60_v + 0.25 * atr_now), 2),
+            "distal": round(lo_60_v, 2),
+            "impulse_atr": 0.70,
+            "virgin": False,
+            "touches": 1,
+            "strength": 0.70,
+            "source": "LOW60D_STRUCT",
+        }
+
+    virgin_sup_near = [
+        z for z in supply_zones if z["virgin"] and z["age"] <= 65 and (z["proximal"] - today_open) <= 3.5 * atr_now
+    ]
+    if virgin_sup_near:
+        fresh_sup = min(virgin_sup_near, key=lambda z: z["proximal"])
+    elif supply_zones:
+        fresh_sup = min(supply_zones, key=lambda z: z["proximal"])
+    else:
+        sw_hi_cands = [
+            (str(dates[k]), float(highs[k]))
+            for k in range(i - 3, max(2, i - 120), -1)
+            if bool(sw_hi_r2[k]) and float(highs[k]) >= today_open + 0.15 * atr_now
+        ]
+        if sw_hi_cands:
+            s_dt, s_hi = min(sw_hi_cands, key=lambda x: x[1])
+            fresh_sup = {
+                "date": s_dt,
+                "age": 5,
+                "proximal": round(max(today_open + min_edge_gap, s_hi - 0.22 * atr_now), 2),
+                "distal": round(s_hi, 2),
+                "impulse_atr": 0.60,
+                "virgin": False,
+                "touches": 1,
+                "strength": 0.60,
+                "source": "SWING_FALLBACK",
+            }
+        else:
+            pdh, pdl, pdc = float(highs[i - 1]), float(lows[i - 1]), float(closes[i - 1])
+            pp = (pdh + pdl + pdc) / 3.0
+            piv_r1 = max(today_open + 0.35 * atr_now, 2.0 * pp - pdl)
+            fresh_sup = {
+                "date": str(dates[i - 1]),
+                "age": 1,
+                "proximal": round(piv_r1, 2),
+                "distal": round(piv_r1 + 0.30 * atr_now, 2),
+                "impulse_atr": 0.50,
+                "virgin": True,
+                "touches": 0,
+                "strength": 0.50,
+                "source": "ATH_PIVOT_FALLBACK",
+            }
+
+    maj_sup_pool = [
+        z for z in supply_zones if abs(z["proximal"] - fresh_sup["proximal"]) >= min_sep and 10 <= z["age"] <= 75
+    ]
+    if not maj_sup_pool:
+        maj_sup_pool = [z for z in supply_zones if abs(z["proximal"] - fresh_sup["proximal"]) >= min_sep]
+    if maj_sup_pool:
+        major_sup = max(maj_sup_pool, key=lambda z: z["strength"])
+    else:
+        hi_60_idx = int(np.argmax(highs[max(0, i - 60) : i])) + max(0, i - 60)
+        hi_60_v = float(highs[hi_60_idx])
+        if hi_60_v >= fresh_sup["proximal"] + min_sep:
+            major_sup = {
+                "date": str(dates[hi_60_idx]),
+                "age": (i - 1) - hi_60_idx,
+                "proximal": round(max(today_open + min_edge_gap, hi_60_v - 0.25 * atr_now), 2),
+                "distal": round(hi_60_v, 2),
+                "impulse_atr": 0.70,
+                "virgin": False,
+                "touches": 1,
+                "strength": 0.70,
+                "source": "HIGH60D_STRUCT",
+            }
+        else:
+            step_g = 50.0 if today_open >= 2000.0 else 25.0
+            psych_cap = math.ceil((fresh_sup["distal"] + min_sep) / step_g) * step_g
+            major_sup = {
+                "date": str(dates[i - 1]),
+                "age": 1,
+                "proximal": round(psych_cap, 2),
+                "distal": round(psych_cap + 0.35 * atr_now, 2),
+                "impulse_atr": 0.60,
+                "virgin": True,
+                "touches": 0,
+                "strength": 0.60,
+                "source": "ATH_PSYCH_MAJOR",
+            }
+
+    return {
+        "fresh_dem": fresh_dem,
+        "major_dem": major_dem,
+        "fresh_sup": fresh_sup,
+        "major_sup": major_sup,
+    }
+
+
+def extract_causal_sd_and_vp_from_tail_window(
+    tail_bars: list[tuple[str, float, float, float, float, float, float]],
+    today_open: float,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """
+    Fast O(1) helper for projected/live-refreshed sessions using `tail_bars`
+    (`<= 185` completed prior bars `(date, open, high, low, close, volume, atr_k)` strictly `< target_date`).
+    """
+    m = len(tail_bars)
+    dates = [b[0] for b in tail_bars]
+    opens = np.array([b[1] for b in tail_bars], dtype=float)
+    highs = np.array([b[2] for b in tail_bars], dtype=float)
+    lows = np.array([b[3] for b in tail_bars], dtype=float)
+    closes = np.array([b[4] for b in tail_bars], dtype=float)
+    vols = np.array([b[5] for b in tail_bars], dtype=float)
+    atr_comp = np.array([b[6] for b in tail_bars], dtype=float)
+
+    sw_lo_r2 = np.zeros(m, dtype=bool)
+    sw_hi_r2 = np.zeros(m, dtype=bool)
+    for k in range(2, m - 2):
+        if lows[k] == np.min(lows[k - 2 : k + 3]):
+            sw_lo_r2[k] = True
+        if highs[k] == np.max(highs[k - 2 : k + 3]):
+            sw_hi_r2[k] = True
+
+    sd_zones = extract_causal_sd_zones_at_index(
+        dates, opens, highs, lows, closes, atr_comp, sw_lo_r2, sw_hi_r2, m, float(today_open)
+    )
+    vp_tpo = extract_causal_vp_tpo_at_index(dates, opens, highs, lows, closes, vols, m)
+    return sd_zones, vp_tpo
+
+
+def evaluate_raml_sd_2v2(
+    d_ctx: dict[str, Any],
+    entry_open: float | None,
+    atr14: float | None,
+    sd_zones: dict[str, Any] | None,
+    signal_dir: str,
+) -> dict[str, Any]:
+    """
+    Evaluate `v5.3.2` Sniper Gate 1 (`👑 Tier C -> ⭐ Tier B` Breakout Wall Guard):
+    `SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG` (`Fresh + Major + Pole`, `V2_AVG`).
+    """
+    fh = int(d_ctx["f_helper"])
+    raw_day_sum = d_ctx.get("ele_date_sum", (0, 0, 0, 0))
+    day_vec = (int(raw_day_sum[0]), int(raw_day_sum[1]), int(raw_day_sum[2]), int(raw_day_sum[3]))
+    v_gold = _build_v82_degree_elem_vec(DEG1_GOLD, fh)
+    v_pair = _build_v82_degree_elem_vec(DEG2_XAUUSD, fh)
+    v_home = _build_v82_degree_elem_vec(HOME_XAU_DEG, fh)
+    v_away = _build_v82_degree_elem_vec(AWAY_USD_DEG, fh)
+    xau_pole_vec = _add_elem_vec4(_add_elem_vec4(_add_elem_vec4(v_gold, v_pair), v_home), day_vec)
+    usd_pole_vec = _add_elem_vec4(_add_elem_vec4(_add_elem_vec4(v_gold, v_pair), v_away), day_vec)
+
+    if entry_open is None or atr14 is None or not sd_zones:
+        pp_xau = eval_vba_v2_avg_figure(xau_pole_vec)
+        pp_usd = eval_vba_v2_avg_figure(usd_pole_vec)
+        diff = pp_xau["score"] - pp_usd["score"]
+        r_dir = "XAU" if diff > 0 else ("USD" if diff < 0 else "TIE")
+        conf = "TIE" if (r_dir == "TIE" or signal_dir not in ("XAU", "USD")) else ("AGREE" if r_dir == signal_dir else "OPPOSE")
+        return {
+            "mode": "PURE_POLE_PRE_OPEN",
+            "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+            "fHelper": fh,
+            "entryOpen": None,
+            "atr14": None,
+            "xauPoleVec": list(xau_pole_vec),
+            "usdPoleVec": list(usd_pole_vec),
+            "zones": None,
+            "xauTeam": pp_xau,
+            "usdTeam": pp_usd,
+            "scoreDiff": diff,
+            "ramlDir": r_dir,
+            "winnerAction": "LONG XAU" if r_dir == "XAU" else ("SHORT XAU" if r_dir == "USD" else "TIE"),
+            "confluence": conf,
+            "badgeFa": "در انتظار بازگشایی 18:00 ET",
+            "summaryFa": "پیش از 18:00 ET: زون‌های عرضه و تقاضای ۲×۲ در لحظه بازگشایی محاسبه می‌شوند",
+        }
+
+    open_p = float(entry_open)
+    atr_v = max(1e-6, float(atr14))
+
+    def _enrich_zone(z: dict[str, Any]) -> dict[str, Any]:
+        prox = float(z["proximal"])
+        deg_si = compute_scale_inv_atr2_degree(prox, open_p, atr_v)
+        vec = _build_v82_degree_elem_vec(deg_si, fh)
+        dec_n = deg_to_decan36(deg_si)
+        return {
+            **z,
+            "siDeg": deg_si,
+            "decan": dec_n,
+            "decanLabel": decan36_info(dec_n)["label"],
+            "zodiacLabel": zodiac_from_deg(deg_si)[0],
+            "vec": list(vec),
+        }
+
+    fd = _enrich_zone(sd_zones["fresh_dem"])
+    md = _enrich_zone(sd_zones["major_dem"])
+    fs = _enrich_zone(sd_zones["fresh_sup"])
+    ms = _enrich_zone(sd_zones["major_sup"])
+
+    xau_sum_vec = (
+        xau_pole_vec[0] + fd["vec"][0] + md["vec"][0],
+        xau_pole_vec[1] + fd["vec"][1] + md["vec"][1],
+        xau_pole_vec[2] + fd["vec"][2] + md["vec"][2],
+        xau_pole_vec[3] + fd["vec"][3] + md["vec"][3],
+    )
+    usd_sum_vec = (
+        usd_pole_vec[0] + fs["vec"][0] + ms["vec"][0],
+        usd_pole_vec[1] + fs["vec"][1] + ms["vec"][1],
+        usd_pole_vec[2] + fs["vec"][2] + ms["vec"][2],
+        usd_pole_vec[3] + fs["vec"][3] + ms["vec"][3],
+    )
+    xau_team = eval_vba_v2_avg_figure(xau_sum_vec)
+    usd_team = eval_vba_v2_avg_figure(usd_sum_vec)
+
+    diff = int(xau_team["score"]) - int(usd_team["score"])
+    raml_dir = "XAU" if diff > 0 else ("USD" if diff < 0 else "TIE")
+    conf = "TIE" if (raml_dir == "TIE" or signal_dir not in ("XAU", "USD")) else ("AGREE" if raml_dir == signal_dir else "OPPOSE")
+    badge_fa = (
+        "✓ هم‌فاز عرضه و تقاضای ۲×۲"
+        if conf == "AGREE"
+        else ("⚖️ مساوی عرضه و تقاضای ۲×۲" if conf == "TIE" else "⚠️ تضاد زون عرضه و تقاضای ۲×۲")
+    )
+    summary_fa = (
+        f"رمل ۲×۲ عرضه و تقاضا (Fresh+Major): طلا {xau_team['figureFa']} ({xau_team['score']:+d}) "
+        f"در برابر دلار {usd_team['figureFa']} ({usd_team['score']:+d}) → {badge_fa}"
+    )
+
+    return {
+        "mode": "SD_2V2_LIVE",
+        "modelId": "SD_L1_FreshMajor_ScaleInv_W1_1x1_V2_AVG",
+        "fHelper": fh,
+        "entryOpen": round(open_p, 2),
+        "atr14": round(atr_v, 2),
+        "xauPoleVec": list(xau_pole_vec),
+        "usdPoleVec": list(usd_pole_vec),
+        "zones": {
+            "freshDemand": fd,
+            "majorDemand": md,
+            "freshSupply": fs,
+            "majorSupply": ms,
+        },
+        "xauTeam": xau_team,
+        "usdTeam": usd_team,
+        "scoreDiff": diff,
+        "ramlDir": raml_dir,
+        "winnerAction": "LONG XAU" if raml_dir == "XAU" else ("SHORT XAU" if raml_dir == "USD" else "TIE"),
+        "confluence": conf,
+        "badgeFa": badge_fa,
+        "summaryFa": summary_fa,
+    }
+
+
+def evaluate_raml_tpo_2v2(
+    d_ctx: dict[str, Any],
+    entry_open: float | None,
+    atr14: float | None,
+    vp_tpo: dict[str, Any] | None,
+    signal_dir: str,
+) -> dict[str, Any]:
+    """
+    Evaluate `v5.3.2` Sniper Gate 2 (`⭐ Tier B -> 🟢 Tier A` Rotational Auction Guard when `S2R2 == TIE`):
+    `TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG` (`2 × 1D_VA + 1 × 20D_TPO_VA + Pole`, `V2_AVG`),
+    plus full `1D`, `5D`, and `20D` `VAL / POC / VAH` telemetry.
+    """
+    fh = int(d_ctx["f_helper"])
+    raw_day_sum = d_ctx.get("ele_date_sum", (0, 0, 0, 0))
+    day_vec = (int(raw_day_sum[0]), int(raw_day_sum[1]), int(raw_day_sum[2]), int(raw_day_sum[3]))
+    v_gold = _build_v82_degree_elem_vec(DEG1_GOLD, fh)
+    v_pair = _build_v82_degree_elem_vec(DEG2_XAUUSD, fh)
+    v_home = _build_v82_degree_elem_vec(HOME_XAU_DEG, fh)
+    v_away = _build_v82_degree_elem_vec(AWAY_USD_DEG, fh)
+    xau_pole_vec = _add_elem_vec4(_add_elem_vec4(_add_elem_vec4(v_gold, v_pair), v_home), day_vec)
+    usd_pole_vec = _add_elem_vec4(_add_elem_vec4(_add_elem_vec4(v_gold, v_pair), v_away), day_vec)
+
+    if entry_open is None or atr14 is None or not vp_tpo:
+        pp_xau = eval_vba_v2_avg_figure(xau_pole_vec)
+        pp_usd = eval_vba_v2_avg_figure(usd_pole_vec)
+        diff = pp_xau["score"] - pp_usd["score"]
+        r_dir = "XAU" if diff > 0 else ("USD" if diff < 0 else "TIE")
+        conf = "TIE" if (r_dir == "TIE" or signal_dir not in ("XAU", "USD")) else ("AGREE" if r_dir == signal_dir else "OPPOSE")
+        return {
+            "mode": "PURE_POLE_PRE_OPEN",
+            "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+            "fHelper": fh,
+            "entryOpen": None,
+            "atr14": None,
+            "prevDate": None,
+            "xauPoleVec": list(xau_pole_vec),
+            "usdPoleVec": list(usd_pole_vec),
+            "levels": None,
+            "players": None,
+            "xauTeam": pp_xau,
+            "usdTeam": pp_usd,
+            "scoreDiff": diff,
+            "ramlDir": r_dir,
+            "winnerAction": "LONG XAU" if r_dir == "XAU" else ("SHORT XAU" if r_dir == "USD" else "TIE"),
+            "confluence": conf,
+            "badgeFa": "در انتظار بازگشایی 18:00 ET",
+            "summaryFa": "پیش از 18:00 ET: سطوح حراج بازار TPO / Volume Profile در لحظه بازگشایی محاسبه می‌شوند",
+        }
+
+    open_p = float(entry_open)
+    atr_v = max(1e-6, float(atr14))
+
+    val_1d, poc_1d, vah_1d = vp_tpo["1D"]
+    val_5d, poc_5d, vah_5d = vp_tpo["5D_VP"]
+    val_20d, poc_20d, vah_20d = vp_tpo["20D_VP"]
+    tval_5d, tpoc_5d, tvah_5d = vp_tpo["5D_TPO"]
+    tval_20d, tpoc_20d, tvah_20d = vp_tpo["20D_TPO"]
+
+    def _mk_player(lbl: str, price_lvl: float, weight: int) -> dict[str, Any]:
+        deg_si = compute_scale_inv_atr2_degree(price_lvl, open_p, atr_v)
+        u_vec = _build_v82_degree_elem_vec(deg_si, fh)
+        w_vec = [weight * u_vec[0], weight * u_vec[1], weight * u_vec[2], weight * u_vec[3]]
+        dec_n = deg_to_decan36(deg_si)
+        return {
+            "label": lbl,
+            "level": round(float(price_lvl), 2),
+            "weight": weight,
+            "siDeg": deg_si,
+            "decan": dec_n,
+            "decanLabel": decan36_info(dec_n)["label"],
+            "zodiacLabel": zodiac_from_deg(deg_si)[0],
+            "unitVec": list(u_vec),
+            "weightedVec": w_vec,
+        }
+
+    px_1d = _mk_player("VAL_1D", val_1d, 2)
+    px_20d = _mk_player("TPO_VAL_20D", tval_20d, 1)
+    pu_1d = _mk_player("VAH_1D", vah_1d, 2)
+    pu_20d = _mk_player("TPO_VAH_20D", tvah_20d, 1)
+
+    xau_sum_vec = (
+        xau_pole_vec[0] + px_1d["weightedVec"][0] + px_20d["weightedVec"][0],
+        xau_pole_vec[1] + px_1d["weightedVec"][1] + px_20d["weightedVec"][1],
+        xau_pole_vec[2] + px_1d["weightedVec"][2] + px_20d["weightedVec"][2],
+        xau_pole_vec[3] + px_1d["weightedVec"][3] + px_20d["weightedVec"][3],
+    )
+    usd_sum_vec = (
+        usd_pole_vec[0] + pu_1d["weightedVec"][0] + pu_20d["weightedVec"][0],
+        usd_pole_vec[1] + pu_1d["weightedVec"][1] + pu_20d["weightedVec"][1],
+        usd_pole_vec[2] + pu_1d["weightedVec"][2] + pu_20d["weightedVec"][2],
+        usd_pole_vec[3] + pu_1d["weightedVec"][3] + pu_20d["weightedVec"][3],
+    )
+    xau_team = eval_vba_v2_avg_figure(xau_sum_vec)
+    usd_team = eval_vba_v2_avg_figure(usd_sum_vec)
+
+    diff = int(xau_team["score"]) - int(usd_team["score"])
+    raml_dir = "XAU" if diff > 0 else ("USD" if diff < 0 else "TIE")
+    conf = "TIE" if (raml_dir == "TIE" or signal_dir not in ("XAU", "USD")) else ("AGREE" if raml_dir == signal_dir else "OPPOSE")
+    badge_fa = (
+        "✓ هم‌فاز حراج بازار TPO (2×1D+20D)"
+        if conf == "AGREE"
+        else ("⚖️ مساوی حراج بازار TPO" if conf == "TIE" else "⚠️ تضاد حراج بازار TPO (2×1D+20D)")
+    )
+    summary_fa = (
+        f"رمل حراج بازار TPO (2×1D+1×20D): طلا {xau_team['figureFa']} ({xau_team['score']:+d}) "
+        f"در برابر دلار {usd_team['figureFa']} ({usd_team['score']:+d}) → {badge_fa}"
+    )
+
+    return {
+        "mode": "TPO_2V2_LIVE",
+        "modelId": "TPO_2v2_1D20D_ScaleInv_W2_2x1_V2_AVG",
+        "fHelper": fh,
+        "entryOpen": round(open_p, 2),
+        "atr14": round(atr_v, 2),
+        "prevDate": vp_tpo.get("prev_date", ""),
+        "xauPoleVec": list(xau_pole_vec),
+        "usdPoleVec": list(usd_pole_vec),
+        "levels": {
+            "vp1D": {"val": val_1d, "poc": poc_1d, "vah": vah_1d},
+            "vp5D": {"val": val_5d, "poc": poc_5d, "vah": vah_5d},
+            "vp20D": {"val": val_20d, "poc": poc_20d, "vah": vah_20d},
+            "tpo5D": {"val": tval_5d, "poc": tpoc_5d, "vah": tvah_5d},
+            "tpo20D": {"val": tval_20d, "poc": tpoc_20d, "vah": tvah_20d},
+        },
+        "players": {
+            "xau1D": px_1d,
+            "xau20D": px_20d,
+            "usd1D": pu_1d,
+            "usd20D": pu_20d,
+        },
+        "xauTeam": xau_team,
+        "usdTeam": usd_team,
+        "scoreDiff": diff,
+        "ramlDir": raml_dir,
+        "winnerAction": "LONG XAU" if raml_dir == "XAU" else ("SHORT XAU" if raml_dir == "USD" else "TIE"),
+        "confluence": conf,
+        "badgeFa": badge_fa,
+        "summaryFa": summary_fa,
     }
 
 # ---------------------------------------------------------------------------

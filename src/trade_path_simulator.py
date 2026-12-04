@@ -371,6 +371,9 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
             "all3_agree_rate": 0.0,
             "flip_count": 0,
             "sniper_demoted_count": 0,
+            "sniper_demoted_c_to_b_count": 0,
+            "sniper_demoted_b_to_a_raml_count": 0,
+            "sniper_demoted_b_to_a_tpo_count": 0,
             "raml_agree_count": 0,
             "raml_tie_count": 0,
             "raml_oppose_count": 0,
@@ -401,6 +404,9 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
     all3_cnt = sum(1 for r in sub if r.get("all3_agree"))
     flip_cnt = sum(1 for r in sub if r.get("polarity_flipped"))
     demoted_cnt = sum(1 for r in sub if r.get("sniper_demoted_b_to_a"))
+    demoted_c_cnt = sum(1 for r in sub if r.get("sniper_demoted_c_to_b"))
+    demoted_b_raml_cnt = sum(1 for r in sub if r.get("sniper_demotion_code") == "B_DEMOTED_TO_A_RAML_OPPOSE")
+    demoted_b_tpo_cnt = sum(1 for r in sub if r.get("sniper_demotion_code") == "B_DEMOTED_TO_A_TPO_TIE_OPPOSE")
     r_ag_cnt = sum(1 for r in sub if r.get("raml_s2r2_confluence") == "AGREE")
     r_ti_cnt = sum(1 for r in sub if r.get("raml_s2r2_confluence") == "TIE")
     r_op_cnt = sum(1 for r in sub if r.get("raml_s2r2_confluence") == "OPPOSE")
@@ -447,6 +453,9 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
         "all3_agree_rate": round(all3_cnt * 100.0 / n, 1),
         "flip_count": flip_cnt,
         "sniper_demoted_count": demoted_cnt,
+        "sniper_demoted_c_to_b_count": demoted_c_cnt,
+        "sniper_demoted_b_to_a_raml_count": demoted_b_raml_cnt,
+        "sniper_demoted_b_to_a_tpo_count": demoted_b_tpo_cnt,
         "raml_agree_count": r_ag_cnt,
         "raml_tie_count": r_ti_cnt,
         "raml_oppose_count": r_op_cnt,

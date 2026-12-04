@@ -42,7 +42,7 @@ ARCHIVE_PKL_PATH = os.path.join(DATA_DIR, "xauusd_twin_archive.pkl")
 CALENDAR_JSON_PATH = os.path.join(DATA_DIR, "xauusd_signal_calendar_2026_11_to_2027_03.json")
 CALENDAR_CSV_PATH = os.path.join(DATA_DIR, "xauusd_signal_calendar_2026_11_to_2027_03.csv")
 
-SERVICE_VERSION = "5.3.1"
+SERVICE_VERSION = "5.3.2"
 
 _STATE_LOCK = threading.Lock()
 _CACHE: dict[str, Any] = {
@@ -365,7 +365,8 @@ def api_signals_history(
             hay = (
                 f"{r.get('date', '')} {r.get('weekday', '')} {r.get('direction', '')} "
                 f"{r.get('outcomeBadge', '')} {r.get('selectedMethod', '')} {r.get('consensusBadgeFa', '')} "
-                f"{r.get('polarityFlipCode', '')} {mev.get('eventCode', '')} {mev.get('eventNameEn', '')} {mev.get('eventNameFa', '')}"
+                f"{r.get('polarityFlipCode', '')} {r.get('sniperDemotionCode', '')} "
+                f"{mev.get('eventCode', '')} {mev.get('eventNameEn', '')} {mev.get('eventNameFa', '')}"
             ).lower()
             if q_s not in hay:
                 continue
