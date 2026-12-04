@@ -424,6 +424,229 @@ BULLISH_FIGURES: Final[set[str]] = {"Albus", "Acquisitio", "Laetitia", "Fortuna_
 BEARISH_FIGURES: Final[set[str]] = {"Conjunctio", "Amissio", "Tristitia", "Cauda_Draconis", "Carcer"}
 
 # ---------------------------------------------------------------------------
+# 5B. v5.3.0 SCALE-INVARIANT S2R2-RAML & PURE-POLE V82_V3_QUALITY ENGINE
+# ---------------------------------------------------------------------------
+# 4-bit code order: (Fire, Air, Water, Earth) -> (Name_EN, Name_FA, GEO_SCORE = move * strength)
+VBA_GEO_DATA: Final[dict[str, tuple[str, str, int]]] = {
+    "0000": ("Populus",         "جماعت (Populus)",               0),
+    "1000": ("Laetitia",        "حمره/فرح (Laetitia)",          +3),
+    "0100": ("Rubeus",          "حمره (Rubeus)",                -3),
+    "1100": ("Fortuna Minor",   "نصرت خارجه (Fortuna Minor)",   +1),
+    "0010": ("Albus",           "بیاض (Albus)",                 +1),
+    "1010": ("Amissio",         "قبض خارج (Amissio)",           -3),
+    "0110": ("Conjunctio",      "اجتماع (Conjunctio)",           0),
+    "1110": ("Cauda Draconis",  "ذنب (Cauda Draconis)",         -2),
+    "0001": ("Tristitia",       "انکیس (Tristitia)",            -3),
+    "1001": ("Carcer",          "عقله (Carcer)",                -2),
+    "0101": ("Acquisitio",      "قبض داخل (Acquisitio)",        +3),
+    "1101": ("Puer",            "نقی‌الخد (Puer)",              +2),
+    "0011": ("Fortuna Major",   "نصرت داخله (Fortuna Major)",   +3),
+    "1011": ("Puella",          "جودله (Puella)",               +1),
+    "0111": ("Caput Draconis",  "رأس (Caput Draconis)",         +2),
+    "1111": ("Via",             "طریق (Via)",                    0),
+}
+
+SIGN_RULER_ELEM: Final[dict[str, str]] = {
+    "Aries": "FIRE",
+    "Taurus": "WATER",
+    "Gemini": "EARTH",
+    "Cancer": "WATER",
+    "Leo": "FIRE",
+    "Virgo": "EARTH",
+    "Libra": "WATER",
+    "Scorpio": "FIRE",
+    "Sagittarius": "AIR",
+    "Capricorn": "EARTH",
+    "Aquarius": "EARTH",
+    "Pisces": "AIR",
+}
+
+V82_ARCANUM_3ELEM_MAP: Final[dict[int, tuple[str, str, str]]] = {
+    _k: (_v.split("-")[1].upper(), SIGN_RULER_ELEM[_v.split("-")[0]], _v.split("-")[1].upper())
+    for _k, _v in ARCANUM_22_MAP.items()
+}
+
+
+def compute_s2r2_relative_degree(entry_open: float, s2_level: float, r2_level: float) -> int:
+    """
+    Scale-invariant relative degree of `entry_open` inside the daily `[S2, R2]` 8v8 channel:
+      `deg_s2r2 = floor(clip((open - S2) / max(0.01, R2 - S2), 0.0, 0.9999) * 360.0)` in `0..359`.
+    """
+    span = max(0.01, float(r2_level) - float(s2_level))
+    pos = min(0.9999, max(0.0, (float(entry_open) - float(s2_level)) / span))
+    return int(math.floor(pos * 360.0))
+
+
+def _build_v82_degree_elem_vec(deg: int, f_helper: int) -> tuple[int, int, int, int]:
+    d = int(deg) % 360
+    p = d + int(f_helper)
+    arc = mod_arcanum(p)
+    out = [0, 0, 0, 0]
+    for el in V82_ARCANUM_3ELEM_MAP[arc]:
+        out[ELEMENT_INDEX[el]] += 1
+    out[ELEMENT_INDEX[zodiac_from_deg(d)[1]]] += 1
+    out[ELEMENT_INDEX[zodiac_from_deg(p)[1]]] += 1
+    return (out[0], out[1], out[2], out[3])
+
+
+def _add_elem_vec4(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+    return (a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3])
+
+
+def eval_v82_v3_quality_figure(vec: tuple[int, int, int, int]) -> dict[str, Any]:
+    """
+    Convert 4-element team vector `(Fire, Air, Water, Earth)` via `V3_QUALITY` (`Hot/Cold × Dry/Moist`)
+    into a 16-figure Raml code and `VBA_GEO_DATA` score (`-3..+3`).
+    """
+    f, a, w, e = int(vec[0]), int(vec[1]), int(vec[2]), int(vec[3])
+    hot, cold = f + a, w + e
+    dry, moist = f + e, a + w
+    b1 = 1 if (hot > cold and dry > moist) else 0
+    b2 = 1 if (hot > cold and moist >= dry) else 0
+    b3 = 1 if (cold >= hot and moist > dry) else 0
+    b4 = 1 if (cold > hot and dry >= moist) else 0
+    bit_code = f"{b1}{b2}{b3}{b4}"
+    fig_en, fig_fa, score = VBA_GEO_DATA[bit_code]
+    dots = " / ".join("•" if ch == "1" else "••" for ch in bit_code)
+    return {
+        "vec": [f, a, w, e],
+        "bitCode": bit_code,
+        "dots": dots,
+        "figureEn": fig_en,
+        "figureFa": fig_fa,
+        "score": int(score),
+    }
+
+
+def evaluate_raml_s2r2_confluence(
+    d_ctx: dict[str, Any],
+    entry_open: float | None,
+    s2_level: float | None,
+    r2_level: float | None,
+    signal_dir: str,
+) -> dict[str, Any]:
+    """
+    Evaluate `v5.3.0` Scale-Invariant `S2R2-Raml` (`N2a_SR_S2R2 :: V82_V3_QUALITY`) AND
+    Price-Free `Pure Pole` (`N0_PURE_POLE :: V82_V3_QUALITY`) team comparison:
+      - `XAU_Team = pole_vec(107, 147, 77) + deg_s2r2_vec`
+      - `USD_Team = pole_vec(107, 147, 70) + deg_s2r2_vec`
+      - Confluence vs `signal_dir`: `AGREE` (`1.30x`), `TIE` (`1.00x`), `OPPOSE` (`0.65x`).
+    """
+    fh = int(d_ctx["f_helper"])
+    raw_day_sum = d_ctx.get("ele_date_sum", (0, 0, 0, 0))
+    day_vec = (int(raw_day_sum[0]), int(raw_day_sum[1]), int(raw_day_sum[2]), int(raw_day_sum[3]))
+
+    v_gold = _build_v82_degree_elem_vec(DEG1_GOLD, fh)
+    v_pair = _build_v82_degree_elem_vec(DEG2_XAUUSD, fh)
+    v_home = _build_v82_degree_elem_vec(HOME_XAU_DEG, fh)
+    v_away = _build_v82_degree_elem_vec(AWAY_USD_DEG, fh)
+
+    xau_pole_vec = _add_elem_vec4(_add_elem_vec4(_add_elem_vec4(v_gold, v_pair), v_home), day_vec)
+    usd_pole_vec = _add_elem_vec4(_add_elem_vec4(_add_elem_vec4(v_gold, v_pair), v_away), day_vec)
+
+    # 1. Price-Free Pure Pole (`N0_PURE_POLE :: V82_V3_QUALITY`) — known months in advance!
+    pp_xau = eval_v82_v3_quality_figure(xau_pole_vec)
+    pp_usd = eval_v82_v3_quality_figure(usd_pole_vec)
+    if pp_xau["score"] > pp_usd["score"]:
+        pp_dir = "XAU"
+    elif pp_usd["score"] > pp_xau["score"]:
+        pp_dir = "USD"
+    else:
+        pp_dir = "TIE"
+
+    if pp_dir == "TIE" or signal_dir not in ("XAU", "USD"):
+        pp_conf = "TIE"
+    elif pp_dir == signal_dir:
+        pp_conf = "AGREE"
+    else:
+        pp_conf = "OPPOSE"
+    pp_mult = 1.30 if pp_conf == "AGREE" else (1.00 if pp_conf == "TIE" else 0.65)
+    pp_badge_fa = (
+        "🎯 هم‌فاز قطب خالص (1.30x)"
+        if pp_conf == "AGREE"
+        else ("⚖️ مساوی قطب خالص (1.00x)" if pp_conf == "TIE" else "⚠️ تضاد قطب خالص (0.65x)")
+    )
+    pure_pole_preview = {
+        "ramlDir": pp_dir,
+        "confluence": pp_conf,
+        "confluenceMultiplier": pp_mult,
+        "badgeFa": pp_badge_fa,
+        "xauTeam": pp_xau,
+        "usdTeam": pp_usd,
+        "summaryFa": (
+            f"قطب خالص: طلا {pp_xau['figureFa']} ({pp_xau['score']:+d}) در برابر "
+            f"دلار {pp_usd['figureFa']} ({pp_usd['score']:+d}) → {pp_badge_fa}"
+        ),
+    }
+
+    # 2. Live Scale-Invariant `[S2, R2]` Channel `S2R2-Raml` (`N2a_SR_S2R2 :: V82_V3_QUALITY`)
+    if entry_open is None or s2_level is None or r2_level is None:
+        return {
+            "mode": "PURE_POLE_PRE_OPEN",
+            "degS2R2": None,
+            "decanS2R2": None,
+            "channelPosPct": None,
+            "xauTeam": pp_xau,
+            "usdTeam": pp_usd,
+            "ramlDir": pp_dir,
+            "confluence": pp_conf,
+            "confluenceMultiplier": pp_mult,
+            "confluenceBadgeFa": pp_badge_fa,
+            "summaryFa": pure_pole_preview["summaryFa"],
+            "purePolePreview": pure_pole_preview,
+        }
+
+    deg_s2r2 = compute_s2r2_relative_degree(entry_open, s2_level, r2_level)
+    decan_s2r2 = deg_to_decan36(deg_s2r2)
+    span = max(0.01, float(r2_level) - float(s2_level))
+    pos_pct = round(min(99.99, max(0.0, (float(entry_open) - float(s2_level)) / span * 100.0)), 1)
+
+    v_s2r2 = _build_v82_degree_elem_vec(deg_s2r2, fh)
+    xau_team = eval_v82_v3_quality_figure(_add_elem_vec4(xau_pole_vec, v_s2r2))
+    usd_team = eval_v82_v3_quality_figure(_add_elem_vec4(usd_pole_vec, v_s2r2))
+
+    if xau_team["score"] > usd_team["score"]:
+        raml_dir = "XAU"
+    elif usd_team["score"] > xau_team["score"]:
+        raml_dir = "USD"
+    else:
+        raml_dir = "TIE"
+
+    if raml_dir == "TIE" or signal_dir not in ("XAU", "USD"):
+        conf = "TIE"
+    elif raml_dir == signal_dir:
+        conf = "AGREE"
+    else:
+        conf = "OPPOSE"
+
+    conf_mult = 1.30 if conf == "AGREE" else (1.00 if conf == "TIE" else 0.65)
+    badge_fa = (
+        "🎯 هم‌فاز رمل کانال S2R2 (1.30x)"
+        if conf == "AGREE"
+        else ("⚖️ خنثی/مساوی رمل کانال (1.00x)" if conf == "TIE" else "⚠️ تضاد رمل کانال S2R2 (0.65x)")
+    )
+    summary_fa = (
+        f"رمل کانال [S2,R2] (درجه نسبی {deg_s2r2}° • دکان {decan_s2r2}): "
+        f"طلا {xau_team['figureFa']} ({xau_team['score']:+d}) در برابر "
+        f"دلار {usd_team['figureFa']} ({usd_team['score']:+d}) → {badge_fa}"
+    )
+
+    return {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "degS2R2": deg_s2r2,
+        "decanS2R2": decan_s2r2,
+        "channelPosPct": pos_pct,
+        "xauTeam": xau_team,
+        "usdTeam": usd_team,
+        "ramlDir": raml_dir,
+        "confluence": conf,
+        "confluenceMultiplier": conf_mult,
+        "confluenceBadgeFa": badge_fa,
+        "summaryFa": summary_fa,
+        "purePolePreview": pure_pole_preview,
+    }
+
+# ---------------------------------------------------------------------------
 # 6. SPATIO-TEMPORAL ANCHOR DEFINITIONS & ZERO-LEAKAGE SPLITS
 # ---------------------------------------------------------------------------
 COMEX_NY: Final[dict[str, Any]] = {

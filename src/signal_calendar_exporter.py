@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 Zero-Leakage Multi-Month Signal Calendar Exporter (`2026-11-30` .. `2027-03-31`)
-for `XAUUSD-FUSION-SIGNAL` (`v5.2.1`).
+for `XAUUSD-FUSION-SIGNAL` (`v5.3.0` Sniper `S2R2-Raml` + `N0_PURE_POLE` Pre-Open Layer).
 
 Generates:
-1. Real market outcome reconciliation for all elapsed sessions (`<= latest_bar_date`, e.g. `2026-11-30 .. 2026-12-03`).
+1. Real market outcome reconciliation + exact live `[S2, R2]` `S2R2-Raml` Sniper & Quarter-Kelly sizing
+   for all elapsed sessions (`<= latest_bar_date`, e.g. `2026-11-30 .. 2026-12-03`).
 2. Price-Free Twin Signature (`GOOGLE_SHEET` through `2027-02-26` + `EPHEMERIS_FALLBACK` in `2027-03`)
    + Dual-Pole `18:00 ET` Ephemeris + Macro-Event Gematria + 16-Figure Raml (`Method A2_ASC [V3]`)
-   signals, `STEP / GEO / LOCK3` vote breakdowns, Price-Free Tier (`C / B / A / HOLD`),
-   Price-Free Vetoes (`V1 / V2 / V4`), and Live-Price Filter status (`V3 / V5 / V6 / 8v8 Roster / P2 / P3`)
+   + Price-Free `N0_PURE_POLE :: V82_V3_QUALITY` pre-open confluence preview (with `18:00 ET` live `S2R2` trigger note)
    for all upcoming sessions through `2027-03-31`.
 3. Exports both `data/xauusd_signal_calendar_2026_11_to_2027_03.json` and
    `data/xauusd_signal_calendar_2026_11_to_2027_03.csv` (UTF-8-SIG for Excel/Sheets RTL compatibility).
@@ -42,6 +42,7 @@ from src.xauusd_config import (
     DEG2_XAUUSD,
     ELEMENT_ORDER,
     HOME_XAU_DEG,
+    evaluate_raml_s2r2_confluence,
     mod_arcanum,
 )
 from src.xauusd_gold_cba_engine import FrozenGoldCbaConfig
@@ -330,6 +331,18 @@ def evaluate_price_free_future_session(
     if polarity_flipped and win_prob_pct >= 85.0:
         win_prob_pct = 84.5
 
+    # 4B. v5.3.0 Price-Free Pure-Pole Raml Preview (`N0_PURE_POLE :: V82_V3_QUALITY`) before 18:00 ET [S2, R2] Open
+    pure_pole_raml = evaluate_raml_s2r2_confluence(
+        d_ctx=ea_pf["d_ctx"],
+        entry_open=None,
+        s2_level=None,
+        r2_level=None,
+        signal_dir=raw_dir,
+    )
+    pf_base_kelly = 1.20 if pf_is_c else (1.00 if pf_is_b else (0.80 if pf_is_a else 0.0))
+    pf_conf_mult = float(pure_pole_raml["confluenceMultiplier"])
+    pf_kelly_preview = round(pf_base_kelly * pf_conf_mult, 2) if (pf_is_a and pf_is_b) else pf_base_kelly
+
     # 5. Exact Live-Price Filter Checklist at 18:00 ET Session Open (`T_0`)
     live_checks: list[str] = []
     if not pf_is_a:
@@ -345,8 +358,16 @@ def evaluate_price_free_future_session(
                 live_checks.append("قفل عمیق (Deep Reversal): بی‌نیاز از حد آستانه zb برای Tier B")
             else:
                 live_checks.append("تأیید Tier B در 18:00 ET: راستر ۸×۸ هم‌سو (zb >= +0.10) یا هم‌جهت روند کلان")
+            live_checks.append(
+                "اسنایپر S2R2-Raml در 18:00 ET: محاسبه deg_s2r2 روی کانال زنده [S2,R2] (در صورت تضاد OPPOSE، تنزل Tier B→A و ضریب حجم 0.65x؛ در صورت هم‌فازی AGREE، ضریب حجم 1.30x)"
+            )
         elif margin == 1:
             live_checks.append("حاشیه ۱ رأی: نیازمند تأیید مرکب راستر ۸×۸ (comp_ab >= +0.18) و عدم فشردگی S/R (V5)")
+
+        if pf_is_c:
+            live_checks.append(
+                "ضریب حجم S2R2-Raml در 18:00 ET: روی کانال زنده [S2,R2] ضریب 1.30x (هم‌فاز) / 1.00x (مساوی) / 0.65x (تضاد) اعمال می‌شود"
+            )
 
         if not (all3_strong or deep_rev):
             live_checks.append("چک V3: عدم مخالفت شدید راستر ۸×۸ (zb > -0.72)")
@@ -397,6 +418,10 @@ def evaluate_price_free_future_session(
         "pf_orig_dir": orig_raw_dir,
         "pf_action": pf_action,
         "pf_win_prob_pct": win_prob_pct,
+        "pf_base_kelly": pf_base_kelly,
+        "pf_conf_mult": pf_conf_mult,
+        "pf_kelly_preview": pf_kelly_preview,
+        "pure_pole_raml": pure_pole_raml,
         "pf_polarity_flipped": polarity_flipped,
         "pf_polarity_flip_code": polarity_flip_code,
         "pf_polarity_flip_reason_fa": polarity_flip_reason_fa,
@@ -414,7 +439,7 @@ def generate_signal_calendar_range(
     archive_full: HistoricalTwinArchive,
     latest_rec: dict[str, Any],
     frozen_cfg: FrozenGoldCbaConfig,
-    version: str = "5.2.1",
+    version: str = "5.3.0",
 ) -> dict[str, Any]:
     """
     Generate the complete weekday signal calendar from `start_date_iso` through `end_date_iso`,
@@ -460,6 +485,8 @@ def generate_signal_calendar_range(
             s12 = by_dt_card["signature12Col"]
             mev = by_dt_card["macroEvent"]
             hrow = history_by_date.get(dt_iso, {})
+            rs2 = by_dt_card.get("ramlS2R2", {}) or {}
+            pp_prev = rs2.get("purePolePreview", {}) or {}
 
             rows.append(
                 {
@@ -480,6 +507,21 @@ def generate_signal_calendar_range(
                     "signalDir": by_dt_card["biasDirection"],
                     "action": by_dt_card["direction"],
                     "winProbPct": by_dt_card["winProbPct"],
+                    "baseKellyMultiplier": by_dt_card.get("baseKellyMultiplier", by_dt_card["kellyMultiplier"]),
+                    "ramlConfluenceMult": by_dt_card.get("ramlConfluenceMult", 0.0),
+                    "ramlSuggestedMult": by_dt_card.get("ramlSuggestedMult", 1.0),
+                    "kellyMultiplier": by_dt_card["kellyMultiplier"],
+                    "ramlS2R2Confluence": by_dt_card.get("ramlS2R2Confluence", "TIE"),
+                    "ramlS2R2Deg": by_dt_card.get("ramlS2R2Deg"),
+                    "ramlXauFigureFa": rs2.get("xauTeam", {}).get("figureFa", ""),
+                    "ramlXauScore": rs2.get("xauTeam", {}).get("score", 0),
+                    "ramlUsdFigureFa": rs2.get("usdTeam", {}).get("figureFa", ""),
+                    "ramlUsdScore": rs2.get("usdTeam", {}).get("score", 0),
+                    "purePoleConfluence": pp_prev.get("confluence", "TIE"),
+                    "purePoleSuggestedMult": pp_prev.get("confluenceMultiplier", 1.0),
+                    "sniperDemotedBToA": bool(by_dt_card.get("sniperDemotedBToA", False)),
+                    "sniperDemotionCode": by_dt_card.get("sniperDemotionCode", ""),
+                    "ramlSummaryFa": rs2.get("summaryFa", ""),
                     "polarityFlipped": bool(by_dt_card.get("polarityFlipped", False)),
                     "polarityFlipCode": by_dt_card.get("polarityFlipCode", ""),
                     "polarityFlipReasonFa": by_dt_card.get("polarityFlipReasonFa", ""),
@@ -501,7 +543,7 @@ def generate_signal_calendar_range(
                     "eleP": s12["ELEP_FAWE"],
                     "priceFreeVetoes": [v for v in by_dt_card["vetoReasons"] if v in ("V1_TIE_5050_NOISE", "V2_TRAP_100", "V4_DECAN_00_CONFLICT")],
                     "livePriceVetoes": [v for v in by_dt_card["vetoReasons"] if v not in ("V1_TIE_5050_NOISE", "V2_TRAP_100", "V4_DECAN_00_CONFLICT")],
-                    "livePriceStatusFa": "✓ سشن منقضی‌شده — قیمت واقعی و راستر ۸×۸ قطعی ثبت شد",
+                    "livePriceStatusFa": "✓ سشن منقضی‌شده — قیمت واقعی، کانال [S2,R2] و لایه اسنایپر S2R2-Raml قطعی ثبت شد",
                     "spotProjectedTier": by_dt_card["tier"],
                     "spotProjectedAction": by_dt_card["direction"],
                     "hasTier1Event": bool(mev.get("hasTier1Event", False)),
@@ -535,7 +577,7 @@ def generate_signal_calendar_range(
                 }
             )
         else:
-            # Future trading day (> latest_bar_iso): compute Price-Free Core + Spot-Anchored reference side-by-side!
+            # Future trading day (> latest_bar_iso): compute Price-Free Core + Pure-Pole Raml Preview + Spot-Anchored reference!
             pf = evaluate_price_free_future_session(
                 dt_iso=dt_iso,
                 weekday_en=wd_en,
@@ -557,6 +599,7 @@ def generate_signal_calendar_range(
             sig = pf["sig"]
             tmc = ec["three_method_comparison"]
             mev = pf["macro_ev"]
+            pp_raml = pf["pure_pole_raml"]
 
             sess_status = (
                 "GLOBAL_BULLION_HOLIDAY"
@@ -566,6 +609,7 @@ def generate_signal_calendar_range(
             eff_tier = "HOLD" if is_global_holiday else pf["pf_tier"]
             eff_badge = "🏖️ تعطیل بازار جهانی" if is_global_holiday else pf["pf_tier_badge"]
             eff_action = "MARKET CLOSED (HOLIDAY)" if is_global_holiday else pf["pf_action"]
+            eff_kelly = 0.0 if is_global_holiday else pf["pf_kelly_preview"]
 
             rows.append(
                 {
@@ -586,6 +630,23 @@ def generate_signal_calendar_range(
                     "signalDir": pf["pf_raw_dir"],
                     "action": eff_action,
                     "winProbPct": pf["pf_win_prob_pct"],
+                    "baseKellyMultiplier": 0.0 if is_global_holiday else pf["pf_base_kelly"],
+                    "ramlConfluenceMult": 0.0 if is_global_holiday else pf["pf_conf_mult"],
+                    "ramlSuggestedMult": pf["pf_conf_mult"],
+                    "kellyMultiplier": eff_kelly,
+                    "ramlS2R2Confluence": "PENDING_1800_OPEN",
+                    "ramlS2R2Deg": None,
+                    "ramlXauFigureFa": pp_raml["xauTeam"]["figureFa"],
+                    "ramlXauScore": pp_raml["xauTeam"]["score"],
+                    "ramlUsdFigureFa": pp_raml["usdTeam"]["figureFa"],
+                    "ramlUsdScore": pp_raml["usdTeam"]["score"],
+                    "purePoleConfluence": pp_raml["confluence"],
+                    "purePoleSuggestedMult": pp_raml["confluenceMultiplier"],
+                    "sniperDemotedBToA": False,
+                    "sniperDemotionCode": "",
+                    "ramlSummaryFa": (
+                        f"{pp_raml['summaryFa']} • در لحظه بازگشایی 18:00 ET لایه S2R2-Raml زنده روی کانال [S2,R2] اعمال می‌شود"
+                    ),
                     "polarityFlipped": bool(pf["pf_polarity_flipped"]),
                     "polarityFlipCode": pf["pf_polarity_flip_code"],
                     "polarityFlipReasonFa": pf["pf_polarity_flip_reason_fa"],
@@ -614,6 +675,7 @@ def generate_signal_calendar_range(
                     "livePriceStatusFa": holiday_note_fa if is_global_holiday else pf["live_price_status_fa"],
                     "spotProjectedTier": spot_card["tier"],
                     "spotProjectedAction": spot_card["direction"],
+                    "spotProjectedRamlConfluence": spot_card.get("ramlS2R2Confluence", "TIE"),
                     "hasTier1Event": bool(mev.get("hasTier1Event", False)),
                     "eventCode": mev.get("eventCode", "NONE"),
                     "eventNameFa": mev.get("eventNameFa", ""),
@@ -661,6 +723,9 @@ def generate_signal_calendar_range(
         macro_cnt = sum(1 for r in tradable if r["hasTier1Event"])
         flip_cnt = sum(1 for r in active_a if r["polarityFlipped"])
         shield_cnt = sum(1 for r in tradable if r["ramlShieldBlockedM2"])
+        pp_agree_cnt = sum(1 for r in active_a if r.get("purePoleConfluence") == "AGREE")
+        pp_oppose_cnt = sum(1 for r in active_a if r.get("purePoleConfluence") == "OPPOSE")
+        demoted_cnt = sum(1 for r in active_a if r.get("sniperDemotedBToA"))
         settled_act = [r for r in active_a if r["isSettled"] and r["actualDir"] in ("XAU", "USD")]
         settled_dw = sum(1 for r in settled_act if r["dailyTargetWin"])
         settled_ew = sum(1 for r in settled_act if r["execWin"])
@@ -684,6 +749,9 @@ def generate_signal_calendar_range(
             "tier1MacroDaysCount": macro_cnt,
             "polarityFlipsCount": flip_cnt,
             "ramlShieldSavesCount": shield_cnt,
+            "purePoleAgreeActiveCount": pp_agree_cnt,
+            "purePoleOpposeActiveCount": pp_oppose_cnt,
+            "sniperDemotionsCount": demoted_cnt,
             "signatureSources": sorted({r["signatureSource"] for r in tradable}),
             "settledTradesCount": len(settled_act),
             "settledDailyWins": settled_dw,
@@ -705,6 +773,12 @@ def generate_signal_calendar_range(
         "latestSettledBarDate": latest_bar_iso,
         "referenceSpotUsd": ref_spot,
         "referenceAtr14Usd": round(ref_atr14, 2),
+        "ramlMethodologyNoteFa": (
+            "در سشن‌های تسویه‌شده (<= آخرین کندل بسته)، درجه نسبی deg_s2r2 روی کانال واقعی [S2, R2] در 18:00 ET محاسبه شده "
+            "و قانون اسنایپر Tier B→A (B_DEMOTED_TO_A_RAML_OPPOSE) و ضریب حجم Quarter-Kelly (1.30x هم‌فاز / 1.00x مساوی / 0.65x تضاد) قطعی است. "
+            "برای روزهای آینده که هنوز Open و کانال [S2, R2] لحظه‌ای شکل نگرفته، پیش‌نمایش ۱۰۰٪ مستقل از قیمت قطب خالص "
+            "(N0_PURE_POLE :: V82_V3_QUALITY) گزارش شده و در رأس ساعت 18:00 ET لایه S2R2 زنده روی کانال واقعی اعمال می‌گردد."
+        ),
         "rangeStart": start_date_iso,
         "rangeEnd": end_date_iso,
         "totalWeekdays": len(rows),
@@ -727,6 +801,15 @@ def generate_signal_calendar_range(
         "action",
         "signalDir",
         "winProbPct",
+        "kellyMultiplier",
+        "ramlS2R2Confluence",
+        "purePoleConfluence",
+        "ramlSuggestedMult",
+        "sniperDemotedBToA",
+        "ramlXauFigureFa",
+        "ramlXauScore",
+        "ramlUsdFigureFa",
+        "ramlUsdScore",
         "selectedMethod",
         "all3Agree",
         "twinVotes",
@@ -755,6 +838,7 @@ def generate_signal_calendar_range(
         "execWin",
         "execPnl",
         "outcomeBadge",
+        "ramlSummaryFa",
         "livePriceStatusFa",
     ]
     with open(CALENDAR_CSV_PATH, "w", encoding="utf-8-sig", newline="") as fc:

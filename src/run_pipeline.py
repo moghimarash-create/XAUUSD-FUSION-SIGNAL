@@ -56,7 +56,7 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 SHARDS_DIR = os.path.join(ROOT_DIR, "shards")
 
-PIPELINE_VERSION = "5.2.1"
+PIPELINE_VERSION = "5.3.0"
 LOCKED_ANCHOR_KEY = "ANCHOR_DUAL_POLE_1800"
 LOCKED_ROUNDING_MODE = "round"
 
@@ -160,7 +160,17 @@ def _build_compact_history_row(r: dict[str, Any]) -> dict[str, Any]:
         "polarityFlipReasonFa": r.get("polarity_flip_reason_fa", ""),
         "macroEvent": _compact_macro_event(mev),
         "winProbPct": r["win_prob_pct"],
+        "baseKellyMultiplier": r.get("base_kelly_multiplier", r["kelly_multiplier"]),
+        "ramlConfluenceMult": r.get("raml_confluence_mult", 0.0),
+        "ramlSuggestedMult": r.get("raml_suggested_mult", 1.0),
         "kellyMultiplier": r["kelly_multiplier"],
+        "ramlS2R2Confluence": r.get("raml_s2r2_confluence", "TIE"),
+        "ramlS2R2Dir": r.get("raml_s2r2_dir", "TIE"),
+        "ramlS2R2Deg": r.get("raml_s2r2_deg"),
+        "ramlS2R2": r.get("raml_s2r2", {}),
+        "sniperDemotedBToA": bool(r.get("sniper_demoted_b_to_a", False)),
+        "sniperDemotionCode": r.get("sniper_demotion_code", ""),
+        "sniperDemotionReasonFa": r.get("sniper_demotion_reason_fa", ""),
         "entryPrice": r["entry"],
         "sl": r["sl"],
         "tp1": r["tp1"],
@@ -526,7 +536,17 @@ def build_live_signal_card(
         "macroEvent": cba["macro_event"],
         "f1ArcanumElement": cba.get("f1_arcanum_element", ""),
         "winProbPct": cba["win_prob_pct"],
+        "baseKellyMultiplier": cba.get("base_kelly_multiplier", cba["kelly_multiplier"]),
+        "ramlConfluenceMult": cba.get("raml_confluence_mult", 0.0),
+        "ramlSuggestedMult": cba.get("raml_suggested_mult", 1.0),
         "kellyMultiplier": cba["kelly_multiplier"],
+        "ramlS2R2Confluence": cba.get("raml_s2r2_confluence", "TIE"),
+        "ramlS2R2Dir": cba.get("raml_s2r2_dir", "TIE"),
+        "ramlS2R2Deg": cba.get("raml_s2r2_deg"),
+        "ramlS2R2": cba.get("raml_s2r2", {}),
+        "sniperDemotedBToA": bool(cba.get("sniper_demoted_b_to_a", False)),
+        "sniperDemotionCode": cba.get("sniper_demotion_code", ""),
+        "sniperDemotionReasonFa": cba.get("sniper_demotion_reason_fa", ""),
         "entryPrice": cba["entry"],
         "sl": cba["sl"],
         "tp1": cba["tp1"],
@@ -1050,7 +1070,9 @@ def build_signal_by_date_payload(
         "modeBadgeFa": "پیشبینی تاریخ آتی",
         "futureProjectionNoteFa": (
             f"پیشبینی تاریخ آتی ({eval_iso}) — منبع ماتریس ۱۲ ستونی: {sig_src_fa} • "
-            f"انتخابگر هوشمند ۳ روشه ({card['twinConsensus']['selectedMethodFa']}) و سطوح ۸×۸ بر پایه آخرین اسپات (${card['spotPrice']:,.2f})."
+            f"انتخابگر هوشمند ۳ روشه ({card['twinConsensus']['selectedMethodFa']}) • "
+            f"پیش‌نمایش مستقل از قیمت ({card.get('ramlS2R2', {}).get('purePolePreview', {}).get('summaryFa', '')}) — "
+            f"در لحظه بازگشایی 18:00 ET، لایه اسنایپر S2R2-Raml روی کانال [S2, R2] زنده اعمال می‌شود."
         ),
         **card,
         "actualMove": None,
@@ -1203,10 +1225,16 @@ def run_full_pipeline(force_refresh_market: bool = False) -> dict[str, Any]:
         with open(v51_path, encoding="utf-8") as f:
             v51_splits = json.load(f).get("splits")
 
+    v521_splits = None
+    v521_path = os.path.join(DATA_DIR, "v521_backtest_summary.json")
+    if os.path.exists(v521_path):
+        with open(v521_path, encoding="utf-8") as f:
+            v521_splits = json.load(f).get("splits")
+
     summary_export = {
         "service": "XAUUSD-FUSION-SIGNAL",
         "version": PIPELINE_VERSION,
-        "versionTag": "v5.2.1",
+        "versionTag": "v5.3.0",
         "lastUpdatedUtc": now_iso,
         "latestBarDate": latest_rec["date"],
         "locked_anchor": winner_run["anchor_key"],
@@ -1246,8 +1274,8 @@ def run_full_pipeline(force_refresh_market: bool = False) -> dict[str, Any]:
             "v4": v4_splits,
             "v50": v50_splits,
             "v51": v51_splits,
-            "v52": winner_run["splits"],
-            "v521": winner_run["splits"],
+            "v521": v521_splits,
+            "v530": winner_run["splits"],
         },
     }
     with open(os.path.join(DATA_DIR, "xauusd_backtest_summary.json"), "w", encoding="utf-8") as f:

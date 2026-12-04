@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 `NBA-FUSION-SIGNAL` Isomorphic 3-Tier `Gold CBA` + 6-Layer `Veto Shield` Engine
-for Spot Gold (`src/xauusd_gold_cba_engine.py` — `v5.0.0 Production Engine`).
+for Spot Gold (`src/xauusd_gold_cba_engine.py` — `v5.3.0 Sniper Production Engine`).
 
 STRICT ARCHITECTURAL INVARIANTS:
 1. True Sheet-Backed 4-Method Smart Twin Selector (`Engine C`: `LOCK3 / GEO / STEP / LOCK2` + `all3Agree`)
@@ -11,7 +11,9 @@ STRICT ARCHITECTURAL INVARIANTS:
    - Filters out genuine `50/50` ties, `TRAP_100` (`minr == 0` small pools), `Decan 0/0` conflicts,
      and `1-vote` noise boxed `< 0.15 ATR` against opposing S/R walls.
 2. Strict Hierarchical Tiers & Quarter-Kelly Multipliers (`👑 Tier C ⊂ ⭐ Tier B ⊂ 🟢 Tier A`, `subsetViolations == 0`),
-   calibrated & frozen strictly on `Train (2012–2024)` (`date <= 2024-12-31`).
+   calibrated & frozen strictly on `Train (2012–2024)` (`date <= 2024-12-31`), enhanced in `v5.3.0` with
+   Scale-Invariant `S2R2-Raml` (`V82_V3_QUALITY`) Sniper `Tier B -> A` demotion (`B_DEMOTED_TO_A_RAML_OPPOSE`)
+   and Smart Quarter-Kelly Confluence Sizing (`1.30x AGREE / 1.00x TIE / 0.65x OPPOSE`).
 """
 from __future__ import annotations
 
@@ -29,6 +31,7 @@ from src.xauusd_config import (
     DEG2_XAUUSD,
     ELEMENT_ORDER,
     HOME_XAU_DEG,
+    evaluate_raml_s2r2_confluence,
     mod_arcanum,
     price_to_deg,
     zodiac_from_deg,
@@ -518,11 +521,41 @@ def evaluate_xauusd_gold_cba(
     if polarity_flipped and win_prob_pct >= 85.0:
         win_prob_pct = 84.5
 
+    # v5.3.0 Scale-Invariant Channel Raml Confluence (`N2a_SR_S2R2 :: V82_V3_QUALITY`) + Sniper Tier B + Kelly Sizing:
+    raml_s2r2 = evaluate_raml_s2r2_confluence(
+        d_ctx=eng_a["d_ctx"],
+        entry_open=entry_open,
+        s2_level=float(eng_b["s2"]),
+        r2_level=float(eng_b["r2"]),
+        signal_dir=raw_dir,
+    )
+    pre_demotion_is_b = bool(is_b)
+    sniper_demoted_b_to_a = False
+    sniper_demotion_code = ""
+    sniper_demotion_reason_fa = ""
+
+    # Option 2-b (Sniper Tier B): Demote non-C Tier B -> Tier A when S2R2-Raml strictly opposes (`0` system trade loss!)
+    if is_b and (not is_c) and (raml_s2r2["confluence"] == "OPPOSE"):
+        is_b = False
+        sniper_demoted_b_to_a = True
+        sniper_demotion_code = "B_DEMOTED_TO_A_RAML_OPPOSE"
+        sniper_demotion_reason_fa = (
+            "🎯 اسنایپر Tier B: تنزل رتبه از Tier B به Tier A به علت تضاد مستقیم رمل کانال S2R2 "
+            "(B_DEMOTED_TO_A_RAML_OPPOSE)"
+        )
+        win_prob_pct = round(max(48.0, win_prob_pct - 1.5), 1)
+
     pick = raw_dir if is_a else ""
     action = "LONG XAU" if pick == "XAU" else ("SHORT XAU" if pick == "USD" else "HOLD / VETO")
     tier_grade = "C" if is_c else ("B" if is_b else ("A" if is_a else ""))
     tier_badge = "👑 Tier C" if is_c else ("⭐ Tier B" if is_b else ("🟢 Tier A" if is_a else "🛡️ HOLD/VETO"))
-    kelly_mult = 1.20 if is_c else (1.00 if is_b else (0.80 if is_a else 0.0))
+    base_kelly_mult = 1.20 if is_c else (1.00 if is_b else (0.80 if is_a else 0.0))
+    raml_conf_mult = float(raml_s2r2["confluenceMultiplier"])
+    kelly_mult = (
+        round(base_kelly_mult * raml_conf_mult, 2)
+        if (is_a and pre_demotion_is_b)
+        else base_kelly_mult
+    )
 
     final_dir = pick if pick else raw_dir
     if macro_ev.get("hasTier1Event"):
@@ -585,7 +618,17 @@ def evaluate_xauusd_gold_cba(
         "is_a": is_a,
         "tier": tier_grade,
         "tier_badge": tier_badge,
+        "base_kelly_multiplier": base_kelly_mult,
+        "raml_confluence_mult": raml_conf_mult if is_a else 0.0,
+        "raml_suggested_mult": raml_conf_mult,
         "kelly_multiplier": kelly_mult,
+        "raml_s2r2_confluence": raml_s2r2["confluence"],
+        "raml_s2r2_dir": raml_s2r2["ramlDir"],
+        "raml_s2r2_deg": raml_s2r2["degS2R2"],
+        "raml_s2r2": raml_s2r2,
+        "sniper_demoted_b_to_a": sniper_demoted_b_to_a,
+        "sniper_demotion_code": sniper_demotion_code,
+        "sniper_demotion_reason_fa": sniper_demotion_reason_fa,
         "win_prob_pct": win_prob_pct,
         "confidence_pct": win_prob_pct,
         "rr_ratio": rr_ratio,

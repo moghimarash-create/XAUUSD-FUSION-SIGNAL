@@ -302,7 +302,13 @@
     }
 
     $("hero-tier-badge").textContent = card.tierBadge || "🛡️ HOLD/VETO";
-    $("hero-kelly-pill").textContent = `Quarter-Kelly: ${Number(card.kellyMultiplier || 0).toFixed(2)}x`;
+    const effK = Number(card.kellyMultiplier || 0).toFixed(2);
+    const ramlMult = Number(card.ramlSuggestedMult || 1).toFixed(2);
+    const ramlConf = card.ramlS2R2Confluence || "TIE";
+    $("hero-kelly-pill").textContent =
+      card.isA && Number(card.ramlConfluenceMult || 0) > 0
+        ? `Quarter-Kelly: ${effK}x (${ramlConf} ${ramlMult}x)`
+        : `Quarter-Kelly: ${effK}x`;
     $("hero-direction-en").textContent = `${dir} • Bias: ${bias === "XAU" ? "LONG XAU (77°)" : "SHORT XAU / USD (70°)"}`;
 
     const flipEl = $("hero-polarity-flip");
@@ -312,6 +318,19 @@
         flipEl.textContent = card.polarityFlipReasonFa || card.polarityFlipBadgeFa || "🔄 چرخش قطبیت هوشمند";
       } else {
         flipEl.classList.add("hidden");
+      }
+    }
+
+    const ramlEl = $("hero-raml-s2r2");
+    if (ramlEl) {
+      const rs2 = card.ramlS2R2 || {};
+      if (rs2 && rs2.summaryFa) {
+        ramlEl.classList.remove("hidden");
+        ramlEl.textContent = card.sniperDemotedBToA
+          ? `${card.sniperDemotionReasonFa} • ${rs2.summaryFa}`
+          : `🎲 ${rs2.summaryFa}`;
+      } else {
+        ramlEl.classList.add("hidden");
       }
     }
 
@@ -749,12 +768,24 @@
         const modeShort = r.all3Agree ? "حالت ۱ ✨" : `حالت ${r.consensusMode || 2}`;
         const mthCell = `<span class="${mthPillCls}">${r.selectedMethodFa || r.selectedMethod || "LOCK3"} • ${modeShort}</span>`;
 
+        const rConf = r.ramlS2R2Confluence || "TIE";
+        const rSummary = (r.ramlS2R2 && r.ramlS2R2.summaryFa) || "";
+        const ramlMini = !r.isA
+          ? ""
+          : r.sniperDemotedBToA
+          ? ` <span class="mini-macro-tag flipped" title="${r.sniperDemotionReasonFa || rSummary}">🎯B→A</span>`
+          : rConf === "AGREE"
+          ? ` <span class="mini-macro-tag" title="${rSummary}">🎯1.3x</span>`
+          : rConf === "OPPOSE"
+          ? ` <span class="mini-macro-tag flipped" title="${rSummary}">⚠️0.65x</span>`
+          : "";
+
         return `
           <tr class="clickable-ledger-row ${selCls}" data-date="${r.date}" title="کلیک برای بارگذاری کامل رادار تاریخ ${r.date}">
             <td><strong class="ltr-num">🔍 ${r.date}</strong> ${macroIcon}</td>
             <td>${wdFa}</td>
             <td>${mthCell}</td>
-            <td><span class="ltr-num">${r.tierBadge} (${Number(r.kellyMultiplier).toFixed(2)}x)</span></td>
+            <td><span class="ltr-num">${r.tierBadge} (${Number(r.kellyMultiplier).toFixed(2)}x)</span>${ramlMini}</td>
             <td>${sigTxt}</td>
             <td class="ltr-num">${Number(r.winProbPct).toFixed(1)}%</td>
             <td class="ltr-num">${fmtUsd(r.entryPrice)} / ${fmtUsd(r.sl)}</td>

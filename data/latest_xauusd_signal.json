@@ -1,9 +1,9 @@
 {
   "service": "XAUUSD-FUSION-SIGNAL",
-  "version": "5.2.1",
+  "version": "5.3.0",
   "anchor": "ANCHOR_DUAL_POLE_1800",
   "feedSource": "CACHED_VERIFIED_FEED",
-  "lastUpdatedUtc": "2026-12-03T22:55:21Z",
+  "lastUpdatedUtc": "2026-12-04T05:37:39Z",
   "sessionDate": "2026-12-03",
   "weekday": "Thursday",
   "candleOpenUtc": "2026-12-02T23:00:00Z",
@@ -100,7 +100,86 @@
   },
   "f1ArcanumElement": "EARTH",
   "winProbPct": 83.1,
+  "baseKellyMultiplier": 1.0,
+  "ramlConfluenceMult": 1.0,
+  "ramlSuggestedMult": 1.0,
   "kellyMultiplier": 1.0,
+  "ramlS2R2Confluence": "TIE",
+  "ramlS2R2Dir": "TIE",
+  "ramlS2R2Deg": 223,
+  "ramlS2R2": {
+    "mode": "S2R2_LIVE_CHANNEL",
+    "degS2R2": 223,
+    "decanS2R2": 23,
+    "channelPosPct": 62.0,
+    "xauTeam": {
+      "vec": [
+        4,
+        6,
+        9,
+        12
+      ],
+      "bitCode": "0001",
+      "dots": "•• / •• / •• / •",
+      "figureEn": "Tristitia",
+      "figureFa": "انکیس (Tristitia)",
+      "score": -3
+    },
+    "usdTeam": {
+      "vec": [
+        7,
+        6,
+        9,
+        9
+      ],
+      "bitCode": "0001",
+      "dots": "•• / •• / •• / •",
+      "figureEn": "Tristitia",
+      "figureFa": "انکیس (Tristitia)",
+      "score": -3
+    },
+    "ramlDir": "TIE",
+    "confluence": "TIE",
+    "confluenceMultiplier": 1.0,
+    "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+    "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 223° • دکان 23): طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+    "purePolePreview": {
+      "ramlDir": "TIE",
+      "confluence": "TIE",
+      "confluenceMultiplier": 1.0,
+      "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+      "xauTeam": {
+        "vec": [
+          2,
+          6,
+          6,
+          12
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          5,
+          6,
+          6,
+          9
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+    }
+  },
+  "sniperDemotedBToA": false,
+  "sniperDemotionCode": "",
+  "sniperDemotionReasonFa": "",
   "entryPrice": 3687.1,
   "sl": 3609.79,
   "tp1": 3714.67,
@@ -2472,7 +2551,86 @@
     "is_a": true,
     "tier": "B",
     "tier_badge": "⭐ Tier B",
+    "base_kelly_multiplier": 1.0,
+    "raml_confluence_mult": 1.0,
+    "raml_suggested_mult": 1.0,
     "kelly_multiplier": 1.0,
+    "raml_s2r2_confluence": "TIE",
+    "raml_s2r2_dir": "TIE",
+    "raml_s2r2_deg": 223,
+    "raml_s2r2": {
+      "mode": "S2R2_LIVE_CHANNEL",
+      "degS2R2": 223,
+      "decanS2R2": 23,
+      "channelPosPct": 62.0,
+      "xauTeam": {
+        "vec": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          7,
+          6,
+          9,
+          9
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "ramlDir": "TIE",
+      "confluence": "TIE",
+      "confluenceMultiplier": 1.0,
+      "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 223° • دکان 23): طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "purePolePreview": {
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+        "xauTeam": {
+          "vec": [
+            2,
+            6,
+            6,
+            12
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            5,
+            6,
+            6,
+            9
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+      }
+    },
+    "sniper_demoted_b_to_a": false,
+    "sniper_demotion_code": "",
+    "sniper_demotion_reason_fa": "",
     "win_prob_pct": 83.1,
     "confidence_pct": 83.1,
     "rr_ratio": 0.83,
@@ -2643,7 +2801,86 @@
     },
     "f1ArcanumElement": "EARTH",
     "winProbPct": 83.1,
+    "baseKellyMultiplier": 1.0,
+    "ramlConfluenceMult": 1.0,
+    "ramlSuggestedMult": 1.0,
     "kellyMultiplier": 1.0,
+    "ramlS2R2Confluence": "TIE",
+    "ramlS2R2Dir": "TIE",
+    "ramlS2R2Deg": 223,
+    "ramlS2R2": {
+      "mode": "S2R2_LIVE_CHANNEL",
+      "degS2R2": 223,
+      "decanS2R2": 23,
+      "channelPosPct": 62.0,
+      "xauTeam": {
+        "vec": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          7,
+          6,
+          9,
+          9
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "ramlDir": "TIE",
+      "confluence": "TIE",
+      "confluenceMultiplier": 1.0,
+      "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 223° • دکان 23): طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "purePolePreview": {
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+        "xauTeam": {
+          "vec": [
+            2,
+            6,
+            6,
+            12
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            5,
+            6,
+            6,
+            9
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+      }
+    },
+    "sniperDemotedBToA": false,
+    "sniperDemotionCode": "",
+    "sniperDemotionReasonFa": "",
     "entryPrice": 3687.1,
     "sl": 3609.79,
     "tp1": 3714.67,
@@ -5015,7 +5252,86 @@
       "is_a": true,
       "tier": "B",
       "tier_badge": "⭐ Tier B",
+      "base_kelly_multiplier": 1.0,
+      "raml_confluence_mult": 1.0,
+      "raml_suggested_mult": 1.0,
       "kelly_multiplier": 1.0,
+      "raml_s2r2_confluence": "TIE",
+      "raml_s2r2_dir": "TIE",
+      "raml_s2r2_deg": 223,
+      "raml_s2r2": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "degS2R2": 223,
+        "decanS2R2": 23,
+        "channelPosPct": 62.0,
+        "xauTeam": {
+          "vec": [
+            4,
+            6,
+            9,
+            12
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            7,
+            6,
+            9,
+            9
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+        "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 223° • دکان 23): طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+        "purePolePreview": {
+          "ramlDir": "TIE",
+          "confluence": "TIE",
+          "confluenceMultiplier": 1.0,
+          "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+          "xauTeam": {
+            "vec": [
+              2,
+              6,
+              6,
+              12
+            ],
+            "bitCode": "0001",
+            "dots": "•• / •• / •• / •",
+            "figureEn": "Tristitia",
+            "figureFa": "انکیس (Tristitia)",
+            "score": -3
+          },
+          "usdTeam": {
+            "vec": [
+              5,
+              6,
+              6,
+              9
+            ],
+            "bitCode": "0001",
+            "dots": "•• / •• / •• / •",
+            "figureEn": "Tristitia",
+            "figureFa": "انکیس (Tristitia)",
+            "score": -3
+          },
+          "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+        }
+      },
+      "sniper_demoted_b_to_a": false,
+      "sniper_demotion_code": "",
+      "sniper_demotion_reason_fa": "",
       "win_prob_pct": 83.1,
       "confidence_pct": 83.1,
       "rr_ratio": 0.83,
@@ -5186,7 +5502,86 @@
     },
     "f1ArcanumElement": "AIR",
     "winProbPct": 85.7,
+    "baseKellyMultiplier": 0.8,
+    "ramlConfluenceMult": 1.0,
+    "ramlSuggestedMult": 1.0,
     "kellyMultiplier": 0.8,
+    "ramlS2R2Confluence": "TIE",
+    "ramlS2R2Dir": "TIE",
+    "ramlS2R2Deg": 164,
+    "ramlS2R2": {
+      "mode": "S2R2_LIVE_CHANNEL",
+      "degS2R2": 164,
+      "decanS2R2": 17,
+      "channelPosPct": 45.7,
+      "xauTeam": {
+        "vec": [
+          3,
+          9,
+          10,
+          9
+        ],
+        "bitCode": "0010",
+        "dots": "•• / •• / • / ••",
+        "figureEn": "Albus",
+        "figureFa": "بیاض (Albus)",
+        "score": 1
+      },
+      "usdTeam": {
+        "vec": [
+          3,
+          9,
+          10,
+          9
+        ],
+        "bitCode": "0010",
+        "dots": "•• / •• / • / ••",
+        "figureEn": "Albus",
+        "figureFa": "بیاض (Albus)",
+        "score": 1
+      },
+      "ramlDir": "TIE",
+      "confluence": "TIE",
+      "confluenceMultiplier": 1.0,
+      "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 164° • دکان 17): طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "purePolePreview": {
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+        "xauTeam": {
+          "vec": [
+            3,
+            8,
+            7,
+            8
+          ],
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            8,
+            7,
+            8
+          ],
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "summaryFa": "قطب خالص: طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ مساوی قطب خالص (1.00x)"
+      }
+    },
+    "sniperDemotedBToA": false,
+    "sniperDemotionCode": "",
+    "sniperDemotionReasonFa": "",
     "entryPrice": 3758.8,
     "sl": 3675.59,
     "tp1": 3786.37,
@@ -7545,7 +7940,86 @@
       "is_a": true,
       "tier": "A",
       "tier_badge": "🟢 Tier A",
+      "base_kelly_multiplier": 0.8,
+      "raml_confluence_mult": 1.0,
+      "raml_suggested_mult": 1.0,
       "kelly_multiplier": 0.8,
+      "raml_s2r2_confluence": "TIE",
+      "raml_s2r2_dir": "TIE",
+      "raml_s2r2_deg": 164,
+      "raml_s2r2": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "degS2R2": 164,
+        "decanS2R2": 17,
+        "channelPosPct": 45.7,
+        "xauTeam": {
+          "vec": [
+            3,
+            9,
+            10,
+            9
+          ],
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            9,
+            10,
+            9
+          ],
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+        "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 164° • دکان 17): طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+        "purePolePreview": {
+          "ramlDir": "TIE",
+          "confluence": "TIE",
+          "confluenceMultiplier": 1.0,
+          "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+          "xauTeam": {
+            "vec": [
+              3,
+              8,
+              7,
+              8
+            ],
+            "bitCode": "0010",
+            "dots": "•• / •• / • / ••",
+            "figureEn": "Albus",
+            "figureFa": "بیاض (Albus)",
+            "score": 1
+          },
+          "usdTeam": {
+            "vec": [
+              3,
+              8,
+              7,
+              8
+            ],
+            "bitCode": "0010",
+            "dots": "•• / •• / • / ••",
+            "figureEn": "Albus",
+            "figureFa": "بیاض (Albus)",
+            "score": 1
+          },
+          "summaryFa": "قطب خالص: طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ مساوی قطب خالص (1.00x)"
+        }
+      },
+      "sniper_demoted_b_to_a": false,
+      "sniper_demotion_code": "",
+      "sniper_demotion_reason_fa": "",
       "win_prob_pct": 85.7,
       "confidence_pct": 85.7,
       "rr_ratio": 0.78,
@@ -7717,7 +8191,86 @@
     },
     "f1ArcanumElement": "EARTH",
     "winProbPct": 83.1,
+    "baseKellyMultiplier": 1.0,
+    "ramlConfluenceMult": 1.0,
+    "ramlSuggestedMult": 1.0,
     "kellyMultiplier": 1.0,
+    "ramlS2R2Confluence": "TIE",
+    "ramlS2R2Dir": "TIE",
+    "ramlS2R2Deg": 223,
+    "ramlS2R2": {
+      "mode": "S2R2_LIVE_CHANNEL",
+      "degS2R2": 223,
+      "decanS2R2": 23,
+      "channelPosPct": 62.0,
+      "xauTeam": {
+        "vec": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "usdTeam": {
+        "vec": [
+          7,
+          6,
+          9,
+          9
+        ],
+        "bitCode": "0001",
+        "dots": "•• / •• / •• / •",
+        "figureEn": "Tristitia",
+        "figureFa": "انکیس (Tristitia)",
+        "score": -3
+      },
+      "ramlDir": "TIE",
+      "confluence": "TIE",
+      "confluenceMultiplier": 1.0,
+      "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 223° • دکان 23): طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "purePolePreview": {
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+        "xauTeam": {
+          "vec": [
+            2,
+            6,
+            6,
+            12
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            5,
+            6,
+            6,
+            9
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+      }
+    },
+    "sniperDemotedBToA": false,
+    "sniperDemotionCode": "",
+    "sniperDemotionReasonFa": "",
     "entryPrice": 3687.1,
     "sl": 3609.79,
     "tp1": 3714.67,
@@ -10089,7 +10642,86 @@
       "is_a": true,
       "tier": "B",
       "tier_badge": "⭐ Tier B",
+      "base_kelly_multiplier": 1.0,
+      "raml_confluence_mult": 1.0,
+      "raml_suggested_mult": 1.0,
       "kelly_multiplier": 1.0,
+      "raml_s2r2_confluence": "TIE",
+      "raml_s2r2_dir": "TIE",
+      "raml_s2r2_deg": 223,
+      "raml_s2r2": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "degS2R2": 223,
+        "decanS2R2": 23,
+        "channelPosPct": 62.0,
+        "xauTeam": {
+          "vec": [
+            4,
+            6,
+            9,
+            12
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "usdTeam": {
+          "vec": [
+            7,
+            6,
+            9,
+            9
+          ],
+          "bitCode": "0001",
+          "dots": "•• / •• / •• / •",
+          "figureEn": "Tristitia",
+          "figureFa": "انکیس (Tristitia)",
+          "score": -3
+        },
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+        "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 223° • دکان 23): طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+        "purePolePreview": {
+          "ramlDir": "TIE",
+          "confluence": "TIE",
+          "confluenceMultiplier": 1.0,
+          "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+          "xauTeam": {
+            "vec": [
+              2,
+              6,
+              6,
+              12
+            ],
+            "bitCode": "0001",
+            "dots": "•• / •• / •• / •",
+            "figureEn": "Tristitia",
+            "figureFa": "انکیس (Tristitia)",
+            "score": -3
+          },
+          "usdTeam": {
+            "vec": [
+              5,
+              6,
+              6,
+              9
+            ],
+            "bitCode": "0001",
+            "dots": "•• / •• / •• / •",
+            "figureEn": "Tristitia",
+            "figureFa": "انکیس (Tristitia)",
+            "score": -3
+          },
+          "summaryFa": "قطب خالص: طلا انکیس (Tristitia) (-3) در برابر دلار انکیس (Tristitia) (-3) → ⚖️ مساوی قطب خالص (1.00x)"
+        }
+      },
+      "sniper_demoted_b_to_a": false,
+      "sniper_demotion_code": "",
+      "sniper_demotion_reason_fa": "",
       "win_prob_pct": 83.1,
       "confidence_pct": 83.1,
       "rr_ratio": 0.83,
@@ -10260,7 +10892,86 @@
     },
     "f1ArcanumElement": "AIR",
     "winProbPct": 85.7,
+    "baseKellyMultiplier": 0.8,
+    "ramlConfluenceMult": 1.0,
+    "ramlSuggestedMult": 1.0,
     "kellyMultiplier": 0.8,
+    "ramlS2R2Confluence": "TIE",
+    "ramlS2R2Dir": "TIE",
+    "ramlS2R2Deg": 164,
+    "ramlS2R2": {
+      "mode": "S2R2_LIVE_CHANNEL",
+      "degS2R2": 164,
+      "decanS2R2": 17,
+      "channelPosPct": 45.7,
+      "xauTeam": {
+        "vec": [
+          3,
+          9,
+          10,
+          9
+        ],
+        "bitCode": "0010",
+        "dots": "•• / •• / • / ••",
+        "figureEn": "Albus",
+        "figureFa": "بیاض (Albus)",
+        "score": 1
+      },
+      "usdTeam": {
+        "vec": [
+          3,
+          9,
+          10,
+          9
+        ],
+        "bitCode": "0010",
+        "dots": "•• / •• / • / ••",
+        "figureEn": "Albus",
+        "figureFa": "بیاض (Albus)",
+        "score": 1
+      },
+      "ramlDir": "TIE",
+      "confluence": "TIE",
+      "confluenceMultiplier": 1.0,
+      "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 164° • دکان 17): طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+      "purePolePreview": {
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+        "xauTeam": {
+          "vec": [
+            3,
+            8,
+            7,
+            8
+          ],
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            8,
+            7,
+            8
+          ],
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "summaryFa": "قطب خالص: طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ مساوی قطب خالص (1.00x)"
+      }
+    },
+    "sniperDemotedBToA": false,
+    "sniperDemotionCode": "",
+    "sniperDemotionReasonFa": "",
     "entryPrice": 3758.8,
     "sl": 3675.59,
     "tp1": 3786.37,
@@ -12619,7 +13330,86 @@
       "is_a": true,
       "tier": "A",
       "tier_badge": "🟢 Tier A",
+      "base_kelly_multiplier": 0.8,
+      "raml_confluence_mult": 1.0,
+      "raml_suggested_mult": 1.0,
       "kelly_multiplier": 0.8,
+      "raml_s2r2_confluence": "TIE",
+      "raml_s2r2_dir": "TIE",
+      "raml_s2r2_deg": 164,
+      "raml_s2r2": {
+        "mode": "S2R2_LIVE_CHANNEL",
+        "degS2R2": 164,
+        "decanS2R2": 17,
+        "channelPosPct": 45.7,
+        "xauTeam": {
+          "vec": [
+            3,
+            9,
+            10,
+            9
+          ],
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "usdTeam": {
+          "vec": [
+            3,
+            9,
+            10,
+            9
+          ],
+          "bitCode": "0010",
+          "dots": "•• / •• / • / ••",
+          "figureEn": "Albus",
+          "figureFa": "بیاض (Albus)",
+          "score": 1
+        },
+        "ramlDir": "TIE",
+        "confluence": "TIE",
+        "confluenceMultiplier": 1.0,
+        "confluenceBadgeFa": "⚖️ خنثی/مساوی رمل کانال (1.00x)",
+        "summaryFa": "رمل کانال [S2,R2] (درجه نسبی 164° • دکان 17): طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ خنثی/مساوی رمل کانال (1.00x)",
+        "purePolePreview": {
+          "ramlDir": "TIE",
+          "confluence": "TIE",
+          "confluenceMultiplier": 1.0,
+          "badgeFa": "⚖️ مساوی قطب خالص (1.00x)",
+          "xauTeam": {
+            "vec": [
+              3,
+              8,
+              7,
+              8
+            ],
+            "bitCode": "0010",
+            "dots": "•• / •• / • / ••",
+            "figureEn": "Albus",
+            "figureFa": "بیاض (Albus)",
+            "score": 1
+          },
+          "usdTeam": {
+            "vec": [
+              3,
+              8,
+              7,
+              8
+            ],
+            "bitCode": "0010",
+            "dots": "•• / •• / • / ••",
+            "figureEn": "Albus",
+            "figureFa": "بیاض (Albus)",
+            "score": 1
+          },
+          "summaryFa": "قطب خالص: طلا بیاض (Albus) (+1) در برابر دلار بیاض (Albus) (+1) → ⚖️ مساوی قطب خالص (1.00x)"
+        }
+      },
+      "sniper_demoted_b_to_a": false,
+      "sniper_demotion_code": "",
+      "sniper_demotion_reason_fa": "",
       "win_prob_pct": 85.7,
       "confidence_pct": 85.7,
       "rr_ratio": 0.78,

@@ -42,7 +42,7 @@ ARCHIVE_PKL_PATH = os.path.join(DATA_DIR, "xauusd_twin_archive.pkl")
 CALENDAR_JSON_PATH = os.path.join(DATA_DIR, "xauusd_signal_calendar_2026_11_to_2027_03.json")
 CALENDAR_CSV_PATH = os.path.join(DATA_DIR, "xauusd_signal_calendar_2026_11_to_2027_03.csv")
 
-SERVICE_VERSION = "5.2.1"
+SERVICE_VERSION = "5.3.0"
 
 _STATE_LOCK = threading.Lock()
 _CACHE: dict[str, Any] = {

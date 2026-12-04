@@ -370,6 +370,10 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
             "lock3_rate": 0.0,
             "all3_agree_rate": 0.0,
             "flip_count": 0,
+            "sniper_demoted_count": 0,
+            "raml_agree_count": 0,
+            "raml_tie_count": 0,
+            "raml_oppose_count": 0,
             "daily_wins": 0,
             "daily_losses": 0,
             "daily_win_rate": 0.0,
@@ -385,6 +389,9 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
             "exec_win_rate": 0.0,
             "exec_pf": 0.0,
             "exec_exp_usd": 0.0,
+            "kelly_daily_pf": 0.0,
+            "kelly_exec_pf": 0.0,
+            "kelly_exec_exp_usd": 0.0,
             "tp1_clean_rate": 0.0,
             "tp2_clean_rate": 0.0,
             "tp3_clean_rate": 0.0,
@@ -393,6 +400,10 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
     lock3_cnt = sum(1 for r in sub if r.get("has_lock3"))
     all3_cnt = sum(1 for r in sub if r.get("all3_agree"))
     flip_cnt = sum(1 for r in sub if r.get("polarity_flipped"))
+    demoted_cnt = sum(1 for r in sub if r.get("sniper_demoted_b_to_a"))
+    r_ag_cnt = sum(1 for r in sub if r.get("raml_s2r2_confluence") == "AGREE")
+    r_ti_cnt = sum(1 for r in sub if r.get("raml_s2r2_confluence") == "TIE")
+    r_op_cnt = sum(1 for r in sub if r.get("raml_s2r2_confluence") == "OPPOSE")
 
     daily_pnls = [float(r.get("daily_target_pnl", r["raw_close_pnl"])) for r in sub]
     daily_wins = sum(1 for r in sub if r.get("daily_target_win", r["raw_close_win"]))
@@ -415,6 +426,17 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
     exec_gl = abs(sum(p for p in exec_pnls if p < 0.0))
     exec_pf = (exec_gw / exec_gl) if exec_gl > 1e-6 else (99.99 if exec_gw > 0 else 0.0)
 
+    # Kelly-weighted PF & Expectancy (`kelly_multiplier`, falling back to `1.0` for ALL_RAW if `kelly_multiplier == 0`)
+    k_weights = [float(r.get("kelly_multiplier") or 1.0) for r in sub]
+    k_daily_pnls = [p * w for p, w in zip(daily_pnls, k_weights)]
+    k_exec_pnls = [p * w for p, w in zip(exec_pnls, k_weights)]
+    kd_gw = sum(p for p in k_daily_pnls if p > 0.0)
+    kd_gl = abs(sum(p for p in k_daily_pnls if p < 0.0))
+    kelly_daily_pf = (kd_gw / kd_gl) if kd_gl > 1e-6 else (99.99 if kd_gw > 0 else 0.0)
+    ke_gw = sum(p for p in k_exec_pnls if p > 0.0)
+    ke_gl = abs(sum(p for p in k_exec_pnls if p < 0.0))
+    kelly_exec_pf = (ke_gw / ke_gl) if ke_gl > 1e-6 else (99.99 if ke_gw > 0 else 0.0)
+
     tp1_c = sum(1 for r in sub if r.get("hit_tp1_clean"))
     tp2_c = sum(1 for r in sub if r.get("hit_tp2_clean"))
     tp3_c = sum(1 for r in sub if r.get("hit_tp3_clean"))
@@ -424,6 +446,10 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
         "lock3_rate": round(lock3_cnt * 100.0 / n, 1),
         "all3_agree_rate": round(all3_cnt * 100.0 / n, 1),
         "flip_count": flip_cnt,
+        "sniper_demoted_count": demoted_cnt,
+        "raml_agree_count": r_ag_cnt,
+        "raml_tie_count": r_ti_cnt,
+        "raml_oppose_count": r_op_cnt,
         "daily_wins": daily_wins,
         "daily_losses": daily_losses,
         "daily_win_rate": round(daily_wins * 100.0 / n, 2),
@@ -439,6 +465,9 @@ def summarize_dual_metrics(rows: list[dict[str, Any]], mask_fn) -> dict[str, Any
         "exec_win_rate": round(exec_wins * 100.0 / n, 2),
         "exec_pf": round(exec_pf, 2),
         "exec_exp_usd": round(float(np.mean(exec_pnls)), 2),
+        "kelly_daily_pf": round(kelly_daily_pf, 2),
+        "kelly_exec_pf": round(kelly_exec_pf, 2),
+        "kelly_exec_exp_usd": round(float(np.mean(k_exec_pnls)), 2),
         "tp1_clean_rate": round(tp1_c * 100.0 / n, 1),
         "tp2_clean_rate": round(tp2_c * 100.0 / n, 1),
         "tp3_clean_rate": round(tp3_c * 100.0 / n, 1),
